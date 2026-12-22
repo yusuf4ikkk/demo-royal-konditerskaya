@@ -1,0 +1,333 @@
+{
+ "cakes": [
+  {
+   "id": 1,
+   "name": "Коронация",
+   "price": 9500,
+   "weight": "5 кг",
+   "filling": "Шоколадный бисквит, вишня, крем-чиз",
+   "category": "custom",
+   "status": "order",
+   "photo": "img/coronation.webp",
+   "builder": "chocolate"
+  },
+  {
+   "id": 2,
+   "name": "Рубиновая корона",
+   "price": 3200,
+   "weight": "2 кг",
+   "filling": "Шоколадный мусс, вишня, зеркальная глазурь",
+   "category": "custom",
+   "status": "order",
+   "photo": "img/mirror.webp",
+   "builder": "chocolate"
+  },
+  {
+   "id": 3,
+   "name": "Ягодный сад",
+   "price": 2900,
+   "weight": "2 кг",
+   "filling": "Ванильный бисквит, клубника, малина, голубика",
+   "category": "custom",
+   "status": "order",
+   "photo": "img/fruit.webp",
+   "builder": "fruit"
+  },
+  {
+   "id": 4,
+   "name": "Белая церемония",
+   "price": 9000,
+   "weight": "5 кг",
+   "filling": "Ванильный бисквит, малина, крем-чиз",
+   "category": "wedding",
+   "status": "order",
+   "photo": "img/wed2.webp",
+   "builder": "fruit"
+  },
+  {
+   "id": 5,
+   "name": "Нежность",
+   "price": 10200,
+   "weight": "6 кг",
+   "filling": "Медовые коржи, сметанный крем",
+   "category": "wedding",
+   "status": "order",
+   "photo": "img/wed1.webp",
+   "builder": "honey"
+  },
+  {
+   "id": 6,
+   "name": "Золотой вечер",
+   "price": 2800,
+   "weight": "2 кг",
+   "filling": "Медовые коржи, солёная карамель",
+   "category": "birthday",
+   "status": "order",
+   "photo": "img/bday.webp",
+   "builder": "honey"
+  },
+  {
+   "id": 7,
+   "name": "Шоколадный трон",
+   "price": 2700,
+   "weight": "2 кг",
+   "filling": "Шоколадный бисквит, тёмный ганаш",
+   "category": "birthday",
+   "status": "stock",
+   "photo": "img/choc.webp",
+   "builder": "chocolate"
+  },
+  {
+   "id": 8,
+   "name": "Медовик",
+   "price": 1800,
+   "weight": "1,5 кг",
+   "filling": "Восемь медовых коржей, сметанный крем",
+   "category": "classic",
+   "status": "stock",
+   "photo": "img/medovik.webp",
+   "builder": "honey"
+  },
+  {
+   "id": 9,
+   "name": "Наполеон",
+   "price": 1700,
+   "weight": "1,5 кг",
+   "filling": "Слоёные коржи, заварной крем",
+   "category": "classic",
+   "status": "stock",
+   "photo": "img/napoleon.webp",
+   "builder": "napoleon"
+  },
+  {
+   "id": 10,
+   "name": "Фисташковый",
+   "price": 2400,
+   "weight": "1,5 кг",
+   "filling": "Фисташковый бисквит, малина, сливочный крем",
+   "category": "classic",
+   "status": "order",
+   "photo": "img/pist.webp",
+   "builder": "pistachio"
+  },
+  {
+   "id": 11,
+   "name": "Тарталетки ассорти",
+   "price": 990,
+   "weight": "9 шт",
+   "filling": "Крем-чиз, шоколад, свежие ягоды",
+   "category": "mini",
+   "status": "stock",
+   "photo": "img/mini.webp",
+   "builder": ""
+  },
+  {
+   "id": 12,
+   "name": "Эклеры",
+   "price": 650,
+   "weight": "5 шт",
+   "filling": "Заварной крем, три вида глазури",
+   "category": "mini",
+   "status": "stock",
+   "photo": "img/eclair.webp",
+   "builder": ""
+  }
+ ],
+ "options": [
+  {
+   "id": 1,
+   "group": "size",
+   "key": "",
+   "name": "1 кг",
+   "kg": 1.0,
+   "price": 0
+  },
+  {
+   "id": 5,
+   "group": "filling",
+   "key": "honey",
+   "name": "Медовик",
+   "kg": 0.0,
+   "price": 1000
+  },
+  {
+   "id": 10,
+   "group": "cream",
+   "key": "cheese",
+   "name": "Крем-чиз",
+   "kg": 0.0,
+   "price": 150
+  },
+  {
+   "id": 14,
+   "group": "decor",
+   "key": "minimal",
+   "name": "Минимализм",
+   "kg": 0.0,
+   "price": 0
+  },
+  {
+   "id": 2,
+   "group": "size",
+   "key": "",
+   "name": "2 кг",
+   "kg": 2.0,
+   "price": 0
+  },
+  {
+   "id": 6,
+   "group": "filling",
+   "key": "chocolate",
+   "name": "Шоколадный",
+   "kg": 0.0,
+   "price": 1150
+  },
+  {
+   "id": 11,
+   "group": "cream",
+   "key": "ganache",
+   "name": "Шоколадный ганаш",
+   "kg": 0.0,
+   "price": 200
+  },
+  {
+   "id": 15,
+   "group": "decor",
+   "key": "berries",
+   "name": "Свежие ягоды",
+   "kg": 0.0,
+   "price": 500
+  },
+  {
+   "id": 3,
+   "group": "size",
+   "key": "",
+   "name": "3 кг",
+   "kg": 3.0,
+   "price": 0
+  },
+  {
+   "id": 7,
+   "group": "filling",
+   "key": "napoleon",
+   "name": "Наполеон",
+   "kg": 0.0,
+   "price": 950
+  },
+  {
+   "id": 12,
+   "group": "cream",
+   "key": "velvet",
+   "name": "Бордовый велюр",
+   "kg": 0.0,
+   "price": 250
+  },
+  {
+   "id": 16,
+   "group": "decor",
+   "key": "roses",
+   "name": "Кремовые розы",
+   "kg": 0.0,
+   "price": 700
+  },
+  {
+   "id": 4,
+   "group": "size",
+   "key": "",
+   "name": "5 кг",
+   "kg": 5.0,
+   "price": 0
+  },
+  {
+   "id": 8,
+   "group": "filling",
+   "key": "fruit",
+   "name": "Фруктовый",
+   "kg": 0.0,
+   "price": 1200
+  },
+  {
+   "id": 13,
+   "group": "cream",
+   "key": "pistachio",
+   "name": "Фисташковый",
+   "kg": 0.0,
+   "price": 300
+  },
+  {
+   "id": 17,
+   "group": "decor",
+   "key": "crown",
+   "name": "Золото и корона",
+   "kg": 0.0,
+   "price": 900
+  },
+  {
+   "id": 9,
+   "group": "filling",
+   "key": "pistachio",
+   "name": "Фисташковый",
+   "kg": 0.0,
+   "price": 1450
+  }
+ ],
+ "gallery": [
+  {
+   "photo": "img/crown.webp",
+   "caption": "Корона и кремовые розы"
+  },
+  {
+   "photo": "img/cut-medovik.webp",
+   "caption": "Медовик в разрезе"
+  },
+  {
+   "photo": "img/wed2.webp",
+   "caption": "Свадебный торт, три яруса"
+  },
+  {
+   "photo": "img/cut-pist.webp",
+   "caption": "Фисташка с малиной"
+  },
+  {
+   "photo": "img/eclair.webp",
+   "caption": "Эклеры в цветной глазури"
+  },
+  {
+   "photo": "img/choc.webp",
+   "caption": "Шоколадный с ганашем"
+  },
+  {
+   "photo": "img/cut-fruit.webp",
+   "caption": "Клубничный бисквит"
+  },
+  {
+   "photo": "img/wed1.webp",
+   "caption": "Свадебный торт с розами"
+  },
+  {
+   "photo": "img/cut-choc.webp",
+   "caption": "Шоколадный в разрезе"
+  }
+ ],
+ "reviews": [],
+ "week": {
+  "cake": 2,
+  "text": "Вишня и тёмный шоколад под зеркальной глазурью."
+ },
+ "promo": null,
+ "contacts": {
+  "phone": "",
+  "whatsapp": "",
+  "address": "г. Манас, Джалал-Абадская область",
+  "map": "Манас, Джалал-Абад, Кыргызстан",
+  "hours": "Ежедневно, 9:00–20:00",
+  "delivery": "Доставка по Манасу"
+ },
+ "about": {
+  "text": "Royal начинается с простого правила: торт на праздник должен быть главным гостем, а не дополнением к столу. Поэтому каждый торт мы собираем вручную под конкретную дату, имя и повод.\n\nМы печём коржи в день заказа, варим крем сами и украшаем живыми ягодами, кремовыми розами и золотом. Вы заранее знаете вес, начинку и цену.",
+  "baker": "",
+  "bakerPhoto": "",
+  "kitchenPhoto": ""
+ },
+ "demo": true
+}

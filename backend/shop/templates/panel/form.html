@@ -1,0 +1,12 @@
+{% extends "panel/base.html" %}{% block title %}{{ title }}{% endblock %}
+{% block top %}<a class="icon" href="{% url back %}" aria-label="Назад"><svg class="i" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></a><h1>{{ title }}</h1>{% endblock %}
+{% block body %}<form method="post" enctype="multipart/form-data" class="f" novalidate>{% csrf_token %}{{ form.non_field_errors }}
+{% for f in form %}{% with t=f.field.widget.input_type %}<div class="field {% if f.errors %}bad{% endif %}">
+{% if t == "file" %}<label for="{{ f.id_for_label }}">{{ f.label }}</label><label class="pic"><img alt="" {% if f.name == "photo" and obj.src %}src="{{ obj.src }}"{% elif f.initial %}src="{{ f.initial.url }}"{% endif %}><span>{% if obj.src or f.initial %}Заменить фото{% else %}Выбрать фото{% endif %}</span>{{ f }}</label>
+{% elif t == "checkbox" %}<label class="sw"><span>{{ f.label }}</span>{{ f }}</label>
+{% elif t == "radio" %}<fieldset class="opts"><legend>{{ f.label }}</legend>{% for r in f %}<label>{{ r.tag }}{{ r.choice_label }}</label>{% endfor %}</fieldset>
+{% else %}<label for="{{ f.id_for_label }}">{{ f.label }}</label>{{ f }}{% endif %}
+{{ f.errors }}{% if f.help_text %}<div class="hint">{{ f.help_text }}</div>{% endif %}</div>{% endwith %}{% endfor %}
+<div class="save"><button class="btn main">Сохранить</button></div></form>
+{% if delete_url %}{% if delete_url == "panel:cake_delete" %}<form method="post" action="{% url 'panel:cake_move' obj.pk %}">{% csrf_token %}<button class="btn">Поставить первым в каталоге</button></form>{% endif %}
+<form method="post" action="{% url delete_url obj.pk %}" data-confirm="Удалить? Вернуть не получится." style="margin-top:8px">{% csrf_token %}<button class="btn del">Удалить</button></form>{% endif %}{% endblock %}

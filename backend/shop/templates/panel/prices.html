@@ -1,0 +1,5 @@
+{% extends "panel/base.html" %}{% block title %}Цены конструктора{% endblock %}
+{% block top %}<a class="icon" href="{% url 'panel:more' %}" aria-label="Назад"><svg class="i" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></a><h1>Цены конструктора</h1>{% endblock %}
+{% block body %}<form method="post" class="f">{% csrf_token %}{{ fs.management_form }}<p class="hint" style="margin:0">Цена торта = вес × (начинка + крем) + декор. Выключенный вариант клиент не увидит.</p>
+{% for label,hint,rows in groups %}<h2 class="sec">{{ label }}</h2><p class="hint" style="margin:0">{{ hint }}</p>{% for f in rows %}{{ f.id }}<div class="price {% if f.errors %}bad{% endif %}"><span>{{ f.name }}</span><span>{{ f.price }}</span>{{ f.active }}</div>{{ f.name.errors }}{{ f.price.errors }}{% endfor %}{% endfor %}
+<div class="save"><button class="btn main">Сохранить</button></div></form>{% endblock %}

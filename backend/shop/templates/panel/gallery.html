@@ -1,0 +1,4 @@
+{% extends "panel/base.html" %}{% block title %}Галерея{% endblock %}
+{% block top %}<h1>Галерея</h1><a class="link" href="{% url 'panel:photo_new' %}">Добавить фото</a>{% endblock %}
+{% block body %}{% if photos %}<div class="grid" style="margin-top:12px">{% for p in photos %}<a href="{% url 'panel:photo' p.pk %}" aria-label="{{ p.caption|default:'Фото' }}"><img src="{{ p.src }}" alt="" loading="lazy"></a>{% endfor %}</div>
+{% else %}<div class="empty"><b>Фото пока нет</b>Покажите клиентам свои работы.<a class="btn main" href="{% url 'panel:photo_new' %}">Добавить фото</a></div>{% endif %}{% endblock %}

@@ -1,0 +1,96 @@
+"""Настройки проекта. Всё, что меняется между серверами, берётся из переменных окружения:
+
+ROYAL_DEBUG=1            локальная разработка
+ROYAL_SECRET_KEY=...     обязателен на сервере
+ROYAL_HOSTS=a.com,b.com  домены, на которых отвечает Django
+ROYAL_SITE_ORIGINS=https://user.github.io   откуда витрине можно слать заказы
+"""
+import os
+from pathlib import Path
+
+from django.core.exceptions import ImproperlyConfigured
+
+BASE_DIR = Path(__file__).resolve().parent.parent
+SITE_DIR = BASE_DIR.parent / "docs"  # витрина: её же публикует GitHub Pages
+
+
+def env_list(name, default=""):
+    return [x.strip() for x in os.environ.get(name, default).split(",") if x.strip()]
+
+
+DEBUG = os.environ.get("ROYAL_DEBUG") == "1"
+SECRET_KEY = os.environ.get("ROYAL_SECRET_KEY", "")
+if not SECRET_KEY:
+    if not DEBUG:
+        raise ImproperlyConfigured("Задайте ROYAL_SECRET_KEY (или ROYAL_DEBUG=1 для локального запуска).")
+    SECRET_KEY = "only-for-local-development"
+
+ALLOWED_HOSTS = env_list("ROYAL_HOSTS", "localhost,127.0.0.1,[::1]")
+CSRF_TRUSTED_ORIGINS = [f"https://{h}" for h in ALLOWED_HOSTS if h[0] not in ".[*"]
+SITE_ORIGINS = env_list("ROYAL_SITE_ORIGINS", "https://yusuf4ikkk.github.io")
+
+INSTALLED_APPS = [
+    "django.contrib.auth",
+    "django.contrib.contenttypes",
+    "django.contrib.sessions",
+    "django.contrib.messages",
+    "django.contrib.staticfiles",
+    "shop",
+]
+MIDDLEWARE = [
+    "django.middleware.security.SecurityMiddleware",
+    "whitenoise.middleware.WhiteNoiseMiddleware",
+    "django.contrib.sessions.middleware.SessionMiddleware",
+    "django.middleware.common.CommonMiddleware",
+    "django.middleware.csrf.CsrfViewMiddleware",
+    "django.contrib.auth.middleware.AuthenticationMiddleware",
+    "django.contrib.messages.middleware.MessageMiddleware",
+    "django.middleware.clickjacking.XFrameOptionsMiddleware",
+]
+ROOT_URLCONF = "royal.urls"
+WSGI_APPLICATION = "royal.wsgi.application"
+TEMPLATES = [{
+    "BACKEND": "django.template.backends.django.DjangoTemplates",
+    "APP_DIRS": True,
+    "OPTIONS": {"context_processors": [
+        "django.template.context_processors.request",
+        "django.contrib.auth.context_processors.auth",
+        "django.contrib.messages.context_processors.messages",
+        "shop.panel.badge",
+    ]},
+}]
+DATABASES = {"default": {
+    "ENGINE": "django.db.backends.sqlite3",
+    "NAME": os.environ.get("ROYAL_DB", BASE_DIR / "db.sqlite3"),
+}}
+AUTH_PASSWORD_VALIDATORS = [
+    {"NAME": "django.contrib.auth.password_validation.MinimumLengthValidator"},
+    {"NAME": "django.contrib.auth.password_validation.CommonPasswordValidator"},
+    {"NAME": "django.contrib.auth.password_validation.NumericPasswordValidator"},
+]
+# Счётчики попыток входа должны быть общими для всех процессов сервера
+CACHES = {"default": {
+    "BACKEND": "django.core.cache.backends.filebased.FileBasedCache",
+    "LOCATION": BASE_DIR / ".cache",
+}}
+
+LANGUAGE_CODE = "ru"
+TIME_ZONE = "Asia/Bishkek"
+USE_I18N = True
+USE_TZ = True
+DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
+
+STATIC_URL = "/static/"
+STATIC_ROOT = BASE_DIR / "staticfiles"
+MEDIA_URL = "/media/"
+MEDIA_ROOT = Path(os.environ.get("ROYAL_MEDIA", BASE_DIR / "media"))
+WHITENOISE_USE_FINDERS = True
+
+LOGIN_URL = "panel:login"
+LOGIN_REDIRECT_URL = "panel:orders"
+SESSION_COOKIE_AGE = 60 * 60 * 24 * 60
+SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
+if not DEBUG:
+    SESSION_COOKIE_SECURE = CSRF_COOKIE_SECURE = True
+    SECURE_SSL_REDIRECT = os.environ.get("ROYAL_NO_SSL_REDIRECT") != "1"
+    SECURE_HSTS_SECONDS = 60 * 60 * 24 * 30

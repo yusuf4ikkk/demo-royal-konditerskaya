@@ -1,0 +1,8 @@
+{% extends "panel/base.html" %}{% block title %}Заказы{% endblock %}
+{% block top %}<h1>Заказы</h1><a class="link" href="/" target="_blank">Открыть сайт</a>{% endblock %}
+{% block body %}<div class="chips">{% for v,l,n in tabs %}<a href="?status={{ v }}" class="{% if v == tab %}on{% endif %}">{{ l }}{% if n %} {{ n }}{% endif %}</a>{% endfor %}</div>
+{% for o in orders %}<article class="order"><a href="{% url 'panel:order' o.pk %}" class="head"><div class="day"><b>{{ o.date|date:"j" }}</b>{{ o.date|date:"M"|lower }}</div>
+<div style="flex:1"><h2>{{ o.name }}</h2><p>{{ o.cake|default:"Торт обсудить" }}{% if o.total %}, {{ o.total }} сом{% endif %}</p>{% if o.occasion %}<p>{{ o.occasion }}</p>{% endif %}</div><span class="st {{ o.status }}">{{ o.get_status_display }}</span></a>
+<div class="acts"><a class="btn wa" href="https://wa.me/{{ o.wa_phone }}" target="_blank" rel="noopener">WhatsApp</a>
+{% if o.next_status %}<form method="post" action="{% url 'panel:order_status' o.pk %}">{% csrf_token %}<button class="btn main" name="status" value="{{ o.next_status.value }}">{{ o.next_status.label }}</button></form>{% endif %}</div></article>
+{% empty %}<div class="empty"><b>Здесь пока нет заказов</b>Когда клиент оформит заказ на сайте, он появится в этом списке.</div>{% endfor %}{% endblock %}

@@ -1,0 +1,4 @@
+{% extends "panel/base.html" %}{% block title %}Торты{% endblock %}
+{% block top %}<h1>Торты</h1><a class="link" href="{% url 'panel:cake_new' %}">Добавить</a>{% endblock %}
+{% block body %}{% if cakes %}<div class="grid" style="margin-top:12px">{% for c in cakes %}<a href="{% url 'panel:cake' c.pk %}" class="{% if c.status == 'hidden' %}hid{% endif %}"><img src="{{ c.src }}" alt="" loading="lazy">{% if c.status != 'order' %}<em>{{ c.get_status_display }}</em>{% endif %}<small>{{ c.name }}<br>{{ c.price }} сом</small></a>{% endfor %}</div>
+{% else %}<div class="empty"><b>Каталог пуст</b>Добавьте первый торт: нужны фото, название и цена.<a class="btn main" href="{% url 'panel:cake_new' %}">Добавить торт</a></div>{% endif %}{% endblock %}

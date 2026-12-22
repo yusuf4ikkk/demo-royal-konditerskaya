@@ -1,1 +1,73 @@
-# demo-royal-konditerskaya
+# Royal Кондитерская
+
+Сайт кондитерской в Манасе: каталог, конструктор торта, галерея, заказ в WhatsApp и мобильная админка на Django.
+
+| Папка | Что внутри | Где работает |
+|---|---|---|
+| `docs/` | Витрина: HTML, CSS, JS, фото | GitHub Pages |
+| `backend/` | Django: база, заказы, админка `/admin/`, API | Хостинг с Python |
+
+GitHub Pages раздаёт только статические файлы и не запускает Python, поэтому админке нужен отдельный сервер.
+Пока сервер не подключён, витрина берёт каталог из `docs/data.json`, а заказы уходят в WhatsApp.
+
+## Запуск на компьютере
+
+```bash
+cd backend
+python -m venv venv && source venv/bin/activate   # Windows: venv\Scripts\activate
+pip install -r requirements.txt
+export ROYAL_DEBUG=1                               # Windows: set ROYAL_DEBUG=1
+python manage.py migrate
+python manage.py seed              # стартовый каталог и цены
+python manage.py createsuperuser   # логин и пароль кондитера
+python manage.py runserver
+```
+
+Сайт: http://localhost:8000, админка: http://localhost:8000/admin/
+
+## Публикация Django (на примере PythonAnywhere)
+
+Нужен хостинг с постоянным диском: на нём лежат база SQLite и фото. Serverless-площадки и бесплатные
+контейнеры, которые стирают диск при перезапуске, не подходят.
+
+1. Откройте Bash-консоль:
+
+   ```bash
+   git clone https://github.com/yusuf4ikkk/demo-royal-konditerskaya.git royal
+   cd royal/backend
+   python3 -m venv venv && source venv/bin/activate
+   pip install -r requirements.txt
+   python -c "import secrets; print(secrets.token_urlsafe(50))"   # это ваш секретный ключ
+   export ROYAL_DEBUG=1
+   python manage.py migrate && python manage.py seed && python manage.py createsuperuser
+   ```
+
+2. На вкладке Web создайте приложение (Manual configuration), укажите virtualenv `/home/ЛОГИН/royal/backend/venv`
+   и вставьте в WSGI-файл:
+
+   ```python
+   import os, sys
+   sys.path.insert(0, "/home/ЛОГИН/royal/backend")
+   os.environ["DJANGO_SETTINGS_MODULE"] = "royal.settings"
+   os.environ["ROYAL_SECRET_KEY"] = "ключ из шага 1"
+   os.environ["ROYAL_HOSTS"] = "ЛОГИН.pythonanywhere.com"
+   os.environ["ROYAL_SITE_ORIGINS"] = "https://yusuf4ikkk.github.io"
+   from django.core.wsgi import get_wsgi_application
+   application = get_wsgi_application()
+   ```
+
+3. Нажмите Reload. Весь сайт уже открывается на `https://ЛОГИН.pythonanywhere.com`, админка на `/admin/`.
+
+4. Чтобы сайт на GitHub Pages получал те же данные, впишите адрес сервера в `docs/config.js`:
+
+   ```js
+   window.ROYAL_API = "https://ЛОГИН.pythonanywhere.com";
+   ```
+
+## Полезное
+
+- `python manage.py test` проверяет цены, заказы, вход и загрузку фото.
+- `python manage.py export_site` обновляет запасную копию каталога `docs/data.json`. Запускайте его, только пока фото стартовые:
+  загруженные через админку снимки хранятся на сервере.
+- Изображения тортов в `docs/img` — 3D-рендеры. Замените их своими фото через админку.
+- Шрифты Cormorant и Manrope распространяются по лицензии SIL Open Font License.
