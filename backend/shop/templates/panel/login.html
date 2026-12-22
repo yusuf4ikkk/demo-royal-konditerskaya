@@ -1,9 +1,9 @@
 {% load static %}<!doctype html>
-<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="theme-color" content="#2b1a12"><title>Вход · Royal Кондитерская</title>
-<link rel="icon" href="/icon.svg"><link rel="stylesheet" href="{% static 'panel/panel.css' %}?3"></head><body class="login">
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="theme-color" content="#1a0f0a"><title>Вход · Королевский пир</title>
+<link rel="icon" href="/icon.svg"><link rel="stylesheet" href="{% static 'panel/panel.css' %}?4"></head><body class="login">
 <form method="post">{% csrf_token %}
-<svg viewBox="0 0 64 44" fill="#c9a227" aria-hidden="true"><path d="M8 34 4 12l14 10L32 4l14 18 14-10-4 22zM8 37h48v4H8z"/></svg>
-<h1>Royal Кондитерская</h1><p>Панель кондитера</p>
+<svg viewBox="0 0 64 44" fill="none" stroke="#c6a664" stroke-width="1.300" stroke-linejoin="round" aria-hidden="true"><path d="M8 34 4 12l14 10L32 4l14 18 14-10-4 22zM8 40h48"/></svg>
+<h1>Королевский пир</h1><p>Панель кондитера</p>
 {% if locked %}<p class="err" role="alert">Слишком много попыток. Подождите 15 минут.</p>{% elif form.errors %}<p class="err" role="alert">Логин или пароль не подходят. Проверьте раскладку и заглавные буквы.</p>{% endif %}
 <label for="id_username">Логин</label><input id="id_username" name="username" autocomplete="username" autocapitalize="none" autocorrect="off" required value="{{ form.username.value|default:'' }}">
 <label for="id_password">Пароль</label><input id="id_password" name="password" type="password" autocomplete="current-password" required>

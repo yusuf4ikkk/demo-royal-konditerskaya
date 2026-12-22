@@ -3,31 +3,57 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Торты на заказ в Манасе | Royal Кондитерская</title>
+<title>Торты на заказ в Манасе | Королевский пир</title>
 <meta name="description" content="Торты на заказ в Манасе: свадебные, на день рождения, медовик, наполеон и мини-десерты. Соберите свой торт в конструкторе и узнайте цену сразу. Доставка по Манасу.">
 <link rel="canonical" href="https://yusuf4ikkk.github.io/demo-royal-konditerskaya/">
 <meta property="og:type" content="website"><meta property="og:locale" content="ru_KG">
-<meta property="og:title" content="Royal Кондитерская: королевские торты в Манасе">
+<meta property="og:title" content="Королевский пир: королевские торты в Манасе">
 <meta property="og:description" content="Десерты, достойные короны. Каталог, конструктор торта и заказ в WhatsApp.">
 <meta property="og:image" content="https://yusuf4ikkk.github.io/demo-royal-konditerskaya/img/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#2B1A12">
+<meta name="theme-color" content="#1A0F0A">
 <link rel="icon" href="icon.svg">
 <link rel="preload" as="image" type="image/webp" href="img/hero-m.webp" media="(max-width:820px)" fetchpriority="high">
 <link rel="preload" as="image" type="image/webp" href="img/hero-w.webp" media="(min-width:821px)" fetchpriority="high">
-<link rel="preload" as="font" type="font/woff2" href="fonts/cormorant-cyrillic.woff2" crossorigin>
-<link rel="stylesheet" href="styles.css">
+<link rel="preload" as="font" type="font/woff2" href="fonts/garamond-cyrillic.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="fonts/forum-cyrillic.woff2" crossorigin>
+<link rel="stylesheet" href="styles.css?3">
+<script>
+// Открытие дворца: один раз за визит и только если человек не просил убрать анимацию
+(h => { h.classList.add("js"); try { if (!sessionStorage.palace && !matchMedia("(prefers-reduced-motion:reduce)").matches && !location.hash) h.classList.add("intro"); sessionStorage.palace = 1; } catch {} })(document.documentElement);
+</script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Bakery","name":"Royal Кондитерская","slogan":"Десерты, достойные короны","url":"https://yusuf4ikkk.github.io/demo-royal-konditerskaya/","image":"https://yusuf4ikkk.github.io/demo-royal-konditerskaya/img/og.jpg","servesCuisine":"Торты на заказ","currenciesAccepted":"KGS","areaServed":{"@type":"City","name":"Манас"},"address":{"@type":"PostalAddress","addressLocality":"Манас","addressRegion":"Джалал-Абадская область","addressCountry":"KG"}}
+{"@context":"https://schema.org","@type":"Bakery","name":"Королевский пир","alternateName":"Кондитерская Королевский пир","slogan":"Десерты, достойные короны","url":"https://yusuf4ikkk.github.io/demo-royal-konditerskaya/","image":"https://yusuf4ikkk.github.io/demo-royal-konditerskaya/img/og.jpg","servesCuisine":"Торты на заказ","currenciesAccepted":"KGS","areaServed":{"@type":"City","name":"Манас"},"address":{"@type":"PostalAddress","addressLocality":"Манас","addressRegion":"Джалал-Абадская область","addressCountry":"KG"}}
 </script>
 </head>
 <body>
+<div id="gate" aria-hidden="true"></div>
+<script>
+{
+  const emblem = `<svg viewBox="0 0 400 340"><defs><radialGradient id="wax" cx=".38" cy=".32" r=".8"><stop offset="0" stop-color="#7a2530"/><stop offset=".55" stop-color="#4a1218"/><stop offset="1" stop-color="#2e090d"/></radialGradient></defs>
+  <path class="d d0" pathLength="1" d="M200 138H120"/><path class="d d0" pathLength="1" d="M200 138H280"/>
+  <path class="d" pathLength="1" d="M140 138 128 74Q147 101 164 100 188 92 200 50"/><path class="d" pathLength="1" d="M260 138 272 74Q253 101 236 100 212 92 200 50"/>
+  <path class="d d2" pathLength="1" d="M142 128Q200 119 258 128"/><path class="d d2" pathLength="1" d="M200 104l6 8-6 8-6-8zM162 112l4 5-4 6-4-6zM238 112l4 5-4 6-4-6z"/>
+  <circle class="d d2" pathLength="1" cx="128" cy="69" r="4.500"/><circle class="d d2" pathLength="1" cx="272" cy="69" r="4.500"/><circle class="d d2" pathLength="1" cx="200" cy="44" r="5.500"/><circle class="d d2" pathLength="1" cx="164" cy="95" r="3.500"/><circle class="d d2" pathLength="1" cx="236" cy="95" r="3.500"/>
+  <g class="nm"><text x="203" y="190">КОРОЛЕВСКИЙ ПИР</text></g>
+  <g class="seal"><path fill="url(#wax)" d="M200 226c11-1 17 5 26 10 9 4 15 11 16 22 2 10 0 18-4 27-5 9-12 16-23 21-9 5-19 4-29 1-11-3-19-9-24-19-6-9-6-19-3-29 3-11 8-20 18-25 8-5 13-8 23-8z"/><circle cx="200" cy="268" r="29" fill="none" stroke="#8d3a43" stroke-width=".8"/><circle cx="200" cy="268" r="25.500" fill="none" stroke="#2a080c" stroke-width=".8"/><text x="200" y="280">К</text></g></svg>`;
+  const root = document.documentElement, gate = document.getElementById("gate");
+  if (root.classList.contains("intro")) {
+    gate.innerHTML = `<div class="door l">${emblem}</div><div class="door r">${emblem}</div>`;
+    const end = () => { root.classList.remove("intro"); gate.remove(); };
+    const part = () => document.querySelector(".hero img").style.animationPlayState = "running";
+    const t1 = setTimeout(part, 2500), t2 = setTimeout(end, 5200);
+    // касание не обрывает сцену, а сразу открывает двери
+    gate.addEventListener("click", () => { clearTimeout(t1); clearTimeout(t2); part(); gate.querySelectorAll(".door").forEach(d => d.style.animationDelay = "0s"); setTimeout(end, 2600); }, { once: true });
+  }
+}
+</script>
 <a class="skip" href="#catalog">К каталогу</a>
 
 <header class="site" id="top">
-  <a class="logo" href="#top" aria-label="Royal Кондитерская, в начало">
-    <svg viewBox="0 0 64 46" aria-hidden="true"><path d="M8 34 4 12l14 10L32 4l14 18 14-10-4 22zM8 38h48v4H8z"/></svg>
-    <span>Royal <small>Кондитерская</small></span>
+  <a class="logo" href="#top" aria-label="Королевский пир, в начало">
+    <svg viewBox="0 0 64 46" aria-hidden="true"><path d="M10 34 5 11l14 11L32 5l13 17 14-11-5 23zM10 41h44"/></svg>
+    <span>Королевский пир</span>
   </a>
   <nav id="nav" aria-label="Главное меню">
     <a href="#catalog">Каталог</a><a href="#builder">Конструктор</a><a href="#gallery">Наши работы</a><a href="#about">О нас</a><a href="#reviews">Отзывы</a><a href="#contacts">Контакты</a>
@@ -46,8 +72,8 @@
     <p class="slogan">Десерты, достойные короны</p>
   </div>
   <div class="hero-act">
-    <div class="btns"><a class="btn gold" href="#builder">Заказать торт</a><a class="btn line" href="#catalog">Смотреть каталог</a></div>
-    <p class="plaque"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.500 6.500h11v10h-11zM13.500 10h4l4 3.500v3h-8z"/><circle cx="7" cy="17.500" r="2"/><circle cx="17.500" cy="17.500" r="2"/></svg><span id="delivery">Доставка по Манасу</span></p>
+    <div class="btns"><a class="btn full" href="#builder">Заказать торт</a><a class="btn ghost" href="#catalog">Смотреть каталог</a></div>
+    <p class="plaque" id="delivery">Доставка по Манасу</p>
   </div>
 </section>
 
@@ -55,16 +81,16 @@
 
 <section class="catalog" id="catalog">
   <div class="in">
-    <div class="title"><h2>Торты на заказ</h2><p>Выберите готовый рецепт или возьмите его за основу в&nbsp;конструкторе. К назначенному дню торт приедет свежим.</p></div>
+    <div class="title"><span class="rule"><i></i></span><h2>Торты на заказ</h2><p>Выберите готовый рецепт или возьмите его за основу в&nbsp;конструкторе. К назначенному дню торт приедет свежим.</p></div>
     <div class="filters" id="filters" role="group" aria-label="Категории тортов"></div>
     <div class="cards" id="cards" aria-live="polite"></div>
-    <button class="btn dark more" id="more" hidden>Показать все торты</button>
+    <button class="btn more" id="more" hidden>Показать все торты</button>
   </div>
 </section>
 
 <section class="builder" id="builder">
   <div class="in">
-    <div class="title"><h2>Соберите свой торт</h2><p>Меняйте начинку, крем и декор. Цена считается сразу.</p></div>
+    <div class="title"><span class="rule"><i></i></span><h2>Соберите свой торт</h2><p>Меняйте начинку, крем и декор. Цена считается сразу.</p></div>
     <form id="bform" novalidate>
       <div class="stage">
         <div class="cake" id="cake">
@@ -72,7 +98,7 @@
           <svg viewBox="0 0 800 800" aria-hidden="true"><path id="arc" fill="none" d="M191 434Q400 504 609 434"/><text text-anchor="middle"><textPath href="#arc" startOffset="50%" id="lettering"></textPath></text></svg>
         </div>
         <figure class="slice"><img id="slice" alt="" width="450" height="450"><figcaption id="sliceName"></figcaption></figure>
-        <div class="sum"><span id="sumText"></span><b><output id="total">0</output> сом</b></div>
+        <div class="sum"><span id="sumText"></span><b class="num"><output id="total">0</output> сом</b></div>
       </div>
       <div class="choices">
         <div id="groups"></div>
@@ -84,21 +110,22 @@
         </div>
         <input class="trap" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
         <p class="status" role="status"></p>
-        <button class="btn gold wide">Отправить заказ в WhatsApp</button>
+        <button class="btn pale wide">Отправить заказ в WhatsApp</button>
       </div>
     </form>
   </div>
 </section>
 
 <section class="gallery" id="gallery">
-  <div class="in"><div class="title"><h2>Наши работы</h2><p>Нажмите на фото, чтобы рассмотреть детали.</p></div></div>
+  <div class="in"><div class="title"><span class="rule"><i></i></span><h2>Наши работы</h2><p>Нажмите на фото, чтобы рассмотреть детали.</p></div></div>
   <div class="mosaic" id="mosaic"></div>
 </section>
 
 <section class="about" id="about">
   <div class="in">
-    <div class="story"><h2>О кондитерской</h2><div id="story"></div></div>
-    <div class="people" id="people"><figure><img id="kitchen" src="img/kitchen.webp" width="1400" height="1000" loading="lazy" alt="Рабочий стол кондитера: крем, скалка и ягоды"></figure></div>
+    <div class="story"><span class="rule"><i></i></span><h2>О нас</h2><div id="story"></div></div>
+    <div class="people" id="people"><figure class="dev"><img id="kitchen" src="img/kitchen.webp" width="1400" height="1000" loading="lazy" alt="Рабочий стол кондитера: крем, скалка и ягоды"></figure></div>
+    <span class="hr"></span>
     <ul class="pros">
       <li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 43V20M24 30C12 30 8 22 8 12c10 0 16 6 16 18zM24 24c0-10 5-16 16-17 0 11-5 17-16 17z"/></svg><h3>Натуральные продукты</h3><p>Сливочное масло, свежие яйца, ягоды и настоящий шоколад.</p></li>
       <li><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="18"/><path d="M24 13v11l8 5"/></svg><h3>Делаем за 24 часа</h3><p>Закажите сегодня, и завтра торт будет готов к празднику.</p></li>
@@ -108,15 +135,15 @@
 </section>
 
 <section class="reviews" id="reviews">
-  <div class="in"><div class="title"><h2>Отзывы</h2></div><div id="rev"></div></div>
+  <div class="in"><div class="title"><span class="rule"><i></i></span><h2>Отзывы</h2></div><div id="rev"></div></div>
 </section>
 
 <section class="contacts" id="contacts">
   <div class="in">
     <div class="info">
-      <h2>Контакты</h2>
+      <span class="rule"><i></i></span><h2>Контакты</h2>
       <dl id="cinfo"></dl>
-      <a class="btn wa" data-wa="Здравствуйте! Хочу заказать торт." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21l1.700-5A9 9 0 1 1 8.200 19.400zM8.500 8c-.5 3 3.500 7.500 7 7.500.8 0 1.500-1 1.500-1.800l-2.300-1.200-1.200 1.200c-1.500-.6-2.700-1.800-3.300-3.300L11.400 9 10.300 7c-.8 0-1.600.3-1.800 1z"/></svg>Написать в WhatsApp</a>
+      <a class="btn ghost" data-wa="Здравствуйте! Хочу заказать торт." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21l1.700-5A9 9 0 1 1 8.200 19.400zM8.500 8c-.5 3 3.500 7.500 7 7.500.8 0 1.500-1 1.500-1.800l-2.300-1.200-1.200 1.200c-1.500-.6-2.700-1.800-3.300-3.300L11.400 9 10.300 7c-.8 0-1.600.3-1.800 1z"/></svg>Написать в WhatsApp</a>
       <div class="map" id="map"></div>
     </div>
     <form id="oform" class="card" novalidate>
@@ -128,13 +155,13 @@
       <div class="f"><label for="o-budget">Бюджет</label><select id="o-budget" name="budget"><option>До 2 000 сом</option><option selected>2 000–4 000 сом</option><option>4 000–8 000 сом</option><option>Больше 8 000 сом</option></select></div>
       <input class="trap" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
       <p class="status" role="status"></p>
-      <button class="btn gold wide">Отправить в WhatsApp</button>
+      <button class="btn full wide">Отправить в WhatsApp</button>
     </form>
   </div>
 </section>
 </main>
 
-<footer><div class="in"><p>Royal Кондитерская, Манас. Десерты, достойные короны.</p><p id="demo" hidden>Демо-версия: цены, часы работы и изображения тортов приведены для примера.</p><a href="admin/">Вход для кондитера</a></div></footer>
+<footer><div class="in"><p>Королевский пир, Манас. Десерты, достойные короны.</p><p id="demo" hidden>Демо-версия: цены, часы работы и изображения тортов приведены для примера.</p><a href="admin/">Вход для кондитера</a></div></footer>
 
 <a class="float" data-wa="Здравствуйте! Хочу заказать торт." target="_blank" rel="noopener" aria-label="Написать в WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21l1.700-5A9 9 0 1 1 8.200 19.400zM8.500 8c-.5 3 3.500 7.500 7 7.500.8 0 1.500-1 1.500-1.800l-2.300-1.200-1.200 1.200c-1.500-.6-2.700-1.800-3.300-3.300L11.400 9 10.300 7c-.8 0-1.600.3-1.800 1z"/></svg></a>
 
@@ -142,6 +169,6 @@
 
 <noscript><style>.catalog,.builder,.gallery{display:none}</style></noscript>
 <script src="config.js"></script>
-<script src="app.js"></script>
+<script src="app.js?3"></script>
 </body>
 </html>

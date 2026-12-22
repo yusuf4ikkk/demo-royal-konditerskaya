@@ -6,7 +6,7 @@ const som = n => Number(n).toLocaleString("ru-RU").replace(/\s/g, "\u00a0");
 const CATS = { all: "Все", custom: "Торты на заказ", wedding: "Свадебные", birthday: "На день рождения", classic: "Классика", mini: "Мини-десерты" };
 const GROUPS = { size: "Размер", filling: "Начинка", cream: "Крем", decor: "Декор" };
 const SLICE = { honey: "medovik", chocolate: "choc", napoleon: "napoleon", fruit: "fruit", pistachio: "pist" };
-const INK = { cheese: "#6b1d2a", ganache: "#e6c866", velvet: "#f3d987", pistachio: "#4a2413" };
+const INK = { cheese: "#4a1218", ganache: "#d9c08a", velvet: "#e6d2a4", pistachio: "#4a2413" };
 let D, raw = "", cat = "all", all = false, pick = {}, shown = 0;
 
 /* ---------- WhatsApp ---------- */
@@ -15,32 +15,33 @@ const wireWa = () => document.querySelectorAll("[data-wa]").forEach(a => a.href 
 
 /* ---------- Витрина ---------- */
 const cakeText = c => `Здравствуйте! Хочу заказать торт «${c.name}» (${c.weight}, ${som(c.price)} сом).`;
-const toBuilder = c => c.builder ? `<button class="btn out" data-build="${esc(c.builder)}">В конструктор</button>` : "";
+const toBuilder = c => c.builder ? `<button class="btn thin" data-build="${esc(c.builder)}">В конструктор</button>` : "";
 
 function drawCards() {
   const list = D.cakes.filter(c => cat === "all" || c.category === cat);
   const cut = !all && cat === "all" && list.length > 6;
   $("#cards").innerHTML = (cut ? list.slice(0, 6) : list).map(c => `<article class="item">
-    <div class="ph"><img src="${esc(c.photo)}" alt="${esc(`${c.name}: ${c.filling}`)}" width="900" height="1125" loading="lazy">${c.status === "stock" ? '<span class="stock">Есть в наличии</span>' : ""}</div>
+    <div class="ph dev"><img src="${esc(c.photo)}" alt="${esc(`${c.name}: ${c.filling}`)}" width="900" height="1125" loading="lazy"></div>
     <h3>${esc(c.name)}</h3><p class="fill">${esc(c.filling)}</p>
-    <div class="row"><b>${som(c.price)} сом</b><span>${esc(c.weight)}</span></div>
-    <div class="two"><a class="btn wa" href="${esc(waLink(cakeText(c)))}" target="_blank" rel="noopener">Заказать в WhatsApp</a>${toBuilder(c)}</div></article>`).join("")
+    <span class="hr"></span><div class="row"><b class="num">${som(c.price)} сом</b><span>${esc(c.weight)}${c.status === "stock" ? ", в наличии" : ""}</span></div>
+    <div class="two"><a class="btn full" href="${esc(waLink(cakeText(c)))}" target="_blank" rel="noopener">Заказать в WhatsApp</a>${toBuilder(c)}</div></article>`).join("")
     || '<p class="none">В этой категории пока пусто. Соберите торт в конструкторе или напишите нам в WhatsApp.</p>';
   $("#more").hidden = !cut;
+  if (typeof eye !== "undefined") watch($("#cards"));
 }
 function drawFilters() {
   $("#filters").innerHTML = Object.entries(CATS).map(([k, v]) => `<button data-cat="${k}" aria-pressed="${k === cat}">${v}</button>`).join("");
 }
 function drawSpecial() {
   const w = D.week && D.cakes.find(c => c.id === D.week.cake), box = $("#special");
-  box.innerHTML = (D.promo ? `<div class="promo"><b>${esc(D.promo.title)}</b>${esc(D.promo.text)}</div>` : "") + (w ? `<div class="week"><img src="${esc(w.photo)}" alt="${esc(w.name)}" width="900" height="1125" loading="lazy"><div>
-    <p class="kind">Торт недели</p><h2>${esc(w.name)}</h2><p>${esc(D.week.text || w.filling)}</p><p class="p">${som(w.price)} сом за ${esc(w.weight)}</p>
-    <a class="btn gold" href="${esc(waLink(cakeText(w)))}" target="_blank" rel="noopener">Заказать в WhatsApp</a></div></div>` : "");
+  box.innerHTML = (D.promo ? `<div class="promo"><b>${esc(D.promo.title)}</b>${esc(D.promo.text)}</div>` : "") + (w ? `<div class="week"><div class="dev"><img src="${esc(w.photo)}" alt="${esc(w.name)}" width="900" height="1125" loading="lazy"></div><div>
+    <p class="kind">Торт недели</p><h2>${esc(w.name)}</h2><p>${esc(D.week.text || w.filling)}</p><span class="rule"><i></i></span><p class="num">${som(w.price)} сом за ${esc(w.weight)}</p>
+    <a class="btn ghost" href="${esc(waLink(cakeText(w)))}" target="_blank" rel="noopener">Заказать в WhatsApp</a></div></div>` : "");
   box.hidden = !box.innerHTML;
 }
 function drawGallery() {
   $("#gallery").hidden = !D.gallery.length;
-  $("#mosaic").innerHTML = D.gallery.map((g, i) => `<button data-i="${i}" aria-label="Открыть фото: ${esc(g.caption || i + 1)}"><img src="${esc(g.photo)}" alt="${esc(g.caption)}" width="900" height="900" loading="lazy"></button>`).join("");
+  $("#mosaic").innerHTML = D.gallery.map((g, i) => `<button class="dev" data-i="${i}" aria-label="Открыть фото: ${esc(g.caption || i + 1)}"><img src="${esc(g.photo)}" alt="${esc(g.caption)}" width="900" height="900" loading="lazy"></button>`).join("");
   $("#reel").innerHTML = D.gallery.map(g => `<figure><img src="${esc(g.photo)}" alt="${esc(g.caption)}" loading="lazy"><figcaption>${esc(g.caption)}</figcaption></figure>`).join("");
 }
 function drawAbout() {
@@ -48,17 +49,17 @@ function drawAbout() {
   $("#story").innerHTML = a.text.split(/\n\s*\n/).filter(Boolean).map(p => `<p>${esc(p)}</p>`).join("");
   if (a.kitchenPhoto) $("#kitchen").src = a.kitchenPhoto;
   $("#baker")?.remove();
-  if (a.bakerPhoto) $("#people").insertAdjacentHTML("afterbegin", `<figure id="baker"><img src="${esc(a.bakerPhoto)}" alt="${esc(a.baker || "Кондитер")}" loading="lazy">${a.baker ? `<figcaption>${esc(a.baker)}</figcaption>` : ""}</figure>`);
+  if (a.bakerPhoto) $("#people").insertAdjacentHTML("afterbegin", `<figure id="baker" class="dev"><img src="${esc(a.bakerPhoto)}" alt="${esc(a.baker || "Кондитер")}" loading="lazy">${a.baker ? `<figcaption>${esc(a.baker)}</figcaption>` : ""}</figure>`);
 }
 function drawReviews() {
-  $("#rev").innerHTML = D.reviews.length ? `<div class="revs">${D.reviews.map(r => `<figure class="rv">${r.cake ? `<img src="${esc(r.cake)}" alt="Торт клиента" loading="lazy">` : ""}<blockquote>${esc(r.text)}</blockquote><figcaption>${r.client ? `<img src="${esc(r.client)}" alt="" loading="lazy">` : ""}${esc(r.name)}</figcaption></figure>`).join("")}</div>`
-    : `<div class="ask"><p>Мы только открываем эту страницу. Если вы уже пробовали наш торт, расскажите о нём и пришлите фото.</p><a class="btn dark" data-wa="Здравствуйте! Хочу оставить отзыв о торте." target="_blank" rel="noopener">Оставить отзыв в WhatsApp</a><img src="img/cut-choc.webp" alt="Кусок шоколадного торта" width="900" height="900" loading="lazy"></div>`;
+  $("#rev").innerHTML = D.reviews.length ? `<div class="revs">${D.reviews.map(r => `<figure class="rv">${r.cake ? `<div class="dev"><img src="${esc(r.cake)}" alt="Торт клиента" loading="lazy"></div>` : ""}<blockquote>${esc(r.text)}</blockquote><figcaption>${r.client ? `<img src="${esc(r.client)}" alt="" loading="lazy">` : ""}${esc(r.name)}</figcaption></figure>`).join("")}</div>`
+    : `<div class="ask"><p>Мы только открываем эту страницу. Если вы уже пробовали наш торт, расскажите о нём и пришлите фото.</p><a class="btn" data-wa="Здравствуйте! Хочу оставить отзыв о торте." target="_blank" rel="noopener">Оставить отзыв в WhatsApp</a></div>`;
 }
 function drawContacts() {
   const c = D.contacts;
   $("#delivery").textContent = c.delivery;
   $("#cinfo").innerHTML = [["Адрес", esc(c.address)], ["Телефон", c.phone && `<a href="tel:${esc(c.phone.replace(/[^\d+]/g, ""))}">${esc(c.phone)}</a>`], ["Часы работы", esc(c.hours)]]
-    .filter(r => r[1]).map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("");
+    .filter(r => r[1]).map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div><span class="hr"></span>`).join("");
   const src = `https://maps.google.com/maps?q=${encodeURIComponent(c.map)}&z=14&hl=ru&output=embed`, m = $("#map");
   if (m.dataset.src !== src) { m.dataset.src = src; m.innerHTML = `<iframe title="Карта: ${esc(c.address)}" loading="lazy" src="${esc(src)}"></iframe>`; }
   $("#demo").hidden = !D.demo;
@@ -196,10 +197,20 @@ const busy = new Set(), fab = new IntersectionObserver(es => { es.forEach(e => b
 document.querySelectorAll("input[type=date]").forEach(i => i.min = tomorrow());
 
 /* ---------- Данные ---------- */
+// Линии прорисовываются, фото проявляются из темноты, когда до них долистали
+const eye = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  const el = e.target, im = el.matches(".dev") && el.querySelector("img"), on = () => el.classList.add("on");
+  eye.unobserve(el);
+  if (im && !im.complete) { im.addEventListener("load", on, { once: true }); im.addEventListener("error", on, { once: true }); } else on();
+}), { threshold: .12 });
+const watch = root => root.querySelectorAll(".rule,.hr,.dev").forEach(x => x.classList.contains("on") || eye.observe(x));
+watch(document);
+
 function draw(text) {
   if (text === raw) return;
   raw = text; D = JSON.parse(text);
-  drawFilters(); drawSpecial(); drawCards(); drawBuilder(); drawGallery(); drawAbout(); drawReviews(); drawContacts(); wireWa();
+  drawFilters(); drawSpecial(); drawCards(); drawBuilder(); drawGallery(); drawAbout(); drawReviews(); drawContacts(); wireWa(); watch(document);
 }
 const load = url => fetch(url).then(r => { if (!r.ok) throw r.status; return r.text(); });
 (async () => {

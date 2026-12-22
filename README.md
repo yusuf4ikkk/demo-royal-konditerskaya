@@ -1,4 +1,4 @@
-# Royal Кондитерская
+# Королевский пир
 
 Сайт кондитерской в Манасе: каталог, конструктор торта, галерея, заказ в WhatsApp и мобильная админка на Django.
 
@@ -70,4 +70,4 @@ python manage.py runserver
 - `python manage.py export_site` обновляет запасную копию каталога `docs/data.json`. Запускайте его, только пока фото стартовые:
   загруженные через админку снимки хранятся на сервере.
 - Изображения тортов в `docs/img` — 3D-рендеры. Замените их своими фото через админку.
-- Шрифты Cormorant и Manrope распространяются по лицензии SIL Open Font License.
+- Шрифты Cormorant Garamond, Forum, Marcellus и Manrope распространяются по лицензии SIL Open Font License.
