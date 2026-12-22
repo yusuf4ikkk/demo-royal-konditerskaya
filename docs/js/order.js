@@ -68,5 +68,10 @@ export function initOrders() {
     send(e.target, { occasion: occasion.value, budget: budget.value }, [`Повод: ${occasion.value}`, `Бюджет: ${budget.value}`]);
   });
   $$("form").forEach(f => f.addEventListener("input", e => { if (e.target.getAttribute("aria-invalid") === "true") mark(e.target); }));
-  $$("input[type=date]").forEach(i => { i.min = tomorrow(); });
+  $$("input[type=date]").forEach(i => {
+    const blank = () => i.classList.toggle("blank", !i.value);
+    i.min = tomorrow();
+    ["input", "change", "blur"].forEach(e => i.addEventListener(e, blank));
+    blank();
+  });
 }

@@ -25,8 +25,8 @@ const picture = {
 };
 const note = {
   size: o => portions(o.kg),
-  filling: o => `${som(o.price)} сом за кг`,
-  cream: o => `${som(o.price)} сом за кг`,
+  filling: o => `${som(o.price)} сом/кг`,
+  cream: o => `${som(o.price)} сом/кг`,
   decor: o => o.price ? `+${som(o.price)} сом` : "включено",
 };
 

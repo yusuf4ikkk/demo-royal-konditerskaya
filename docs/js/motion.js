@@ -42,9 +42,9 @@ export function followScroll() {
     queued = false;
     const y = scrollY, vh = innerHeight, max = document.documentElement.scrollHeight - vh;
     bar.style.setProperty("--read", max > 0 ? (y / max).toFixed(4) : 0);
-    bar.classList.toggle("solid", y > hero.offsetHeight - 80);
+    bar.classList.toggle("solid", y > 24);
     if (isCalm()) return;
-    if (y < hero.offsetHeight) heroImg.style.translate = `0 ${(y * .16).toFixed(1)}px`;
+    if (y < hero.offsetHeight) heroImg.style.translate = `0 ${(y * .12).toFixed(1)}px`;
     const r = road.getBoundingClientRect();
     if (r.top < vh && r.bottom > 0) {
       const p = 1 - r.top / vh;
