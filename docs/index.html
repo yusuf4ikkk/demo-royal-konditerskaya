@@ -17,7 +17,19 @@
 <link rel="preload" as="image" type="image/webp" href="img/hero-w.webp" media="(min-width:821px)" fetchpriority="high">
 <link rel="preload" as="font" type="font/woff2" href="fonts/garamond-cyrillic.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="fonts/forum-cyrillic.woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?3">
+<link rel="stylesheet" href="styles.css?4">
+<link rel="modulepreload" href="js/main.js">
+<link rel="modulepreload" href="js/core.js">
+<link rel="modulepreload" href="js/dom.js">
+<link rel="modulepreload" href="js/store.js">
+<link rel="modulepreload" href="js/icons.js">
+<link rel="modulepreload" href="js/motion.js">
+<link rel="modulepreload" href="js/nav.js">
+<link rel="modulepreload" href="js/catalog.js">
+<link rel="modulepreload" href="js/builder.js">
+<link rel="modulepreload" href="js/order.js">
+<link rel="modulepreload" href="js/gallery.js">
+<link rel="modulepreload" href="js/sections.js">
 <script>
 // Открытие дворца: один раз за визит и только если человек не просил убрать анимацию
 (h => { h.classList.add("js"); try { if (!sessionStorage.palace && !matchMedia("(prefers-reduced-motion:reduce)").matches && !location.hash) h.classList.add("intro"); sessionStorage.palace = 1; } catch {} })(document.documentElement);
@@ -40,8 +52,8 @@
   const root = document.documentElement, gate = document.getElementById("gate");
   if (root.classList.contains("intro")) {
     gate.innerHTML = `<div class="door l">${emblem}</div><div class="door r">${emblem}</div>`;
-    const end = () => { root.classList.remove("intro"); gate.remove(); };
-    const part = () => document.querySelector(".hero img").style.animationPlayState = "running";
+    const end = () => { root.classList.remove("intro", "parting"); gate.remove(); };
+    const part = () => root.classList.add("parting");
     const t1 = setTimeout(part, 2500), t2 = setTimeout(end, 5200);
     // касание не обрывает сцену, а сразу открывает двери
     gate.addEventListener("click", () => { clearTimeout(t1); clearTimeout(t2); part(); gate.querySelectorAll(".door").forEach(d => d.style.animationDelay = "0s"); setTimeout(end, 2600); }, { once: true });
@@ -52,7 +64,7 @@
 
 <header class="site" id="top">
   <a class="logo" href="#top" aria-label="Королевский пир, в начало">
-    <svg viewBox="0 0 64 46" aria-hidden="true"><path d="M10 34 5 11l14 11L32 5l13 17 14-11-5 23zM10 41h44"/></svg>
+    <svg viewBox="0 0 64 46" aria-hidden="true"><path pathLength="1" d="M10 34 5 11l14 11L32 5l13 17 14-11-5 23z"/><path pathLength="1" d="M10 41h44"/></svg>
     <span>Королевский пир</span>
   </a>
   <nav id="nav" aria-label="Главное меню">
@@ -67,13 +79,14 @@
     <source media="(max-width:820px)" srcset="img/hero-m.webp" width="900" height="1800">
     <img src="img/hero-w.webp" width="2000" height="1150" alt="Трёхъярусный бордовый торт с золотой короной и кремовыми розами" fetchpriority="high">
   </picture>
+  <canvas id="dust" aria-hidden="true"></canvas>
   <div class="hero-text">
     <h1>Королевские торты в&nbsp;Манасе</h1>
     <p class="slogan">Десерты, достойные короны</p>
   </div>
   <div class="hero-act">
     <div class="btns"><a class="btn full" href="#builder">Заказать торт</a><a class="btn ghost" href="#catalog">Смотреть каталог</a></div>
-    <p class="plaque" id="delivery">Доставка по Манасу</p>
+    <p class="plaque"><i data-icon="carriage"></i><span id="delivery">Доставка по Манасу</span></p>
   </div>
 </section>
 
@@ -102,11 +115,11 @@
       </div>
       <div class="choices">
         <div id="groups"></div>
-        <div class="f"><label for="b-text">Надпись на торте</label><input id="b-text" name="inscription" maxlength="24" placeholder="С днём рождения, Айжан" autocomplete="off"><small>До 24 символов, бесплатно</small></div>
+        <div class="f"><i data-icon="pen"></i><label for="b-text">Надпись на торте</label><input id="b-text" name="inscription" maxlength="24" placeholder="С днём рождения, Айжан" autocomplete="off"><small>До 24 символов, бесплатно</small></div>
         <div class="pair">
-          <div class="f"><label for="b-date">Дата праздника</label><input id="b-date" name="date" type="date" required></div>
-          <div class="f"><label for="b-name">Ваше имя</label><input id="b-name" name="name" autocomplete="name" maxlength="60" required></div>
-          <div class="f"><label for="b-phone">Телефон</label><input id="b-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+996" maxlength="30" required></div>
+          <div class="f"><i data-icon="calendar"></i><label for="b-date">Дата праздника</label><input id="b-date" name="date" type="date" required></div>
+          <div class="f"><i data-icon="user"></i><label for="b-name">Ваше имя</label><input id="b-name" name="name" autocomplete="name" maxlength="60" required></div>
+          <div class="f"><i data-icon="phone"></i><label for="b-phone">Телефон</label><input id="b-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+996" maxlength="30" required></div>
         </div>
         <input class="trap" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
         <p class="status" role="status"></p>
@@ -127,9 +140,9 @@
     <div class="people" id="people"><figure class="dev"><img id="kitchen" src="img/kitchen.webp" width="1400" height="1000" loading="lazy" alt="Рабочий стол кондитера: крем, скалка и ягоды"></figure></div>
     <span class="hr"></span>
     <ul class="pros">
-      <li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 43V20M24 30C12 30 8 22 8 12c10 0 16 6 16 18zM24 24c0-10 5-16 16-17 0 11-5 17-16 17z"/></svg><h3>Натуральные продукты</h3><p>Сливочное масло, свежие яйца, ягоды и настоящий шоколад.</p></li>
-      <li><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="18"/><path d="M24 13v11l8 5"/></svg><h3>Делаем за 24 часа</h3><p>Закажите сегодня, и завтра торт будет готов к празднику.</p></li>
-      <li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 13h24v21H4zM28 20h9l7 7v7H28z"/><circle cx="13" cy="36" r="4"/><circle cx="35" cy="36" r="4"/></svg><h3>Доставка</h3><p>Привезём торт по Манасу в целости, к нужному часу.</p></li>
+      <li><i data-icon="leaf" class="big"></i><h3>Натуральные продукты</h3><p>Сливочное масло, свежие яйца, ягоды и настоящий шоколад.</p></li>
+      <li><i data-icon="clock" class="big"></i><h3>Делаем за 24 часа</h3><p>Закажите сегодня, и завтра торт будет готов к празднику.</p></li>
+      <li><i data-icon="carriage" class="big"></i><h3>Доставка</h3><p>Привезём торт по Манасу в целости, к нужному часу.</p></li>
     </ul>
   </div>
 </section>
@@ -138,21 +151,23 @@
   <div class="in"><div class="title"><span class="rule"><i></i></span><h2>Отзывы</h2></div><div id="rev"></div></div>
 </section>
 
+<div class="road" aria-hidden="true"><i data-icon="carriage"></i></div>
+
 <section class="contacts" id="contacts">
   <div class="in">
     <div class="info">
       <span class="rule"><i></i></span><h2>Контакты</h2>
       <dl id="cinfo"></dl>
-      <a class="btn ghost" data-wa="Здравствуйте! Хочу заказать торт." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21l1.700-5A9 9 0 1 1 8.200 19.400zM8.500 8c-.5 3 3.500 7.500 7 7.500.8 0 1.500-1 1.500-1.800l-2.300-1.200-1.200 1.200c-1.500-.6-2.700-1.800-3.300-3.300L11.400 9 10.300 7c-.8 0-1.600.3-1.800 1z"/></svg>Написать в WhatsApp</a>
+      <a class="btn ghost" data-wa="Здравствуйте! Хочу заказать торт." target="_blank" rel="noopener"><i data-icon="chat"></i>Написать в WhatsApp</a>
       <div class="map" id="map"></div>
     </div>
     <form id="oform" class="card" novalidate>
       <h3>Заказать торт</h3><p>Расскажите о празднике. Мы предложим торт и точную цену.</p>
-      <div class="f"><label for="o-name">Имя</label><input id="o-name" name="name" autocomplete="name" maxlength="60" required></div>
-      <div class="f"><label for="o-phone">Телефон</label><input id="o-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+996" maxlength="30" required></div>
-      <div class="f"><label for="o-date">Дата праздника</label><input id="o-date" name="date" type="date" required></div>
-      <div class="f"><label for="o-occ">Повод</label><select id="o-occ" name="occasion"><option>День рождения</option><option>Свадьба</option><option>Юбилей</option><option>Детский праздник</option><option>Той</option><option>Без повода</option></select></div>
-      <div class="f"><label for="o-budget">Бюджет</label><select id="o-budget" name="budget"><option>До 2 000 сом</option><option selected>2 000–4 000 сом</option><option>4 000–8 000 сом</option><option>Больше 8 000 сом</option></select></div>
+      <div class="f"><i data-icon="user"></i><label for="o-name">Имя</label><input id="o-name" name="name" autocomplete="name" maxlength="60" required></div>
+      <div class="f"><i data-icon="phone"></i><label for="o-phone">Телефон</label><input id="o-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+996" maxlength="30" required></div>
+      <div class="f"><i data-icon="calendar"></i><label for="o-date">Дата праздника</label><input id="o-date" name="date" type="date" required></div>
+      <div class="f"><i data-icon="gift"></i><label for="o-occ">Повод</label><select id="o-occ" name="occasion"><option>День рождения</option><option>Свадьба</option><option>Юбилей</option><option>Детский праздник</option><option>Той</option><option>Без повода</option></select></div>
+      <div class="f"><i data-icon="wallet"></i><label for="o-budget">Бюджет</label><select id="o-budget" name="budget"><option>До 2 000 сом</option><option selected>2 000–4 000 сом</option><option>4 000–8 000 сом</option><option>Больше 8 000 сом</option></select></div>
       <input class="trap" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
       <p class="status" role="status"></p>
       <button class="btn full wide">Отправить в WhatsApp</button>
@@ -161,14 +176,14 @@
 </section>
 </main>
 
-<footer><div class="in"><p>Королевский пир, Манас. Десерты, достойные короны.</p><p id="demo" hidden>Демо-версия: цены, часы работы и изображения тортов приведены для примера.</p><a href="admin/">Вход для кондитера</a></div></footer>
+<footer><div class="in"><p>Королевский пир, Манас. Десерты, достойные короны.</p><p id="demo" hidden>Демо-версия: цены, часы работы и изображения тортов приведены для примера.</p><a href="admin/">Вход для кондитера</a></div><a class="float" data-wa="Здравствуйте! Хочу заказать торт." target="_blank" rel="noopener" aria-label="Написать в WhatsApp"><i data-icon="chat"></i></a></footer>
 
-<a class="float" data-wa="Здравствуйте! Хочу заказать торт." target="_blank" rel="noopener" aria-label="Написать в WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21l1.700-5A9 9 0 1 1 8.200 19.400zM8.500 8c-.5 3 3.500 7.500 7 7.500.8 0 1.500-1 1.500-1.800l-2.300-1.200-1.200 1.200c-1.500-.6-2.700-1.800-3.300-3.300L11.400 9 10.300 7c-.8 0-1.600.3-1.800 1z"/></svg></a>
 
-<dialog id="box" aria-label="Фото"><div class="reel" id="reel"></div><button class="x" data-x aria-label="Закрыть"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button><button class="ar l" data-go="-1" aria-label="Предыдущее фото"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button><button class="ar r" data-go="1" aria-label="Следующее фото"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button></dialog>
+<dialog id="box" aria-label="Фото"><div class="reel" id="reel"></div><button class="x" data-x autofocus aria-label="Закрыть"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button><button class="ar l" data-go="-1" aria-label="Предыдущее фото"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button><button class="ar r" data-go="1" aria-label="Следующее фото"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button></dialog>
 
 <noscript><style>.catalog,.builder,.gallery{display:none}</style></noscript>
 <script src="config.js"></script>
-<script src="app.js?3"></script>
+<!-- Если скрипт не загрузится, страница останется видимой без анимаций -->
+<script type="module" src="js/main.js" onerror="document.documentElement.classList.remove('js')"></script>
 </body>
 </html>

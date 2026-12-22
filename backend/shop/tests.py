@@ -146,6 +146,6 @@ class ShopTests(TestCase):
         self.assertEqual([wa_digits(x) for x in ("0700123456", "700 123 456", "+996 700 123-456")], ["996700123456"] * 3)
 
     def test_site_files(self):
-        for u in ("/", "/app.js", "/styles.css", "/config.js", "/icon.svg"):
+        for u in ("/", "/js/main.js", "/styles.css", "/config.js", "/icon.svg"):
             self.assertEqual(self.client.get(u).status_code, 200, u)
         self.assertIn(self.client.get("/../backend/manage.py").status_code, (404,))

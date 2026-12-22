@@ -12,6 +12,6 @@ urlpatterns = [
     re_path(r"^media/(?P<path>.+)$", serve, {"document_root": settings.MEDIA_ROOT}),
     # Витрину может отдавать и сам Django, тогда GitHub Pages не нужен
     path("", serve, {"document_root": settings.SITE_DIR, "path": "index.html"}),
-    re_path(r"^(?P<path>(?:img|fonts)/.+|[\w-]+\.(?:css|js|json|txt|xml|svg|png))$",
+    re_path(r"^(?P<path>(?:img|fonts|js)/.+|[\w-]+\.(?:css|js|json|txt|xml|svg|png))$",
             serve, {"document_root": settings.SITE_DIR}),
 ]

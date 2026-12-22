@@ -50,7 +50,7 @@ nav{display:flex;gap:clamp(16px,2.300vw,36px)}nav a{text-decoration:none;font-si
 /* первый экран */
 .hero{position:relative;height:100svh;min-height:620px;max-height:1100px;overflow:hidden;color:var(--ivory);background:var(--choc);display:flex;flex-direction:column;justify-content:space-between;padding:92px var(--g) 26px;text-align:center}
 .hero picture{position:absolute;inset:0}.hero img{width:100%;height:100%;object-fit:cover;object-position:50% 50%}
-.js .hero img{animation:appear 3.600s var(--ease) both}.intro .hero img{animation-play-state:paused}@keyframes appear{from{transform:scale(1.07);opacity:.15}}
+.js .hero img{animation:appear 3.600s var(--ease) both}.intro:not(.parting) .hero img{animation-play-state:paused}@keyframes appear{from{transform:scale(1.07);opacity:.15}}
 .hero picture::after{content:"";position:absolute;inset:0;background:linear-gradient(rgb(26 15 10/.92),rgb(26 15 10/.35) 28%,transparent 40%,transparent 66%,rgb(26 15 10/.94) 90%)}
 .hero-text,.hero-act{position:relative}.hero h1{font-size:clamp(27px,8.300vw,40px);letter-spacing:.1em;margin-right:-.1em}
 .slogan{font:400 18px/1.4 var(--sub);color:var(--gold);margin-top:12px;letter-spacing:.03em}
@@ -135,3 +135,52 @@ footer{background:var(--choc);color:#cdbfa9;font-size:14px;border-top:1px solid 
 .door .seal{opacity:0;transform-origin:200px 268px;animation:press .7s 1.700s var(--ease) forwards}@keyframes press{from{opacity:0;transform:scale(1.35)}to{opacity:1;transform:none}}
 .door .seal text{font-size:36px;letter-spacing:0;fill:#d9b9a8;font-weight:400}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+/* ---------- Иконки ---------- */
+.ic{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:1.700;stroke-linecap:round;stroke-linejoin:round}.ic.big{width:62px;height:62px;stroke-width:1}
+.js .ic>*,.js .ic g>*{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.800s var(--slow)}.js .ic.on>*,.js .ic.on g>*{stroke-dashoffset:0}
+.btn .ic{width:23px;height:23px;stroke-width:1.500}.float .ic{width:30px;height:30px;stroke-width:1.400}
+.plaque{display:flex;align-items:center;justify-content:center;gap:12px}.plaque .ic{width:34px;height:34px;color:var(--gold);stroke-width:1.200}
+.filters button{display:grid;justify-items:center;gap:8px;white-space:nowrap}.filters .ic{width:38px;height:38px;stroke-width:1.100;color:var(--soft);transition:color .6s}.filters [aria-pressed=true] .ic{color:var(--bord)}
+.row span{display:inline-flex;align-items:center;gap:7px}.row .ic{width:17px;height:17px;stroke-width:2}
+.pros .ic{color:var(--bord);width:66px;height:66px}.kind{margin-top:-6px}.week .ic.big{color:var(--gold)}
+.promo{display:flex;align-items:center;justify-content:center;gap:20px;text-align:left}.promo .ic{width:42px;height:42px;stroke-width:1.200;color:var(--gold)}
+.info dl div{display:grid;grid-template-columns:34px 1fr;column-gap:18px;align-items:start;border-bottom:1px solid var(--hair)}.info dl .ic{grid-row:1/3;width:34px;height:34px;stroke-width:1.200;color:var(--gold);margin-top:7px}
+.f{position:relative}.f>.ic{position:absolute;left:0;top:41px;width:22px;height:22px;stroke-width:1.500;color:var(--gold);pointer-events:none}.f:has(>.ic) input,.f:has(>.ic) select{padding-left:36px}
+.opt label{grid-template-columns:auto 1fr;align-items:center;gap:13px}.opt label>span:last-child{display:grid}.opt .ic{width:34px;height:34px;stroke-width:1.200;color:var(--gold)}
+.swatch{width:32px;height:32px;border-radius:50%;background:radial-gradient(circle at 34% 28%,rgb(255 255 255/.34),transparent 46%),var(--c);border:1px solid var(--gold)}
+.opt label:has(:checked) .ic>*,.filters [aria-pressed=true] .ic>*{animation:ink 1.100s var(--slow)}@keyframes ink{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.opt label:has(:checked) .swatch{animation:pour .8s var(--ease)}@keyframes pour{from{transform:scale(.55)}}
+.mosaic button{position:relative}.mosaic .ic{position:absolute;right:14px;bottom:14px;width:26px;height:26px;color:var(--ivory);stroke-width:1.400;opacity:.85}
+@media(hover:hover){.pros li:hover .ic>*,.pros li:hover .ic g>*,.btn:hover .ic>*,.filters button:hover .ic>*{animation:ink 1.100s var(--slow)}.mosaic .ic{opacity:0;transition:opacity .6s}.mosaic button:hover .ic,.mosaic button:focus-visible .ic{opacity:1}}
+
+/* ---------- Движение ---------- */
+/* заголовки загораются по буквам */
+.js [data-split] .w{white-space:nowrap}.js [data-split] .w span{opacity:0;transition:opacity 1.100s calc(var(--i)*42ms) var(--ease)}.js [data-split].on .w span{opacity:1}
+.intro:not(.parting) .hero h1.on .w span{opacity:0}
+.js .rise{opacity:0;translate:0 14px;transition:opacity 1.400s var(--ease),translate 1.400s var(--ease)}.js .rise.on{opacity:1;translate:none}
+/* первый экран: пыль и очередь появления после открытия дверей */
+#dust{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.js .slogan,.js .hero-act{animation:come 1.600s .9s var(--ease) both}.js .hero-act{animation-delay:1.300s}.intro:not(.parting) .slogan,.intro:not(.parting) .hero-act{animation-play-state:paused}@keyframes come{from{opacity:0;translate:0 12px}}
+/* золотая нить под шапкой показывает, сколько прочитано */
+.site::after{content:"";position:absolute;inset:auto 0 0;height:1px;background:var(--gold);transform:scaleX(var(--read,0));transform-origin:0 0}
+.logo path{stroke-dasharray:1}@media(hover:hover){.logo:hover path{animation:ink 1.400s var(--slow)}}
+nav a[aria-current]{background-size:100% 1px}
+@media(max-width:940px){nav a{opacity:0;translate:0 16px;transition:opacity .7s var(--ease),translate .7s var(--ease)}nav.open a{opacity:1;translate:none;transition-delay:calc(var(--i)*70ms + .15s)}nav a[aria-current]{background-size:36% 1px}}
+/* кнопки: по нажатию подаются, при наведении по ним проходит отсвет */
+.btn{position:relative;overflow:hidden;transition:background-color .7s var(--ease),color .7s var(--ease),border-color .7s,scale .35s var(--ease)}.btn:active{scale:.98}
+.btn::before{content:"";position:absolute;inset:0 auto 0 0;width:45%;background:linear-gradient(100deg,transparent,rgb(247 241 230/.16),transparent);transform:translateX(-110%)}@media(hover:hover){.btn:hover::before{transform:translateX(340%);transition:transform 1.300s var(--ease)}.item .ph img,.mosaic img{scale:1;transition:opacity 2s var(--ease),transform 2.800s var(--ease),scale 1.600s var(--ease)}.item:hover .ph img,.mosaic button:hover img{scale:1.045}}
+/* конструктор */
+.cake{transform:scale(var(--size,1))}.crumb{position:absolute;top:34%;width:4px;height:4px;border-radius:50%;background:var(--gold);opacity:0;pointer-events:none}
+.status{display:flex;align-items:center;gap:20px}.wax{width:84px;flex:none;animation:stamp .9s var(--ease) both}.wax circle,.wax .mark{fill:none;stroke:#d9b9a8;stroke-width:1.300;stroke-linejoin:round;stroke-linecap:round}@keyframes stamp{0%{opacity:0;transform:scale(1.9) rotate(-14deg)}55%{opacity:1;transform:scale(.94) rotate(2deg)}100%{transform:none}}
+/* карета едет по золотой линии вслед за прокруткой */
+.road{position:relative;height:112px;overflow:hidden;border-bottom:1px solid var(--hair);background:var(--ivory)}.road .ic{position:absolute;left:0;bottom:-7px;width:82px;height:82px;stroke-width:.900;color:var(--bord);transform:translateX(var(--x,40vw))}.road{border-color:var(--gold)}
+.road .wheel{transform-box:fill-box;transform-origin:center;transform:rotate(var(--turn,0deg))}
+.reviews .in{padding-bottom:clamp(56px,7vw,100px)}
+@media(min-width:821px){.plaque{justify-content:flex-start}}
+.info dd,.promo b,.ask p{font-variant-numeric:lining-nums}
+/* переходы между состояниями */
+[data-vt=filter] .item{view-transition-name:var(--vt)}[data-vt=filter] .site{view-transition-name:site}[data-vt=filter] .float{view-transition-name:float}
+::view-transition-group(*){animation-duration:.75s;animation-timing-function:cubic-bezier(.22,.61,.2,1)}::view-transition-old(root),::view-transition-new(root){animation-duration:.55s}
+[data-vt=photo] dialog{transition:none}
+@media(prefers-reduced-motion:reduce){.js .ic>*,.js .ic g>*{stroke-dashoffset:0}.js .rise{opacity:1;translate:none}}
