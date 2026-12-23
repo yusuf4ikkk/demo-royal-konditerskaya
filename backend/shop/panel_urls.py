@@ -27,7 +27,6 @@ urlpatterns = [
     path("more/promo/", p.promo, name="promo"),
     path("more/contacts/", p.contacts, name="contacts"),
     path("more/about/", p.about, name="about"),
-    path("more/prices/", p.prices, name="prices"),
     path("more/reviews/", p.reviews, name="reviews"),
     path("more/reviews/new/", p.review, name="review_new"),
     path("more/reviews/<int:pk>/", p.review, name="review"),

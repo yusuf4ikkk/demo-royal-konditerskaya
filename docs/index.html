@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Торты на заказ в Манасе | Королевский пир</title>
-<meta name="description" content="Торты, бенто, десерты и выпечка в Манасе. Соберите свой торт в конструкторе и сразу увидите, из чего складывается цена. Доставка по Манасу и два магазина.">
+<meta name="description" content="Торты, бенто, десерты и выпечка в Манасе. Закажите торт в WhatsApp за минуту. Доставка по Манасу и два магазина.">
 <!-- Демо-версия не должна попадать в поиск вместо страниц кондитерской. При запуске строку убрать. -->
 <meta name="robots" content="noindex">
 <link rel="canonical" href="https://yusuf4ikkk.github.io/demo-royal-konditerskaya/">
 <meta property="og:type" content="website"><meta property="og:locale" content="ru_KG">
 <meta property="og:title" content="Королевский пир: королевские торты в Манасе">
-<meta property="og:description" content="Десерты, достойные короны. Каталог, конструктор торта и заказ в WhatsApp.">
+<meta property="og:description" content="Десерты, достойные короны. Каталог и заказ в WhatsApp.">
 <meta property="og:image" content="https://yusuf4ikkk.github.io/demo-royal-konditerskaya/img/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#1A0F0A">
@@ -19,45 +19,41 @@
 <link rel="preload" as="image" type="image/webp" href="img/hero.webp" fetchpriority="high">
 <link rel="preload" as="image" type="image/webp" href="img/logo-crown.webp">
 <link rel="preload" as="font" type="font/woff2" href="fonts/korolevskiy-cyrillic.woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?26">
+<link rel="stylesheet" href="styles.css?27">
 <!-- Версия у всех модулей одна: старые файлы из кэша не смешаются с новыми -->
 <script type="importmap">
 {
  "imports": {
-  "./js/core.js": "./js/core.js?26",
-  "./js/dom.js": "./js/dom.js?26",
-  "./js/store.js": "./js/store.js?26",
-  "./js/icing.js": "./js/icing.js?26",
-  "./js/icons.js": "./js/icons.js?26",
-  "./js/motion.js": "./js/motion.js?26",
-  "./js/nav.js": "./js/nav.js?26",
-  "./js/catalog.js": "./js/catalog.js?26",
-  "./js/builder.js": "./js/builder.js?26",
-  "./js/order.js": "./js/order.js?26",
-  "./js/gallery.js": "./js/gallery.js?26",
-  "./js/carousel.js": "./js/carousel.js?26",
-  "./js/fields.js": "./js/fields.js?26",
-  "./js/cart.js": "./js/cart.js?26",
-  "./js/sections.js": "./js/sections.js?26"
+  "./js/core.js": "./js/core.js?27",
+  "./js/dom.js": "./js/dom.js?27",
+  "./js/store.js": "./js/store.js?27",
+  "./js/icons.js": "./js/icons.js?27",
+  "./js/motion.js": "./js/motion.js?27",
+  "./js/nav.js": "./js/nav.js?27",
+  "./js/catalog.js": "./js/catalog.js?27",
+  "./js/order.js": "./js/order.js?27",
+  "./js/gallery.js": "./js/gallery.js?27",
+  "./js/carousel.js": "./js/carousel.js?27",
+  "./js/fields.js": "./js/fields.js?27",
+  "./js/cart.js": "./js/cart.js?27",
+  "./js/sections.js": "./js/sections.js?27"
  }
 }
 </script>
-<link rel="modulepreload" href="js/main.js?26">
-<link rel="modulepreload" href="js/core.js?26">
-<link rel="modulepreload" href="js/dom.js?26">
-<link rel="modulepreload" href="js/store.js?26">
-<link rel="modulepreload" href="js/icing.js?26">
-<link rel="modulepreload" href="js/icons.js?26">
-<link rel="modulepreload" href="js/motion.js?26">
-<link rel="modulepreload" href="js/nav.js?26">
-<link rel="modulepreload" href="js/catalog.js?26">
-<link rel="modulepreload" href="js/builder.js?26">
-<link rel="modulepreload" href="js/order.js?26">
-<link rel="modulepreload" href="js/gallery.js?26">
-<link rel="modulepreload" href="js/carousel.js?26">
-<link rel="modulepreload" href="js/fields.js?26">
-<link rel="modulepreload" href="js/cart.js?26">
-<link rel="modulepreload" href="js/sections.js?26">
+<link rel="modulepreload" href="js/main.js?27">
+<link rel="modulepreload" href="js/core.js?27">
+<link rel="modulepreload" href="js/dom.js?27">
+<link rel="modulepreload" href="js/store.js?27">
+<link rel="modulepreload" href="js/icons.js?27">
+<link rel="modulepreload" href="js/motion.js?27">
+<link rel="modulepreload" href="js/nav.js?27">
+<link rel="modulepreload" href="js/catalog.js?27">
+<link rel="modulepreload" href="js/order.js?27">
+<link rel="modulepreload" href="js/gallery.js?27">
+<link rel="modulepreload" href="js/carousel.js?27">
+<link rel="modulepreload" href="js/fields.js?27">
+<link rel="modulepreload" href="js/cart.js?27">
+<link rel="modulepreload" href="js/sections.js?27">
 <script>
 // Открытие дворца: один раз за визит и только если человек не просил убрать анимацию
 (h => { h.classList.add("js"); try { if (!sessionStorage.palace && !matchMedia("(prefers-reduced-motion:reduce)").matches && !location.hash && !location.search.includes("cake=")) h.classList.add("intro"); sessionStorage.palace = 1; } catch {} })(document.documentElement);
@@ -93,7 +89,7 @@
     <img src="img/logo-crown.webp" width="232" height="148" alt=""><img src="img/logo-word.webp" width="420" height="95" alt="">
   </a>
   <nav id="nav" aria-label="Главное меню">
-    <a href="#catalog">Каталог</a><a href="#builder">Конструктор</a><a href="#gallery">Наши работы</a><a href="#about">О нас</a><a href="#reviews">Отзывы</a><a href="#contacts">Контакты</a>
+    <a href="#catalog">Каталог</a><a href="#gallery">Наши работы</a><a href="#about">О нас</a><a href="#reviews">Отзывы</a><a href="#contacts">Контакты</a>
   </nav>
   <button class="bag" id="cartOpen" type="button" aria-label="Корзина пуста"><i data-icon="bag"></i><b id="cartCount"></b></button>
   <button class="burger" id="burger" aria-expanded="false" aria-controls="nav" aria-label="Меню"><i></i><i></i></button>
@@ -107,7 +103,7 @@
   </div>
   <img src="img/hero.webp" width="1160" height="1270" alt="Трёхъярусный бордовый торт с золотой короной и кремовыми розами" fetchpriority="high">
   <div class="hero-act">
-    <div class="btns"><a class="btn full" href="#builder">Заказать торт</a><a class="btn ghost" href="#catalog">Смотреть каталог</a></div>
+    <div class="btns"><a class="btn full" href="#oform">Заказать торт</a><a class="btn ghost" href="#catalog">Смотреть каталог</a></div>
     <p class="plaque"><i data-icon="truck"></i><span id="delivery">Доставка по Манасу</span></p>
   </div>
 </section>
@@ -121,39 +117,6 @@
     <div class="sort"><label for="sort">Показать сначала</label><select id="sort"><option value="">Популярные</option><option value="cheap">Подешевле</option><option value="dear">Подороже</option></select></div>
     <div class="cards" id="cards" aria-live="polite"></div>
     <button class="btn more" id="more" hidden>Показать все торты</button>
-  </div>
-</section>
-
-<section class="builder" id="builder">
-  <div class="in">
-    <div class="title"><h2>Соберите свой торт</h2><p>Внизу увидите, из чего складывается цена.</p></div>
-    <form id="bform" novalidate>
-      <div class="stage">
-        <div class="cake" id="cake">
-          <img id="cakeA" alt="" width="800" height="800"><img id="cakeB" alt="" width="800" height="800">
-          <canvas class="lettering" aria-hidden="true"></canvas>
-        </div>
-        <figure class="slice"><img id="slice" alt="" width="450" height="450"><figcaption id="sliceName"></figcaption></figure>
-        <div class="sum"><span id="sumText"></span><b class="num"><output id="total">0</output> сом</b></div>
-      </div>
-      <div class="choices">
-        <div class="guests" id="guestsBox"><i data-icon="guests"></i><p>Сколько гостей?<small id="guestsHint" role="status">Подберём вес торта</small></p><div class="qty"><button type="button" data-g="-2" aria-label="Меньше гостей">−</button><b class="num" id="guests">14</b><button type="button" data-g="2" aria-label="Больше гостей">+</button></div></div>
-        <div id="groups"></div>
-        <div class="f"><i data-icon="pen"></i><label for="b-text">Надпись на торте</label><input id="b-text" name="inscription" maxlength="24" placeholder="С днём рождения, Айжан" autocomplete="off"><small>Напишем кремом сверху. До 24 символов, бесплатно</small><div class="cake near" id="near" aria-hidden="true"><img id="nearPic" class="on" alt="" width="800" height="800"><canvas class="lettering"></canvas></div></div>
-        <div class="bill"><h3>Как получилась цена</h3><dl id="bill"></dl><p class="demo-note" data-demo="prices" hidden>Цены конструктора пока для примера.</p></div>
-        <div class="pair" id="finish">
-          <h3>Оформить заказ</h3>
-          <div class="f"><i data-icon="calendar"></i><label for="b-date">Дата праздника</label><input id="b-date" name="date" type="date" required></div>
-          <div data-way="b"></div>
-          <div class="f"><i data-icon="user"></i><label for="b-name">Ваше имя</label><input id="b-name" name="name" autocomplete="name" enterkeyhint="next" maxlength="60" required></div>
-          <div class="f"><i data-icon="phone"></i><label for="b-phone">Телефон</label><input id="b-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" enterkeyhint="done" placeholder="0700 123 456" maxlength="30" required></div>
-        </div>
-        <input class="trap" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <p class="status" role="status"></p>
-        <button class="btn pale wide">Отправить заказ в WhatsApp</button>
-        <div class="also"><button type="button" class="btn ghost" id="toCart"><i data-icon="bag"></i>В корзину</button><button type="button" class="btn ghost" id="share"><i data-icon="share"></i>Поделиться</button></div>
-      </div>
-    </form>
   </div>
 </section>
 
@@ -208,6 +171,7 @@
       <div data-way="o"></div>
       <div class="f"><i data-icon="gift"></i><label for="o-occ">Повод</label><select id="o-occ" name="occasion"><option>День рождения</option><option>Свадьба</option><option>Юбилей</option><option>Детский праздник</option><option>Той</option><option>Без повода</option></select></div>
       <div class="f"><i data-icon="wallet"></i><label for="o-budget">Бюджет</label><select id="o-budget" name="budget"><option>До 2 000 сом</option><option selected>2 000–4 000 сом</option><option>4 000–8 000 сом</option><option>Больше 8 000 сом</option></select></div>
+      <div class="f"><i data-icon="pen"></i><label for="o-wish">Пожелания</label><input id="o-wish" name="wish" autocomplete="off" enterkeyhint="done" maxlength="200" placeholder="Вес, начинка, надпись на торте"></div>
       <input class="trap" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
       <p class="status" role="status"></p>
       <button class="btn full wide">Отправить в WhatsApp</button>
@@ -221,9 +185,9 @@
     <p>Торты, бенто, десерты и выпечка в Манасе. Уже пять лет.</p>
     <p class="social"><a href="https://www.instagram.com/korolevskiy_kg/" target="_blank" rel="noopener"><i data-icon="instagram"></i>Instagram</a><a data-wa="Здравствуйте! Хочу заказать торт." target="_blank" rel="noopener"><i data-icon="chat"></i>WhatsApp</a></p></div>
   <nav aria-labelledby="f1"><h3 id="f1">Каталог</h3><ul><li><a href="#catalog" data-pick="cake">Торты</a></li><li><a href="#catalog" data-pick="wedding">Свадебные</a></li><li><a href="#catalog" data-pick="party">Праздничные</a></li><li><a href="#catalog" data-pick="bento">Бенто</a></li><li><a href="#catalog" data-pick="dessert">Десерты</a></li><li><a href="#catalog" data-pick="bakery">Выпечка</a></li></ul></nav>
-  <nav aria-labelledby="f2"><h3 id="f2">Покупателям</h3><ul><li><a href="#builder">Собрать свой торт</a></li><li><a href="#dostavka">Доставка и оплата</a></li><li><a href="#gallery">Наши работы</a></li><li><a href="#reviews">Отзывы</a></li><li><a href="#about">О нас</a></li></ul></nav>
+  <nav aria-labelledby="f2"><h3 id="f2">Покупателям</h3><ul><li><a href="#oform">Заказать торт</a></li><li><a href="#dostavka">Доставка и оплата</a></li><li><a href="#gallery">Наши работы</a></li><li><a href="#reviews">Отзывы</a></li><li><a href="#about">О нас</a></li></ul></nav>
   <section class="shops" aria-labelledby="f3"><h3 id="f3">Магазины</h3><ul id="fshops"></ul></section>
-  <div class="legal"><p>© 2026 Королевский пир, Манас</p><a href="admin/">Вход для кондитера</a><p data-demo="footer" hidden>Демо-версия: адреса, комментарии и фото без пометки настоящие. Цены, вес, торт на первом экране, картинки конструктора и фото с пометкой «пример» показаны для примера.</p></div>
+  <div class="legal"><p>© 2026 Королевский пир, Манас</p><a href="admin/">Вход для кондитера</a><p data-demo="footer" hidden>Демо-версия: адреса, комментарии и фото без пометки настоящие. Цены, вес, торт на первом экране и фото с пометкой «пример» показаны для примера.</p></div>
 </div><a class="float" data-wa="Здравствуйте! Хочу заказать торт." target="_blank" rel="noopener" aria-label="Написать в WhatsApp"><i data-icon="chat"></i></a></footer>
 
 
@@ -247,12 +211,11 @@
     </form>
   </div>
 </div></dialog>
-<div class="dock" id="dock"><img id="dockPic" alt="" width="64" height="64"><p><span id="dockText"></span><b class="num"><span id="dockTotal"></span> сом</b></p><a class="btn pale" href="#finish">Оформить</a></div>
 <div class="toast" id="toast" role="status"></div>
 
-<noscript><style>.catalog,.builder,.gallery{display:none}</style></noscript>
+<noscript><style>.catalog,.gallery{display:none}</style></noscript>
 <script src="config.js"></script>
 <!-- Если скрипт не загрузится, страница останется видимой без анимаций -->
-<script type="module" src="js/main.js?26" onerror="document.documentElement.classList.remove('js')"></script>
+<script type="module" src="js/main.js?27" onerror="document.documentElement.classList.remove('js')"></script>
 </body>
 </html>

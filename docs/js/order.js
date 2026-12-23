@@ -1,5 +1,4 @@
-import { cakePrice, esc, priceLines, ruDate, som, validateOrder } from "./core.js";
-import { choice } from "./builder.js";
+import { esc, ruDate, validateOrder } from "./core.js";
 import { $, $$, recall, remember } from "./dom.js";
 import { seal } from "./icons.js";
 import { API, wa } from "./store.js";
@@ -62,20 +61,10 @@ export async function send(form, extra, lines) {
 }
 
 export function initOrders() {
-  $("#bform").addEventListener("submit", e => {
-    e.preventDefault();
-    const c = choice(), text = $("#b-text").value.trim();
-    const lines = [`Размер: ${c.size.name}`, `Начинка: ${c.filling.name}`, `Крем: ${c.cream.name}`, `Декор: ${c.decor.name}`];
-    if (text) lines.push(`Надпись: «${text}»`);
-    send(e.target, {
-      cake: `Конструктор: ${c.size.name}, ${c.filling.name.toLowerCase()}`, details: lines.join("\n"), options: Object.values(c).map(o => o.id),
-    }, [...lines, "", "Расчёт с сайта:", ...priceLines(c).filter(l => l.sum).map(l => `${l.group}: ${l.how.includes("×") ? `${l.how} = ` : ""}${som(l.sum)} сом`),
-      `Итого: ${som(cakePrice(c))} сом`, ""]);
-  });
   $("#oform").addEventListener("submit", e => {
     e.preventDefault();
-    const { occasion, budget } = e.target.elements;
-    send(e.target, { occasion: occasion.value, budget: budget.value }, [`Повод: ${occasion.value}`, `Бюджет: ${budget.value}`]);
+    const { occasion, budget, wish } = e.target.elements, details = wish.value.trim();
+    send(e.target, { occasion: occasion.value, budget: budget.value, details }, [`Повод: ${occasion.value}`, `Бюджет: ${budget.value}`, ...(details ? [`Пожелания: ${details}`] : [])]);
   });
   // Постоянному клиенту не нужно вводить имя и телефон заново: они хранятся только в его браузере
   const client = recall("client", {});

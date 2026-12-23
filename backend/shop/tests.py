@@ -11,7 +11,7 @@ from django.test import TestCase, override_settings
 from django.utils import timezone
 from PIL import Image
 
-from .models import BuilderOption, Cake, GalleryPhoto, Order, SiteSettings, wa_digits
+from .models import Cake, GalleryPhoto, Order, SiteSettings, wa_digits
 
 ORIGIN = "https://yusuf4ikkk.github.io"
 
@@ -72,24 +72,16 @@ class ShopTests(TestCase):
         self.client.post("/admin/gallery/new/", {"photo": png(100, 100), "caption": "Тест"})
         self.assertEqual(GalleryPhoto.objects.count(), n + 1)
 
-    def test_order_price_is_counted_by_server(self):
-        ids = [BuilderOption.objects.get(group=g, key=k, **x).id for g, k, x in
-               [("size", "", {"kg": 2}), ("filling", "honey", {}), ("cream", "ganache", {}), ("decor", "crown", {})]]
-        r = self.order(options=ids, total=1, cake="Конструктор")
-        self.assertEqual(r.status_code, 201)
-        self.assertEqual(r["Access-Control-Allow-Origin"], ORIGIN)
-        self.assertEqual(Order.objects.get().total, 2 * (1000 + 200) + 900)
-
     def test_cart_order(self):
-        ids = [BuilderOption.objects.get(group=g, **x).id for g, x in
-               [("size", {"kg": 1}), ("filling", {"key": "honey"}), ("cream", {"key": "cheese"}), ("decor", {"key": "minimal"})]]
         cake = Cake.objects.get(name="Зебра")
-        r = self.order(items=[{"id": cake.id, "qty": 2, "price": 1}, {"options": ids, "text": "Ура", "qty": 1}])
+        r = self.order(items=[{"id": cake.id, "qty": 2, "price": 1}, {"id": 41, "qty": 1}])
+        self.assertEqual(r["Access-Control-Allow-Origin"], ORIGIN)
         self.assertEqual(r.status_code, 201)
         o = Order.objects.get()
-        self.assertEqual((o.total, o.cake), (2 * 1500 + 1150, "Зебра ×2, Свой торт, 1 кг"))
-        self.assertIn("надпись «Ура»", o.details)
-        for bad in ([], [{}], "x", [{"id": cake.id, "qty": 0}], [{"id": 999, "qty": 1}], [{"options": [1], "qty": 1}], [None]):
+        self.assertEqual((o.total, o.cake), (2 * 1500 + 9800, "Зебра ×2, Свадебный «Ранункулюс»"))
+        self.assertIn("Зебра (1,5 кг), 2 шт: 3000 сом", o.details)
+        for bad in ([], [{}], "x", [{"id": cake.id, "qty": 0}], [{"id": 999, "qty": 1}],
+                    [{"options": [1, 5, 10, 14], "qty": 1}], [None]):
             self.assertEqual(self.order(items=bad).status_code, 400, bad)
 
     def test_order_validation(self):
@@ -107,7 +99,7 @@ class ShopTests(TestCase):
         self.assertEqual(codes, [201] * 10 + [429] * 2)
 
     def test_panel_needs_login_everywhere(self):
-        for u in ("", "cakes/", "cakes/new/", "gallery/", "more/", "more/contacts/", "more/prices/", "more/reviews/"):
+        for u in ("", "cakes/", "cakes/new/", "gallery/", "more/", "more/contacts/", "more/reviews/"):
             self.assertRedirects(self.client.get("/admin/" + u), f"/admin/login/?next=/admin/{u}")
         self.assertEqual(self.client.post("/admin/cakes/1/delete/").status_code, 302)
         self.assertEqual(Cake.objects.count(), 25)
@@ -123,7 +115,7 @@ class ShopTests(TestCase):
         self.login()
         o = Order.objects.get()
         pages = ["", "?status=done", f"orders/{o.id}/", "cakes/", f"cakes/{Cake.objects.first().id}/", "gallery/",
-                 "gallery/new/", "more/", "more/promo/", "more/contacts/", "more/about/", "more/prices/",
+                 "gallery/new/", "more/", "more/promo/", "more/contacts/", "more/about/",
                  "more/reviews/", "more/reviews/new/", "password/"]
         for u in pages:
             r = self.client.get("/admin/" + u)
@@ -165,15 +157,6 @@ class ShopTests(TestCase):
         self.assertEqual((r["rating"], r["date"]), (5, "2026-12-20"))
         self.order(delivery="Доставка: Ленина, 5")
         self.assertContains(self.client.get(f"/admin/orders/{Order.objects.get().id}/"), "Доставка: Ленина, 5")
-
-    def test_prices_form(self):
-        self.login()
-        opts = list(BuilderOption.objects.all())
-        data = {"form-TOTAL_FORMS": len(opts), "form-INITIAL_FORMS": len(opts)}
-        for i, o in enumerate(opts):
-            data |= {f"form-{i}-id": o.id, f"form-{i}-name": o.name, f"form-{i}-price": o.price + 10, f"form-{i}-active": "on"}
-        self.assertRedirects(self.client.post("/admin/more/prices/", data), "/admin/more/")
-        self.assertEqual(BuilderOption.objects.get(pk=opts[0].pk).price, opts[0].price + 10)
 
     def test_phone_digits(self):
         self.assertEqual([wa_digits(x) for x in ("0700123456", "700 123 456", "+996 700 123-456")], ["996700123456"] * 3)

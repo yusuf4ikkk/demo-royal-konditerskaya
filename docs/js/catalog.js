@@ -18,7 +18,7 @@ function card(c, i) {
     <h3>${esc(c.name)}</h3><p class="fill">${esc(c.filling)}</p>
     ${c.composition ? `<details class="mix"><summary>Состав${icon("down", "chev")}</summary><p>${esc(c.composition)}</p></details>` : ""}
     <span class="hr"></span><div class="row"><b class="num">${som(c.price)} сом</b><span>${esc(c.weight)}${c.status === "stock" ? ", в наличии" : ""}</span></div>
-    <div class="two"><a class="btn full" href="${esc(wa(orderText(c)))}" target="_blank" rel="noopener">Заказать</a>${c.builder ? `<button class="btn thin" data-build="${esc(c.builder)}">В конструктор</button>` : ""}</div>`;
+    <a class="btn full" href="${esc(wa(orderText(c)))}" target="_blank" rel="noopener">Заказать</a>`;
   return el;
 }
 
@@ -29,7 +29,7 @@ function show() {
   const by = SORT[$("#sort").value];
   if (by) list.sort(by);
   const cut = category === "all" && !expanded && list.length > FIRST;
-  const none = Object.assign(document.createElement("p"), { className: "none", textContent: "В этой категории пока пусто. Соберите торт в конструкторе или напишите нам в WhatsApp." });
+  const none = Object.assign(document.createElement("p"), { className: "none", textContent: "В этой категории пока пусто. Напишите нам в WhatsApp, подскажем." });
   // Карточки не пересоздаются: фото не мигают, а при смене фильтра плавно едут на новое место
   $("#cards").replaceChildren(...(list.length ? (cut ? list.slice(0, FIRST) : list).map(c => cards.get(c.id)) : [none]));
   $("#more").hidden = !cut;
@@ -51,7 +51,7 @@ export function renderSpecial() {
   box.hidden = !box.innerHTML;
 }
 
-export function initCatalog(onBuild) {
+export function initCatalog() {
   $("#filters").addEventListener("click", e => {
     const b = e.target.closest("button");
     if (!b || b.dataset.cat === category) return;
@@ -68,9 +68,5 @@ export function initCatalog(onBuild) {
     expanded = true;
     show();
     $("#cards").children[FIRST]?.querySelector("a")?.focus({ preventScroll: true });
-  });
-  $("#cards").addEventListener("click", e => {
-    const b = e.target.closest("[data-build]");
-    if (b) onBuild(b.dataset.build);
   });
 }

@@ -44,14 +44,5 @@ export function initNav() {
     es.forEach(e => busy[e.isIntersecting ? "add" : "delete"](e.target));
     $(".float").classList.toggle("off", busy.size > 0);
   }, { threshold: .15 });
-  ["#oform", ".hero-act", "#finish"].forEach(s => fab.observe($(s)));
-
-  // На телефоне цена и кнопка едут внизу экрана, пока выбирают торт, и уходят, когда дошли до оформления
-  const zone = $("#bform"), end = $("#finish");
-  let queued = false;
-  const dock = () => {
-    queued = false;
-    root.classList.toggle("docked", zone.getBoundingClientRect().top < innerHeight * .6 && end.getBoundingClientRect().top > innerHeight * .85);
-  };
-  ["scroll", "resize"].forEach(t => addEventListener(t, () => { if (!queued) { queued = true; requestAnimationFrame(dock); } }, { passive: true }));
+  ["#oform", ".hero-act"].forEach(s => fab.observe($(s)));
 }

@@ -5,7 +5,7 @@ from django.core.files.base import ContentFile
 from django.core.files.uploadedfile import UploadedFile
 from PIL import Image, ImageOps
 
-from .models import BuilderOption, Cake, GalleryPhoto, Order, Review, SiteSettings
+from .models import Cake, GalleryPhoto, Order, Review, SiteSettings
 
 
 def shrink(upload, side=1400):
@@ -105,15 +105,6 @@ class AboutForm(PhotoForm):
     class Meta:
         model = SiteSettings
         fields = ["about", "baker_name", "baker_photo"]
-
-
-class OptionForm(forms.ModelForm):
-    class Meta:
-        model = BuilderOption
-        fields = ["name", "price", "active"]
-
-
-OptionFormSet = forms.modelformset_factory(BuilderOption, form=OptionForm, extra=0)
 
 
 class NoteForm(forms.ModelForm):

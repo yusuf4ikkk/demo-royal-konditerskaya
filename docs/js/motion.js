@@ -1,4 +1,3 @@
-import { som } from "./core.js";
 import { $, isCalm } from "./dom.js";
 
 /* ---------- Появление при прокрутке ---------- */
@@ -44,40 +43,4 @@ export function followScroll() {
   addEventListener("scroll", queue, { passive: true });
   addEventListener("resize", queue);
   frame();
-}
-
-/* ---------- Ответ на действие ---------- */
-/** Число плавно доезжает до нового значения. */
-export function counter(el) {
-  let value = 0, raf;
-  return to => {
-    cancelAnimationFrame(raf);
-    const from = value, start = performance.now(), instant = isCalm() || !from;
-    value = to;
-    const step = now => {
-      const k = instant ? 1 : Math.min(1, Math.max(0, (now - start) / 600));
-      el.textContent = som(Math.round(from + (to - from) * (1 - (1 - k) ** 3)));
-      if (k < 1) raf = requestAnimationFrame(step);
-    };
-    step(start);
-  };
-}
-
-/** Щепотка золотой крошки, когда на торт ставят новый декор. */
-export function sprinkle(box) {
-  if (isCalm() || !box.animate) return;
-  const bits = document.createDocumentFragment();
-  for (let i = 0; i < 18; i++) {
-    const b = document.createElement("i"), a = Math.PI * (1 + Math.random()), far = 60 + Math.random() * 90;
-    b.className = "crumb";
-    bits.append(b);
-    b.style.left = `${32 + Math.random() * 36}%`;
-    const x = Math.cos(a) * far, y = Math.sin(a) * far * .7;
-    queueMicrotask(() => b.animate([
-      { transform: "none", opacity: 0 },
-      { transform: `translate(${x * .7}px,${y}px)`, opacity: 1, offset: .35 },
-      { transform: `translate(${x}px,${y + 90}px)`, opacity: 0 },
-    ], { duration: 1100 + Math.random() * 700, easing: "cubic-bezier(.2,.7,.4,1)" }).finished.finally(() => b.remove()));
-  }
-  box.append(bits);
 }

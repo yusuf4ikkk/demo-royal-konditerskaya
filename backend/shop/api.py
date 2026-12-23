@@ -8,7 +8,7 @@ from django.http import HttpResponse, JsonResponse
 from django.utils import timezone
 from django.views.decorators.csrf import csrf_exempt
 
-from .models import BuilderOption, GalleryPhoto, Order, Review, SiteSettings, public_cakes, wa_digits
+from .models import GalleryPhoto, Order, Review, SiteSettings, public_cakes, wa_digits
 
 
 def client_ip(request):
@@ -49,7 +49,7 @@ def site_data(url=lambda u: u):
     cakes = [{
         "id": c.id, "name": c.name, "price": c.price, "weight": c.weight, "filling": c.filling,
         "composition": c.composition, "category": c.category, "status": c.status, "photo": src(c),
-        "sample": not c.photo and c.preset.startswith("stock-"), "builder": c.builder_filling,
+        "sample": not c.photo and c.preset.startswith("stock-"),
     } for c in public_cakes()]
     photos = [{"photo": src(g), "caption": g.caption, "about": g.in_about} for g in GalleryPhoto.objects.all()]
     points = [{"address": a, "hours": h, "map": m} for a, h, m in
@@ -57,8 +57,6 @@ def site_data(url=lambda u: u):
     week = next((c["id"] for c in cakes if s.week_on and c["id"] == s.week_cake_id), None)
     return {
         "cakes": cakes,
-        "options": [{"id": o.id, "group": o.group, "key": o.key, "name": o.name,
-                     "kg": float(o.kg or 0), "price": o.price} for o in BuilderOption.objects.filter(active=True)],
         "gallery": [{"photo": p["photo"], "caption": p["caption"]} for p in photos if not p["about"]],
         "reviews": [{"name": r.name, "about": r.about, "text": r.text, "original": r.original,
                      "rating": r.rating, "date": str(r.date or ""), "client": img(r.client_photo),
@@ -87,18 +85,6 @@ def config_js(request):
     return HttpResponse('window.ROYAL_API = "";\n', content_type="text/javascript")
 
 
-def builder_total(ids):
-    """Цену конструктора считает сервер: присланной из браузера сумме доверять нельзя."""
-    if not isinstance(ids, list) or len(ids) > 8 or not all(type(i) is int for i in ids):
-        return None
-    opts = {o.group: o for o in BuilderOption.objects.filter(active=True, id__in=ids)}
-    if set(opts) != {"size", "filling", "cream", "decor"}:
-        return None
-    kg = opts["size"].kg or 0
-    total = kg * (opts["filling"].price + opts["cream"].price) + opts["decor"].price + opts["size"].price
-    return int(total)
-
-
 def cart_order(items):
     """Корзина: названия и цены берём из базы. Возвращает (торты, детали, сумма) или None."""
     if not isinstance(items, list) or not 1 <= len(items) <= 20:
@@ -108,21 +94,10 @@ def cart_order(items):
         qty = item.get("qty") if isinstance(item, dict) else None
         if type(qty) is not int or not 1 <= qty <= 20:
             return None
-        if "options" in item:
-            price = builder_total(item["options"])
-            if price is None:
-                return None
-            opts = {o.group: o.name for o in BuilderOption.objects.filter(id__in=item["options"])}
-            name = f"Свой торт, {opts['size']}"
-            about = f"{opts['filling']}, крем {opts['cream']}, декор {opts['decor']}"
-            lettering = str(item.get("text") or "").replace("\x00", "").strip()[:24]
-            if lettering:
-                about += f", надпись «{lettering}»"
-        else:
-            cake = public_cakes().filter(id=item["id"]).first() if type(item.get("id")) is int else None
-            if not cake:
-                return None
-            name, about, price = cake.name, cake.weight, cake.price
+        cake = public_cakes().filter(id=item["id"]).first() if type(item.get("id")) is int else None
+        if not cake:
+            return None
+        name, about, price = cake.name, cake.weight, cake.price
         names.append(f"{name} ×{qty}" if qty > 1 else name)
         lines.append(f"{len(lines) + 1}. {name} ({about}), {qty} шт: {price * qty} сом")
         total += price * qty
@@ -177,8 +152,6 @@ def create_order(request):
         if not cart:
             return fail("Один из тортов уже недоступен, обновите страницу")
         cake, details, total = cart
-    elif data.get("options"):
-        total = builder_total(data["options"])
     elif type(data.get("cake_id")) is int:
         found = public_cakes().filter(id=data["cake_id"]).first()
         if found:

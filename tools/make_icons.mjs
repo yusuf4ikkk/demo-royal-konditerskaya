@@ -8,17 +8,15 @@ const root = new URL("../", import.meta.url);
 
 /** Имя на сайте → имя в библиотеке. Чтобы сменить иконку, поменяйте правую часть и запустите скрипт. */
 const SITE = {
-  crown: "crown-02", cake: "cake", instagram: "instagram", star: "star", wedding: "wedding", birthday: "birthday-cake", croissant: "croissant", route: "directions-01", card: "credit-card", slice: "cheese-cake-01", cupcake: "cupcake-02",
-  honey: "honey-01", chocolate: "chocolate", napoleon: "layers-01", fruit: "orange", nut: "nut",
-  berries: "cherry", rose: "rose",
-  bag: "shopping-bag-02", share: "share-08", guests: "user-group", user: "user", phone: "call", calendar: "calendar-03",
-  gift: "gift", wallet: "wallet-01", pen: "quill-write-01", pin: "location-01", clock: "clock-01", chat: "whatsapp",
+  crown: "crown-02", cake: "cake", instagram: "instagram", star: "star", wedding: "wedding", birthday: "birthday-cake", croissant: "croissant", route: "directions-01", card: "credit-card", cupcake: "cupcake-02",
+  bag: "shopping-bag-02", user: "user", phone: "call", calendar: "calendar-03",
+  gift: "gift", wallet: "wallet-01", pen: "quill-write-01", pin: "location-01", chat: "whatsapp",
   truck: "delivery-truck-01", zoom: "arrow-expand-01",
   left: "arrow-left-01", right: "arrow-right-01", down: "arrow-down-01", close: "cancel-01", play: "play", pause: "pause",
 };
 const PANEL = {
   orders: "invoice-03", cakes: "cake", add: "add-01", gallery: "image-02", more: "menu-01", back: "arrow-left-01",
-  promo: "crown-02", prices: "tag-01", contacts: "location-01", about: "user", reviews: "comment-01", password: "square-lock-password",
+  promo: "crown-02", contacts: "location-01", about: "user", reviews: "comment-01", password: "square-lock-password",
   site: "link-square-02", logout: "logout-03",
 };
 

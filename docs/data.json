@@ -10,8 +10,7 @@
    "category": "wedding",
    "status": "order",
    "photo": "img/stock-flowers.webp",
-   "sample": true,
-   "builder": "honey"
+   "sample": true
   },
   {
    "id": 42,
@@ -23,8 +22,7 @@
    "category": "party",
    "status": "order",
    "photo": "img/stock-caramel.webp",
-   "sample": true,
-   "builder": "chocolate"
+   "sample": true
   },
   {
    "id": 21,
@@ -36,8 +34,7 @@
    "category": "cake",
    "status": "stock",
    "photo": "img/real-zebra.webp",
-   "sample": false,
-   "builder": "chocolate"
+   "sample": false
   },
   {
    "id": 43,
@@ -49,8 +46,7 @@
    "category": "wedding",
    "status": "order",
    "photo": "img/stock-berries.webp",
-   "sample": true,
-   "builder": "fruit"
+   "sample": true
   },
   {
    "id": 44,
@@ -62,8 +58,7 @@
    "category": "party",
    "status": "order",
    "photo": "img/stock-roses.webp",
-   "sample": true,
-   "builder": "honey"
+   "sample": true
   },
   {
    "id": 24,
@@ -75,8 +70,7 @@
    "category": "cake",
    "status": "stock",
    "photo": "img/real-prince.webp",
-   "sample": false,
-   "builder": "chocolate"
+   "sample": false
   },
   {
    "id": 45,
@@ -88,8 +82,7 @@
    "category": "party",
    "status": "order",
    "photo": "img/stock-forest.webp",
-   "sample": true,
-   "builder": "chocolate"
+   "sample": true
   },
   {
    "id": 46,
@@ -101,8 +94,7 @@
    "category": "party",
    "status": "order",
    "photo": "img/stock-waves.webp",
-   "sample": true,
-   "builder": "honey"
+   "sample": true
   },
   {
    "id": 22,
@@ -114,8 +106,7 @@
    "category": "cake",
    "status": "order",
    "photo": "img/real-fist.webp",
-   "sample": false,
-   "builder": "pistachio"
+   "sample": false
   },
   {
    "id": 23,
@@ -127,8 +118,7 @@
    "category": "cake",
    "status": "stock",
    "photo": "img/real-kaymak.webp",
-   "sample": false,
-   "builder": ""
+   "sample": false
   },
   {
    "id": 25,
@@ -140,8 +130,7 @@
    "category": "bento",
    "status": "order",
    "photo": "img/real-bento-my.webp",
-   "sample": false,
-   "builder": ""
+   "sample": false
   },
   {
    "id": 26,
@@ -153,8 +142,7 @@
    "category": "bento",
    "status": "order",
    "photo": "img/real-bento-romashka.webp",
-   "sample": false,
-   "builder": ""
+   "sample": false
   },
   {
    "id": 27,
@@ -166,8 +154,7 @@
    "category": "bento",
    "status": "order",
    "photo": "img/real-bento-rozy.webp",
-   "sample": false,
-   "builder": ""
+   "sample": false
   },
   {
    "id": 28,
@@ -179,8 +166,7 @@
    "category": "bento",
    "status": "order",
    "photo": "img/real-bento-papa.webp",
-   "sample": false,
-   "builder": ""
+   "sample": false
   },
   {
    "id": 29,
@@ -192,8 +178,7 @@
    "category": "dessert",
    "status": "stock",
    "photo": "img/real-mango.webp",
-   "sample": false,
-   "builder": ""
+   "sample": false
   },
   {
    "id": 30,
@@ -205,8 +190,7 @@
    "category": "dessert",
    "status": "order",
    "photo": "img/real-box.webp",
-   "sample": false,
-   "builder": ""
+   "sample": false
   },
   {
    "id": 31,
@@ -218,8 +202,7 @@
    "category": "bakery",
    "status": "stock",
    "photo": "img/real-kolechki.webp",
-   "sample": false,
-   "builder": ""
+   "sample": false
   },
   {
    "id": 32,
@@ -231,8 +214,7 @@
    "category": "bakery",
    "status": "stock",
    "photo": "img/real-croissant.webp",
-   "sample": false,
-   "builder": ""
+   "sample": false
   },
   {
    "id": 33,
@@ -244,8 +226,7 @@
    "category": "bakery",
    "status": "stock",
    "photo": "img/real-pletenka.webp",
-   "sample": false,
-   "builder": ""
+   "sample": false
   },
   {
    "id": 47,
@@ -257,8 +238,7 @@
    "category": "wedding",
    "status": "order",
    "photo": "img/stock-peonies.webp",
-   "sample": true,
-   "builder": "fruit"
+   "sample": true
   },
   {
    "id": 48,
@@ -270,8 +250,7 @@
    "category": "wedding",
    "status": "order",
    "photo": "img/stock-cherries.webp",
-   "sample": true,
-   "builder": "honey"
+   "sample": true
   },
   {
    "id": 49,
@@ -283,8 +262,7 @@
    "category": "party",
    "status": "order",
    "photo": "img/stock-pearls.webp",
-   "sample": true,
-   "builder": "honey"
+   "sample": true
   },
   {
    "id": 50,
@@ -296,8 +274,7 @@
    "category": "party",
    "status": "order",
    "photo": "img/stock-glaze.webp",
-   "sample": true,
-   "builder": "chocolate"
+   "sample": true
   },
   {
    "id": 51,
@@ -309,8 +286,7 @@
    "category": "cake",
    "status": "order",
    "photo": "img/stock-choco.webp",
-   "sample": true,
-   "builder": "chocolate"
+   "sample": true
   },
   {
    "id": 52,
@@ -322,146 +298,7 @@
    "category": "bento",
    "status": "order",
    "photo": "img/stock-bento.webp",
-   "sample": true,
-   "builder": ""
-  }
- ],
- "options": [
-  {
-   "id": 1,
-   "group": "size",
-   "key": "",
-   "name": "1 кг",
-   "kg": 1.0,
-   "price": 0
-  },
-  {
-   "id": 5,
-   "group": "filling",
-   "key": "honey",
-   "name": "Медовик",
-   "kg": 0.0,
-   "price": 1000
-  },
-  {
-   "id": 10,
-   "group": "cream",
-   "key": "cheese",
-   "name": "Крем-чиз",
-   "kg": 0.0,
-   "price": 150
-  },
-  {
-   "id": 14,
-   "group": "decor",
-   "key": "minimal",
-   "name": "Минимализм",
-   "kg": 0.0,
-   "price": 0
-  },
-  {
-   "id": 2,
-   "group": "size",
-   "key": "",
-   "name": "2 кг",
-   "kg": 2.0,
-   "price": 0
-  },
-  {
-   "id": 6,
-   "group": "filling",
-   "key": "chocolate",
-   "name": "Шоколадный",
-   "kg": 0.0,
-   "price": 1150
-  },
-  {
-   "id": 11,
-   "group": "cream",
-   "key": "ganache",
-   "name": "Шоколадный ганаш",
-   "kg": 0.0,
-   "price": 200
-  },
-  {
-   "id": 15,
-   "group": "decor",
-   "key": "berries",
-   "name": "Свежие ягоды",
-   "kg": 0.0,
-   "price": 500
-  },
-  {
-   "id": 3,
-   "group": "size",
-   "key": "",
-   "name": "3 кг",
-   "kg": 3.0,
-   "price": 0
-  },
-  {
-   "id": 7,
-   "group": "filling",
-   "key": "napoleon",
-   "name": "Наполеон",
-   "kg": 0.0,
-   "price": 950
-  },
-  {
-   "id": 12,
-   "group": "cream",
-   "key": "velvet",
-   "name": "Бордовый велюр",
-   "kg": 0.0,
-   "price": 250
-  },
-  {
-   "id": 16,
-   "group": "decor",
-   "key": "roses",
-   "name": "Кремовые розы",
-   "kg": 0.0,
-   "price": 700
-  },
-  {
-   "id": 4,
-   "group": "size",
-   "key": "",
-   "name": "5 кг",
-   "kg": 5.0,
-   "price": 0
-  },
-  {
-   "id": 8,
-   "group": "filling",
-   "key": "fruit",
-   "name": "Фруктовый",
-   "kg": 0.0,
-   "price": 1200
-  },
-  {
-   "id": 13,
-   "group": "cream",
-   "key": "pistachio",
-   "name": "Фисташковый",
-   "kg": 0.0,
-   "price": 300
-  },
-  {
-   "id": 17,
-   "group": "decor",
-   "key": "crown",
-   "name": "Золото и корона",
-   "kg": 0.0,
-   "price": 900
-  },
-  {
-   "id": 9,
-   "group": "filling",
-   "key": "pistachio",
-   "name": "Фисташковый",
-   "kg": 0.0,
-   "price": 1450
+   "sample": true
   }
  ],
  "gallery": [

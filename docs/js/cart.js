@@ -1,5 +1,4 @@
-import { GROUPS, cartLines, cartTotal, esc, resolveCart, som } from "./core.js";
-import { choice } from "./builder.js";
+import { cartLines, cartTotal, esc, resolveCart, som } from "./core.js";
 import { $, $$, isCalm, remember, recall } from "./dom.js";
 import { icon } from "./icons.js";
 import { showHeader } from "./nav.js";
@@ -96,10 +95,6 @@ export function initCart() {
   $("#cards").addEventListener("click", e => {
     const b = e.target.closest("[data-cart]");
     if (b) add({ id: Number(b.dataset.cart), qty: 1 }, $("img", b.parentNode));
-  });
-  $("#toCart").addEventListener("click", () => {
-    const c = choice();
-    add({ options: Object.keys(GROUPS).map(g => c[g].id), text: $("#b-text").value.trim(), qty: 1 }, $("#cake img.on"));
   });
   $("#cform").addEventListener("submit", async e => {
     e.preventDefault();

@@ -37,7 +37,6 @@ class Cake(PhotoMixin):
                                    help_text="Откроется по кнопке «Состав». Укажите орехи, мёд, молоко: это важно аллергикам")
     category = models.CharField("Категория", max_length=12, choices=Category, default=Category.CAKE)
     status = models.CharField("Статус", max_length=8, choices=Status, default=Status.ORDER)
-    builder_filling = models.CharField(max_length=20, blank=True, editable=False)
     position = models.IntegerField(default=0, editable=False)
 
     class Meta:
@@ -45,25 +44,6 @@ class Cake(PhotoMixin):
 
     def __str__(self):
         return self.name
-
-
-class BuilderOption(models.Model):
-    class Group(models.TextChoices):
-        SIZE = "size", "Размер"
-        FILLING = "filling", "Начинка"
-        CREAM = "cream", "Крем"
-        DECOR = "decor", "Декор"
-
-    group = models.CharField(max_length=8, choices=Group)
-    key = models.SlugField(max_length=20, blank=True)  # связывает вариант с картинкой
-    name = models.CharField("Название", max_length=60)
-    kg = models.DecimalField("Килограммы", max_digits=4, decimal_places=1, null=True, blank=True)
-    price = models.PositiveIntegerField("Цена, сом", default=0)
-    active = models.BooleanField("Показывать", default=True)
-    position = models.IntegerField(default=0)
-
-    class Meta:
-        ordering = ["position", "id"]
 
 
 class GalleryPhoto(PhotoMixin):

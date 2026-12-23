@@ -1,16 +1,10 @@
 import assert from "node:assert/strict";
 import { readFile, readdir } from "node:fs/promises";
 import test from "node:test";
-import { cakePrice, cartLines, cartTotal, esc, formatPhone, letteringLayout, monthGrid, openNow, packCake, portions, priceLines, quickDates, resolveCart, ringPlace, ruDate, sizeForGuests, som, tomorrow, topPoint, unpackCake, validateOrder, waLink, wrap } from "../docs/js/core.js";
+import { cartLines, cartTotal, esc, formatPhone, monthGrid, openNow, quickDates, resolveCart, ringPlace, ruDate, som, tomorrow, validateOrder, waLink, wrap } from "../docs/js/core.js";
 import { icon, iconNames } from "../docs/js/icons.js";
 
 const now = new Date(2026, 11, 31, 23, 30);
-
-test("цена конструктора совпадает с формулой сервера", () => {
-  const o = { size: { kg: 2, price: 0 }, filling: { price: 1000 }, cream: { price: 200 }, decor: { price: 900 } };
-  assert.equal(cakePrice(o), 3300); // то же число проверяет backend/shop/tests.py
-  assert.equal(cakePrice({ ...o, size: { kg: 1.5, price: 100 } }), 2800);
-});
 
 test("завтра считается по местному времени и через границу года", () => {
   assert.equal(tomorrow(now), "2027-01-01");
@@ -27,7 +21,6 @@ test("заказ проверяется до отправки", () => {
 test("числа, порции и ссылки", () => {
   assert.equal(som(1234567), "1\u00a0234\u00a0567");
   assert.equal(som(650), "650");
-  assert.equal(portions(2), "12–16 порций");
   assert.equal(waLink("996700123456", "а&б"), "https://wa.me/996700123456?text=%D0%B0%26%D0%B1");
 });
 
@@ -60,26 +53,12 @@ test("у всех модулей в index.html одна версия", async () 
 });
 
 const site = JSON.parse(await readFile(new URL("../docs/data.json", import.meta.url), "utf8"));
-const pickBy = keys => Object.fromEntries(["size", "filling", "cream", "decor"].map((g, i) => [g, site.options.find(o => o.group === g && (g === "size" ? o.kg === keys[i] : o.key === keys[i]))]));
-
 test("корзина считает свежие цены и пропускает исчезнувшие торты", () => {
-  const own = Object.values(pickBy([1, "honey", "cheese", "minimal"])).map(o => o.id), cake = site.cakes[0];
-  const rows = resolveCart([{ id: cake.id, qty: 2 }, { id: 9999, qty: 1 }, { options: own, text: "Ура", qty: 1 }, null], site);
-  assert.deepEqual(rows.map(r => r.at), [0, 2]);
-  assert.equal(cartTotal(rows), cake.price * 2 + 1150);
-  assert.match(cartLines(rows)[1], /^2\. Свой торт, 1 кг \(медовик, .*надпись «Ура»\), 1 шт/);
-});
-
-test("вес подбирается по гостям", () => {
-  const sizes = site.options.filter(o => o.group === "size"), kg = n => { const r = sizeForGuests(n, sizes); return [r.size.kg, r.count]; };
-  assert.deepEqual([4, 7, 8, 14, 20, 30, 36, 80].map(kg), [[1, 1], [1, 1], [2, 1], [2, 1], [3, 1], [5, 1], [5, 2], [5, 3]]);
-});
-
-test("ссылка на торт открывает тот же торт", () => {
-  const c = pickBy([2, "honey", "ganache", "crown"]), link = packCake(c);
-  assert.equal(link, "2~honey~ganache~crown");
-  assert.deepEqual(unpackCake(link, site.options), Object.fromEntries(Object.entries(c).map(([g, o]) => [g, o.id])));
-  for (const bad of ["", "2~honey", "9~honey~ganache~crown", "<script>"]) assert.equal(unpackCake(bad, site.options), null);
+  const [cake, other] = site.cakes;
+  const rows = resolveCart([{ id: cake.id, qty: 2 }, { id: 9999, qty: 1 }, { options: [1, 5, 10, 14], qty: 1 }, { id: other.id, qty: 1 }, null], site);
+  assert.deepEqual(rows.map(r => r.at), [0, 3]); // торты из прежнего конструктора тоже пропускаем
+  assert.equal(cartTotal(rows), cake.price * 2 + other.price);
+  assert.equal(cartLines(rows)[1], `2. ${other.name} (${other.weight}), 1 шт: ${som(other.price)} сом`);
 });
 
 test("часы работы считаются по времени Манаса", () => {
@@ -103,14 +82,6 @@ test("все картинки из разметки и каталога лежа
   assert.ok(!site.gallery.some(g => html.includes(`src="${g.photo}"`) && /logo/.test(g.photo)));
 });
 
-test("строки расчёта складываются в цену торта", () => {
-  for (const size of site.options.filter(o => o.group === "size")) for (const filling of site.options.filter(o => o.group === "filling")) {
-    const c = { ...pickBy([2, "honey", "ganache", "crown"]), size, filling };
-    assert.equal(priceLines(c).reduce((n, l) => n + l.sum, 0), cakePrice(c));
-  }
-  assert.equal(priceLines(pickBy([2, "honey", "cheese", "minimal"]))[0].how, "1\u00a0000 сом × 2 кг");
-});
-
 test("телефон, быстрые даты и адрес доставки", () => {
   assert.equal(formatPhone("0700123456"), "0700 123 456");
   assert.equal(formatPhone("+996700123456"), "+996 700 123 456");
@@ -121,15 +92,4 @@ test("телефон, быстрые даты и адрес доставки", (
   const order = { name: "А", phone: "0700 123 456", date: "2027-01-01", way: "delivery", address: "" };
   assert.ok(validateOrder(order, now).address);
   assert.deepEqual(validateOrder({ ...order, address: "Ленина, 5" }, now), {});
-});
-
-test("надпись кремом помещается на свободной части торта", () => {
-  const measure = t => t.length * .5;
-  for (const text of ["Ура", "С днём рождения, Айжан", "Сагындыгулова", "а б в г д е ж з и к л м"]) for (const top of [.72, .1, .02]) {
-    const { size, lines } = letteringLayout(text, measure, top);
-    assert.equal(lines.map(l => l.text).join(" "), text);
-    assert.ok(size > .08, `${text}: ${size}`);
-    for (const l of lines) assert.ok(l.y + .4 * size <= top + 1e-9 && Math.hypot(measure(l.text) * size / 2, Math.abs(l.y) + .4 * size) <= .7801, text);
-  }
-  assert.ok(Math.abs(topPoint(-1).y - 487.8) < .5 && Math.abs(topPoint(.5).y - 203.4) < .5); // точки из 3D-сцены
 });

@@ -9,7 +9,7 @@ from django.views.decorators.http import require_POST
 
 from . import forms
 from .api import client_ip, hit
-from .models import BuilderOption, Cake, GalleryPhoto, Order, Review, SiteSettings
+from .models import Cake, GalleryPhoto, Order, Review, SiteSettings
 
 LOGIN_TRIES, LOGIN_WINDOW = 8, 15 * 60
 
@@ -179,20 +179,6 @@ def contacts(request):
 @login_required
 def about(request):
     return edit(request, forms.AboutForm, "panel:more", "О нас", SiteSettings.load())
-
-
-@login_required
-def prices(request):
-    fs = forms.OptionFormSet(request.POST or None, queryset=BuilderOption.objects.all())
-    if request.method == "POST":
-        if fs.is_valid():
-            fs.save()
-            messages.success(request, "Сохранено. Цены уже на сайте")
-            return redirect("panel:more")
-        messages.error(request, "Не сохранено: проверьте цены")
-    hints = {"size": "доплата к размеру", "filling": "сом за 1 кг", "cream": "сом за 1 кг", "decor": "сом за весь торт"}
-    groups = [(g.label, hints[g.value], [f for f in fs if f.instance.group == g]) for g in BuilderOption.Group]
-    return render(request, "panel/prices.html", {"fs": fs, "groups": groups})
 
 
 @login_required
