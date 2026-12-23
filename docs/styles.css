@@ -253,3 +253,4 @@ nav a[aria-current]{background-size:100% 1px}
 @media(min-width:860px){.about .in{grid-template-columns:1fr 1.150fr;align-items:end}.pros{grid-column:1/-1}.pros li{grid-template-columns:1fr 1.150fr;align-items:baseline;padding:28px 0}.pros li p{padding-left:clamp(28px,3.500vw,55px)}}
 .reviews .title{margin-bottom:24px}.ask{display:flex;flex-wrap:wrap;gap:26px 60px;align-items:center;justify-content:space-between}.ask p{font:400 clamp(19px,2vw,24px)/1.550 var(--sub);max-width:34em}.ask .btn{color:var(--choc)}
 footer{text-align:left}footer .in{justify-items:start}
+.item .row{flex-wrap:wrap;gap:2px 10px}.item .row .num{flex:none}
