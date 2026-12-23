@@ -96,4 +96,5 @@ GitHub Actions запускает их при каждом пуше.
 - `python manage.py export_site` обновляет запасную копию каталога `docs/data.json`. Запускайте его, только пока фото стартовые:
   загруженные через админку снимки хранятся на сервере.
 - Изображения тортов в `docs/img` — 3D-рендеры. Замените их своими фото через админку.
-- Шрифты Cormorant Garamond, Forum, Marcellus и Manrope распространяются по лицензии SIL Open Font License.
+- Шрифт заголовков собран скриптом `tools/make_font.py` из Alumni Sans, чтобы повторять буквы логотипа. Он, Manrope и Cormorant Garamond
+  распространяются по лицензии SIL Open Font License.
