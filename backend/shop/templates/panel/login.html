@@ -1,8 +1,8 @@
 {% load static %}<!doctype html>
 <html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="theme-color" content="#1a0f0a"><title>Вход · Королевский пир</title>
-<link rel="icon" href="/icon.png"><link rel="stylesheet" href="{% static 'panel/panel.css' %}?7"></head><body class="login">
+<link rel="icon" href="/icon.png"><link rel="stylesheet" href="{% static 'panel/panel.css' %}?8"></head><body class="login">
 <form method="post">{% csrf_token %}
-<img src="/img/logo.webp" width="104" height="104" alt="">
+<img src="/img/crown.svg" width="108" height="72" alt="">
 <h1>Королевский пир</h1><p>Панель кондитера</p>
 {% if locked %}<p class="err" role="alert">Слишком много попыток. Подождите 15 минут.</p>{% elif form.errors %}<p class="err" role="alert">Логин или пароль не подходят. Проверьте раскладку и заглавные буквы.</p>{% endif %}
 <label for="id_username">Логин</label><input id="id_username" name="username" autocomplete="username" autocapitalize="none" autocorrect="off" required value="{{ form.username.value|default:'' }}">

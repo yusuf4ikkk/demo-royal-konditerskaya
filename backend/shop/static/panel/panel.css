@@ -71,4 +71,4 @@ dl{margin:18px 0}dl div{display:grid;grid-template-columns:118px 1fr;gap:12px;pa
 @font-face{font-family:Korolevskiy;src:url(/fonts/korolevskiy-cyrillic.woff2) format("woff2");font-display:swap}
 .login h1{font:400 40px/1.1 Korolevskiy,sans-serif;letter-spacing:.03em;text-transform:uppercase}
 .menu svg.i{flex:none;color:var(--bord);stroke-width:1.400;width:28px;height:28px}.menu a::after{content:"";width:9px;height:9px;border:solid #b7a797;border-width:1.500px 1.500px 0 0;transform:rotate(45deg);margin-right:4px}
-.login img{display:block;margin:auto;border-radius:50%}
+.login img{display:block;margin:auto}
