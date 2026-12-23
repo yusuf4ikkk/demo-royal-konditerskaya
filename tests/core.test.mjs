@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFile, readdir } from "node:fs/promises";
 import test from "node:test";
-import { cakePrice, cartLines, cartTotal, esc, openNow, packCake, portions, resolveCart, ringPlace, ruDate, sizeForGuests, som, tomorrow, unpackCake, validateOrder, waLink, wrap } from "../docs/js/core.js";
+import { cakePrice, cartLines, cartTotal, esc, monthGrid, openNow, packCake, portions, resolveCart, ringPlace, ruDate, sizeForGuests, som, tomorrow, unpackCake, validateOrder, waLink, wrap } from "../docs/js/core.js";
 import { icon, iconNames } from "../docs/js/icons.js";
 
 const now = new Date(2026, 11, 31, 23, 30);
@@ -86,4 +86,12 @@ test("часы работы считаются по времени Манаса"
   assert.equal(openNow("Ежедневно, 9:00–20:00", new Date("2026-12-23T03:00:00Z")).open, true); // 9:00 в Манасе
   assert.equal(openNow("Ежедневно, 9:00–20:00", new Date("2026-12-23T14:00:00Z")).open, false); // 20:00
   assert.equal(openNow("Пн–Сб, 9:00–20:00"), null);
+});
+
+test("календарь начинается с понедельника", () => {
+  const dec = monthGrid(2026, 12); // 1 декабря 2026 — вторник
+  assert.deepEqual(dec.slice(0, 3), [null, "2026-12-01", "2026-12-02"]);
+  assert.equal(dec.at(-1), "2026-12-31");
+  assert.equal(monthGrid(2027, 2).filter(Boolean).length, 28);
+  assert.equal(monthGrid(2027, 2)[0], "2027-02-01"); // понедельник
 });

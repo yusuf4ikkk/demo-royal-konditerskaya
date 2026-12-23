@@ -97,3 +97,9 @@ export function openNow(hours, now = new Date()) {
   const t = h * 60 + min, from = m[1] * 60 + +m[2], to = m[3] * 60 + +m[4];
   return { open: t >= from && t < to, from: `${m[1]}:${m[2]}`, to: `${m[3]}:${m[4]}` };
 }
+
+/** Дни месяца сеткой с понедельника: пустые клетки в начале — null. m: 1…12 */
+export function monthGrid(y, m) {
+  const lead = (new Date(y, m - 1, 1).getDay() + 6) % 7, days = new Date(y, m, 0).getDate();
+  return [...Array(lead).fill(null), ...Array.from({ length: days }, (_, i) => isoDate(new Date(y, m - 1, i + 1)))];
+}

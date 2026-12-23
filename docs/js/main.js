@@ -1,6 +1,7 @@
 import { initBuilder, renderBuilder, startFrom } from "./builder.js";
 import { initCart, renderCart, toast } from "./cart.js";
 import { initCatalog, renderCatalog, renderSpecial } from "./catalog.js";
+import { initFields } from "./fields.js";
 import { initGallery, renderGallery } from "./gallery.js";
 import { hydrateIcons } from "./icons.js";
 import { followScroll, watch } from "./motion.js";
@@ -11,6 +12,7 @@ import { loadSite } from "./store.js";
 
 hydrateIcons(document);
 initNav();
+initFields();
 initCatalog(startFrom);
 initBuilder(toast);
 initOrders();

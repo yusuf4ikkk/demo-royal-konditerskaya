@@ -1,11 +1,12 @@
-import { cakePrice, esc, ruDate, som, tomorrow, validateOrder } from "./core.js";
+import { cakePrice, esc, ruDate, som, validateOrder } from "./core.js";
 import { choice } from "./builder.js";
 import { $, $$, recall, remember } from "./dom.js";
 import { seal } from "./icons.js";
 import { API, wa } from "./store.js";
 
-function mark(input, text) {
-  const box = input.closest(".f"), id = `${input.id}-er`;
+function mark(field, text) {
+  // у списка и календаря на экране видна кнопка, а не само поле
+  const input = field.face ?? field, box = input.closest(".f"), id = `${input.id}-er`;
   $(".er", box)?.remove();
   input.setAttribute("aria-invalid", Boolean(text));
   input.toggleAttribute("aria-describedby", false);
@@ -78,11 +79,5 @@ export function initOrders() {
   const client = recall("client", {});
   $$("input[name=name]").forEach(i => { i.value ||= client.name || ""; });
   $$("input[name=phone]").forEach(i => { i.value ||= client.phone || ""; });
-  $$("form").forEach(f => f.addEventListener("input", e => { if (e.target.getAttribute("aria-invalid") === "true") mark(e.target); }));
-  $$("input[type=date]").forEach(i => {
-    const blank = () => i.classList.toggle("blank", !i.value);
-    i.min = tomorrow();
-    ["input", "change", "blur"].forEach(e => i.addEventListener(e, blank));
-    blank();
-  });
+  $$("form").forEach(f => f.addEventListener("input", e => { if ((e.target.face ?? e.target).getAttribute("aria-invalid") === "true") mark(e.target); }));
 }

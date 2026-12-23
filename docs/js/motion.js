@@ -27,13 +27,12 @@ export function watch(root = document) {
 
 /* ---------- Движение, привязанное к прокрутке ---------- */
 export function followScroll() {
-  const hero = $(".hero"), heroImg = $(".hero img"), road = $(".road");
+  const road = $(".road");
   let queued = false;
   const frame = () => {
     queued = false;
-    const y = scrollY, vh = innerHeight;
+    const vh = innerHeight;
     if (isCalm()) return;
-    if (y < hero.offsetHeight) heroImg.style.translate = `0 ${(y * .12).toFixed(1)}px`;
     drift(vh);
     const r = road.getBoundingClientRect();
     if (r.top < vh && r.bottom > 0) {
