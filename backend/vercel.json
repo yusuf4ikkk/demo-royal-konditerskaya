@@ -1,0 +1,9 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "django",
+  "regions": ["fra1"],
+  "buildCommand": "python manage.py deploy",
+  "functions": {
+    "royal/wsgi.py": { "maxDuration": 30 }
+  }
+}

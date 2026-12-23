@@ -9,3 +9,4 @@ venv/
 .vercel/
 .env*.local
 node_modules/
+backend/site_files/

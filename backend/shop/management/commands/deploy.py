@@ -1,4 +1,5 @@
 import os
+import shutil
 
 from django.apps import apps
 from django.conf import settings
@@ -16,6 +17,9 @@ class Command(BaseCommand):
     help = "Готовит базу при публикации на Vercel: таблицы, стартовый каталог, первый вход в админку."
 
     def handle(self, **kw):
+        if settings.VERCEL:
+            shutil.rmtree(settings.SITE_COPY, ignore_errors=True)
+            shutil.copytree(settings.BASE_DIR.parent / "docs", settings.SITE_COPY)
         if settings.SETUP_NEEDED:
             self.stdout.write("База ещё не подключена: публикую витрину без админки.")
             return

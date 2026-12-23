@@ -27,9 +27,9 @@ python manage.py runserver
 
 ## Публикация на Vercel
 
-Сайт и админка вместе, данные и фото в базе Postgres. Настройки уже лежат в `vercel.json`.
+Сайт и админка вместе, данные и фото в базе Postgres. Настройки уже лежат в `vercel.json` (для корня и для `backend`).
 
-1. https://vercel.com/new → импортируйте этот репозиторий, Root Directory не меняйте.
+1. https://vercel.com/new → импортируйте этот репозиторий. Root Directory подойдёт любой: и корень, и `backend`.
 2. В Environment Variables добавьте `ADMIN_LOGIN` и `ADMIN_PASSWORD` (от 8 символов, не только цифры). Нажмите Deploy.
 3. Вкладка Storage → Create Database → Neon, регион Frankfurt. Подключите к проекту.
 4. Deployments → последняя публикация → Redeploy.

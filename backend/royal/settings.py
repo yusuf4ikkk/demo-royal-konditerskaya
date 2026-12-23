@@ -16,6 +16,9 @@ from django.core.exceptions import ImproperlyConfigured
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 SITE_DIR = BASE_DIR.parent / "docs"  # витрина: её же публикует GitHub Pages
+SITE_COPY = BASE_DIR / "site_files"  # копия для Vercel: на сервер попадает только папка backend
+if SITE_COPY.exists():
+    SITE_DIR = SITE_COPY
 
 
 def env_list(name, default=""):
