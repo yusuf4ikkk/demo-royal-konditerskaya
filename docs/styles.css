@@ -133,7 +133,7 @@ footer{background:var(--choc);color:#cdbfa9;font-size:14px;border-top:1px solid 
 /* ---------- Движение ---------- */
 /* первый экран: пыль и очередь появления после открытия дверей */
 .js .hero h1,.js .slogan,.js .hero-act{animation:come 1.600s .9s var(--ease) both}.js .hero-act{animation-delay:1.300s}.intro:not(.parting) .hero h1,.intro:not(.parting) .slogan,.intro:not(.parting) .hero-act{animation-play-state:paused}@keyframes come{from{opacity:0;translate:0 12px}}
-.logo path{stroke-dasharray:1}@media(hover:hover){.logo:hover path{animation:ink 1.400s var(--slow)}}
+.logo path{stroke-dasharray:1}
 nav a[aria-current]{background-size:100% 1px}
 /* кнопки: по нажатию подаются, при наведении по ним проходит отсвет */
 .btn{position:relative;overflow:hidden;transition:background-color .7s var(--ease),color .7s var(--ease),border-color .7s,scale .35s var(--ease)}.btn:active{scale:.98}
@@ -269,3 +269,7 @@ footer{text-align:left}footer .in{justify-items:start}
 @media(max-width:999px){.sort{position:relative}}
 @media(max-width:959px){.pair .pick-date .pick-panel{left:50%;translate:-50% 0}}
 @media(max-width:380px){.btns{flex-wrap:nowrap;gap:18px}.btns .btn{padding-inline:22px;white-space:nowrap}.btns .ghost{padding-inline:0}}
+
+/* логотип */
+.logo img{width:46px;height:46px;border-radius:50%}footer img{border-radius:50%;margin-bottom:10px}.site{padding-left:7px}
+@media(max-width:940px){.site{padding-left:7px}}.logo img{flex:none}@media(max-width:360px){.logo{font-size:14px;gap:9px;letter-spacing:.04em}}

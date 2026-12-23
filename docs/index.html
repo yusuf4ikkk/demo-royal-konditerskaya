@@ -12,11 +12,12 @@
 <meta property="og:image" content="https://yusuf4ikkk.github.io/demo-royal-konditerskaya/img/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#1A0F0A">
-<link rel="icon" href="icon.svg">
+<link rel="icon" href="icon.png" type="image/png">
+<link rel="apple-touch-icon" href="icon.png">
 <link rel="preload" as="image" type="image/webp" href="img/hero.webp" fetchpriority="high">
 <link rel="preload" as="font" type="font/woff2" href="fonts/garamond-cyrillic.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="fonts/forum-cyrillic.woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?12">
+<link rel="stylesheet" href="styles.css?13">
 <!-- Версия у всех модулей одна: старые файлы из кэша не смешаются с новыми -->
 <script type="importmap">
 {
@@ -58,7 +59,7 @@
 (h => { h.classList.add("js"); try { if (!sessionStorage.palace && !matchMedia("(prefers-reduced-motion:reduce)").matches && !location.hash && !location.search.includes("cake=")) h.classList.add("intro"); sessionStorage.palace = 1; } catch {} })(document.documentElement);
 </script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Bakery","name":"Королевский пир","alternateName":"Кондитерская Королевский пир","slogan":"Десерты, достойные короны","url":"https://yusuf4ikkk.github.io/demo-royal-konditerskaya/","image":"https://yusuf4ikkk.github.io/demo-royal-konditerskaya/img/og.jpg","servesCuisine":"Торты на заказ","currenciesAccepted":"KGS","areaServed":{"@type":"City","name":"Манас"},"address":{"@type":"PostalAddress","addressLocality":"Манас","addressRegion":"Джалал-Абадская область","addressCountry":"KG"}}
+{"@context":"https://schema.org","@type":"Bakery","name":"Королевский пир","alternateName":"Кондитерская Королевский пир","logo":"https://yusuf4ikkk.github.io/demo-royal-konditerskaya/img/logo.webp","sameAs":["https://www.instagram.com/korolevskiy_kg/"],"slogan":"Десерты, достойные короны","url":"https://yusuf4ikkk.github.io/demo-royal-konditerskaya/","image":"https://yusuf4ikkk.github.io/demo-royal-konditerskaya/img/og.jpg","servesCuisine":"Торты на заказ","currenciesAccepted":"KGS","areaServed":{"@type":"City","name":"Манас"},"address":{"@type":"PostalAddress","addressLocality":"Манас","addressRegion":"Джалал-Абадская область","addressCountry":"KG"}}
 </script>
 </head>
 <body>
@@ -87,7 +88,7 @@
 
 <header class="site" id="top">
   <a class="logo" href="#top" aria-label="Королевский пир, в начало">
-    <svg viewBox="0 0 64 46" aria-hidden="true"><path pathLength="1" d="M10 34 5 11l14 11L32 5l13 17 14-11-5 23z"/><path pathLength="1" d="M10 41h44"/></svg>
+    <img src="img/logo.webp" width="46" height="46" alt="">
     <span>Королевский пир</span>
   </a>
   <nav id="nav" aria-label="Главное меню">
@@ -206,7 +207,7 @@
 </section>
 </main>
 
-<footer><div class="in"><p>Королевский пир, Манас. Десерты, достойные короны.</p><p id="demo" hidden>Демо-версия: цены, часы работы и изображения тортов приведены для примера.</p><a href="admin/">Вход для кондитера</a></div><a class="float" data-wa="Здравствуйте! Хочу заказать торт." target="_blank" rel="noopener" aria-label="Написать в WhatsApp"><i data-icon="chat"></i></a></footer>
+<footer><div class="in"><img src="img/logo.webp" width="76" height="76" loading="lazy" alt="Логотип «Королевский»"><p>Королевский пир, Манас. Десерты, достойные короны.</p><p id="demo" hidden>Демо-версия: цены, часы работы и изображения тортов приведены для примера.</p><a href="admin/">Вход для кондитера</a></div><a class="float" data-wa="Здравствуйте! Хочу заказать торт." target="_blank" rel="noopener" aria-label="Написать в WhatsApp"><i data-icon="chat"></i></a></footer>
 
 
 <dialog id="box" aria-label="Фото"><div class="reel" id="reel"></div><button class="x" data-x autofocus aria-label="Закрыть"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button><button class="ar l" data-go="-1" aria-label="Предыдущее фото"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button><button class="ar r" data-go="1" aria-label="Следующее фото"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button></dialog>
