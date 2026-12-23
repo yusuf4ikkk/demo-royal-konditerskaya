@@ -105,5 +105,6 @@ GitHub Actions запускает их при каждом пуше.
 
 1. В админке: поставить свои цены, номер WhatsApp кондитерской и выключить пометку «демо-версия».
 2. В `docs/index.html` убрать строку `<meta name="robots" content="noindex">`, иначе сайт не появится в поиске.
-- Шрифт заголовков собран скриптом `tools/make_font.py` из Alumni Sans, чтобы повторять буквы логотипа. Он, Manrope и Cormorant Garamond
+- Торты конструктора — 3D-рендеры: `pip install bpy`, затем в папке `tools` запустить `python render_cakes.py 1 cheese-minimal velvet-roses …` (крем-декор). Числа камеры для надписи лежат в `topPoint()` в `docs/js/core.js`: меняете камеру, меняйте и их.
+- Шрифт заголовков собран скриптом `tools/make_font.py` из Alumni Sans, чтобы повторять буквы логотипа. Он, Manrope и Pacifico (надпись кремом)
   распространяются по лицензии SIL Open Font License.

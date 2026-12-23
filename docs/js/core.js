@@ -75,7 +75,7 @@ export function ringPlace(offset, n) {
 }
 
 /** Фото торта из конструктора для корзины. */
-const builtPhoto = (cream, decor) => `img/conf-${["cheese", "ganache", "velvet", "pistachio"].includes(cream.key) ? cream.key : "cheese"}-${["minimal", "berries", "roses", "crown"].includes(decor.key) ? decor.key : "minimal"}.webp`;
+const builtPhoto = (cream, decor) => `img/conf-${["cheese", "ganache", "velvet", "pistachio"].includes(cream.key) ? cream.key : "cheese"}-${["minimal", "berries", "roses", "crown"].includes(decor.key) ? decor.key : "minimal"}.webp?2`;
 
 /** Состав корзины → строки с названиями и ценами. Пропавшие из продажи торты пропускаем. */
 export function resolveCart(items, { cakes, options }) {
@@ -124,4 +124,36 @@ export function openNow(hours, now = new Date()) {
 export function monthGrid(y, m) {
   const lead = (new Date(y, m - 1, 1).getDay() + 6) % 7, days = new Date(y, m, 0).getDate();
   return [...Array(lead).fill(null), ...Array.from({ length: days }, (_, i) => isoDate(new Date(y, m - 1, i + 1)))];
+}
+
+/** Точка верха торта (y: от -1 спереди до 1 сзади, радиус 1) → место на картинке 800×800 и масштаб. Числа из камеры 3D-сцены. */
+export function topPoint(y) {
+  const depth = v => .0038447 + .000331 * v, at = v => (1.11496 - .5994 * v) / depth(v);
+  return { x: 400, y: at(y), sx: 1 / depth(y), sy: at(y - .5) - at(y + .5) };
+}
+
+/**
+ * Раскладка надписи по кругу: до трёх строк, размер самый крупный из возможных.
+ * measure(строка) → ширина при размере 1; top: верхняя граница свободного места.
+ */
+export function letteringLayout(text, measure, top) {
+  const R = .78, STEP = 1.08, HALF = .4, words = text.trim().split(/\s+/), splits = [];
+  const cut = (rest, lines) => {
+    if (!rest.length) return splits.push(lines);
+    if (lines.length < 3) for (let n = 1; n <= rest.length; n++) cut(rest.slice(n), [...lines, rest.slice(0, n).join(" ")]);
+  };
+  cut(words, []);
+  let best = { size: 0, lines: [] };
+  for (const lines of splits) {
+    const width = lines.map(measure), middle = (top - R * .9) / 2 - .05;
+    const place = size => lines.map((t, i) => ({ text: t, y: middle + ((lines.length - 1) / 2 - i) * STEP * size }));
+    const fits = size => place(size).every(({ y }, i) => {
+      const far = Math.max(Math.abs(y + HALF * size), Math.abs(y - HALF * size));
+      return y + HALF * size <= top && far < R && width[i] * size / 2 <= Math.sqrt(R * R - far * far);
+    });
+    let lo = 0, hi = .42;
+    for (let k = 0; k < 14; k++) { const m = (lo + hi) / 2; if (fits(m)) lo = m; else hi = m; }
+    if (lo > best.size + .004) best = { size: lo, lines: place(lo) };
+  }
+  return best;
 }

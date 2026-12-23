@@ -1,12 +1,15 @@
 import { GROUPS, cakePrice, esc, packCake, portions, priceLines, sizeForGuests, som, unpackCake } from "./core.js";
-import { $ } from "./dom.js";
+import { $, $$ } from "./dom.js";
+import { icing } from "./icing.js";
 import { icon } from "./icons.js";
 import { counter, sprinkle, watch } from "./motion.js";
 import { store } from "./store.js";
 
 // Варианты, для которых есть картинки. Новый вариант из админки покажется с первой картинкой группы.
 const SLICES = { honey: "medovik", chocolate: "choc", napoleon: "napoleon", fruit: "fruit", pistachio: "pist" };
-const CREAMS = { cheese: ["#f3ead9", "#4a1218"], ganache: ["#3b2016", "#d9c08a"], velvet: ["#701a24", "#e6d2a4"], pistachio: ["#c4c594", "#4a2413"] };
+// Цвет образца и цвет крема для надписи: он всегда хорошо виден на этом торте
+const CREAMS = { cheese: ["#f3ead9", [138, 30, 46]], ganache: ["#3b2016", [246, 229, 202]], velvet: ["#701a24", [246, 231, 208]], pistachio: ["#c4c594", [92, 48, 28]] };
+const FREE = { minimal: .72, berries: .1, roses: .02, crown: .02 }; // докуда декор оставляет место под надпись
 const DECORS = { minimal: "cake", berries: "berries", roses: "rose", crown: "crown" };
 const FILLINGS = { honey: "honey", chocolate: "chocolate", napoleon: "napoleon", fruit: "fruit", pistachio: "nut" };
 const known = (map, key) => Object.hasOwn(map, key) ? key : Object.keys(map)[0];
@@ -91,10 +94,9 @@ function swapCake(src, alt) {
 
 function update(changed) {
   const { size, filling, cream, decor } = choice(), c = known(CREAMS, cream.key), d = known(DECORS, decor.key);
-  const src = `img/conf-${c}-${d}.webp`, cake = $("#cake");
+  const src = `img/conf-${c}-${d}.webp?2`, cake = $("#cake");
   if (src !== current) swapCake(src, `Торт: крем «${cream.name}», декор «${decor.name}»`);
   cake.style.setProperty("--size", Math.min(1, .76 + .06 * Math.min(size.kg, 4)));
-  cake.style.setProperty("--ink", CREAMS[c][1]);
   $("#slice").src = `img/cut-${SLICES[known(SLICES, filling.key)]}.webp`;
   $("#slice").alt = `Начинка в разрезе: ${filling.name}`;
   $("#sliceName").textContent = filling.name;
@@ -102,7 +104,7 @@ function update(changed) {
   const c4 = { size, filling, cream, decor }, total = cakePrice(c4);
   setPrice(total);
   bill(c4, total);
-  $("#dockPic").src = src;
+  $("#dockPic").src = $("#nearPic").src = src;
   $("#dockText").textContent = `${size.name}, ${filling.name.toLowerCase()}`;
   $("#dockTotal").textContent = som(total);
   lettering();
@@ -117,13 +119,10 @@ function bill(c, total) {
     + `<div><dt>Надпись на торте</dt><dd class="num">бесплатно</dd></div><div class="all"><dt>Итого<small>${som(Math.round(total / most))}–${som(Math.round(total / least))} сом за порцию</small></dt><dd class="num">${som(total)} сом</dd></div>`;
 }
 
-/** Надпись ложится по дуге торта и сжимается, если не помещается. */
 function lettering() {
-  const FULL = 54, ROOM = 420, el = $("#lettering"), text = el.parentNode;
-  el.textContent = $("#b-text").value.trim();
-  text.style.fontSize = `${FULL}px`;
-  const width = text.getComputedTextLength();
-  if (width > ROOM) text.style.fontSize = `${Math.max(20, FULL * ROOM / width)}px`;
+  const { cream, decor } = choice(), text = $("#b-text").value.trim();
+  $("#near").classList.toggle("on", Boolean(text));
+  icing($$(".lettering"), text, CREAMS[known(CREAMS, cream.key)][1], FREE[known(DECORS, decor.key)]);
 }
 
 /** Открывает конструктор с начинкой выбранного торта. */
@@ -138,7 +137,7 @@ export function initBuilder(notify) {
   $("#guestsBox").addEventListener("click", e => { const b = e.target.closest("button"); if (b) guests(Number(b.dataset.g)); });
   setPrice = counter($("#total"));
   $("#groups").addEventListener("change", e => { picked[e.target.name] = Number(e.target.value); if (e.target.name === "size") $("#guestsHint").textContent = ""; update(e.target.name); });
-  $("#b-text").addEventListener("input", lettering);
-  document.fonts?.ready.then(() => store.data && !$("#builder").hidden && lettering());
+  let typing;
+  $("#b-text").addEventListener("input", () => { clearTimeout(typing); typing = setTimeout(lettering, 90); });
   watch($("#builder"));
 }

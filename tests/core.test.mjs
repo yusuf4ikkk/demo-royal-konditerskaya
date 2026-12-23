@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFile, readdir } from "node:fs/promises";
 import test from "node:test";
-import { cakePrice, cartLines, cartTotal, esc, formatPhone, monthGrid, openNow, packCake, portions, priceLines, quickDates, resolveCart, ringPlace, ruDate, sizeForGuests, som, tomorrow, unpackCake, validateOrder, waLink, wrap } from "../docs/js/core.js";
+import { cakePrice, cartLines, cartTotal, esc, formatPhone, letteringLayout, monthGrid, openNow, packCake, portions, priceLines, quickDates, resolveCart, ringPlace, ruDate, sizeForGuests, som, tomorrow, topPoint, unpackCake, validateOrder, waLink, wrap } from "../docs/js/core.js";
 import { icon, iconNames } from "../docs/js/icons.js";
 
 const now = new Date(2026, 11, 31, 23, 30);
@@ -121,4 +121,15 @@ test("телефон, быстрые даты и адрес доставки", (
   const order = { name: "А", phone: "0700 123 456", date: "2027-01-01", way: "delivery", address: "" };
   assert.ok(validateOrder(order, now).address);
   assert.deepEqual(validateOrder({ ...order, address: "Ленина, 5" }, now), {});
+});
+
+test("надпись кремом помещается на свободной части торта", () => {
+  const measure = t => t.length * .5;
+  for (const text of ["Ура", "С днём рождения, Айжан", "Сагындыгулова", "а б в г д е ж з и к л м"]) for (const top of [.72, .1, .02]) {
+    const { size, lines } = letteringLayout(text, measure, top);
+    assert.equal(lines.map(l => l.text).join(" "), text);
+    assert.ok(size > .08, `${text}: ${size}`);
+    for (const l of lines) assert.ok(l.y + .4 * size <= top + 1e-9 && Math.hypot(measure(l.text) * size / 2, Math.abs(l.y) + .4 * size) <= .7801, text);
+  }
+  assert.ok(Math.abs(topPoint(-1).y - 487.8) < .5 && Math.abs(topPoint(.5).y - 203.4) < .5); // точки из 3D-сцены
 });
