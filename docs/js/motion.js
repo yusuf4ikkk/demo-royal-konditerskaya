@@ -38,7 +38,6 @@ export function followScroll() {
     if (r.top < vh && r.bottom > 0) {
       const p = 1 - r.top / vh;
       road.style.setProperty("--x", `${(p * (r.width + 120) - 120).toFixed(1)}px`);
-      road.style.setProperty("--turn", `${(p * r.width / 14 * 57.3).toFixed(0)}deg`);
     }
   };
   const queue = () => { if (!queued) { queued = true; requestAnimationFrame(frame); } };

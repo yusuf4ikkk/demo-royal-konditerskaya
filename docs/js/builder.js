@@ -7,8 +7,8 @@ import { store } from "./store.js";
 // Варианты, для которых есть картинки. Новый вариант из админки покажется с первой картинкой группы.
 const SLICES = { honey: "medovik", chocolate: "choc", napoleon: "napoleon", fruit: "fruit", pistachio: "pist" };
 const CREAMS = { cheese: ["#f3ead9", "#4a1218"], ganache: ["#3b2016", "#d9c08a"], velvet: ["#701a24", "#e6d2a4"], pistachio: ["#c4c594", "#4a2413"] };
-const DECORS = { minimal: "pearls", berries: "berries", roses: "rose", crown: "crown" };
-const FILLINGS = { honey: "honey", chocolate: "chocolate", napoleon: "napoleon", fruit: "strawberry", pistachio: "pistachio" };
+const DECORS = { minimal: "cake", berries: "berries", roses: "rose", crown: "crown" };
+const FILLINGS = { honey: "honey", chocolate: "chocolate", napoleon: "napoleon", fruit: "fruit", pistachio: "nut" };
 const known = (map, key) => Object.hasOwn(map, key) ? key : Object.keys(map)[0];
 
 const picked = {};
@@ -18,7 +18,7 @@ const option = g => store.data.options.find(o => o.group === g && o.id === picke
 export const choice = () => Object.fromEntries(Object.keys(GROUPS).map(g => [g, option(g)]));
 
 const picture = {
-  size: (o, i) => icon(`cake${Math.min(4, i + 1)}`),
+  size: (o, i) => `<span class="grow" style="--k:${Math.min(3, i)}">${icon("cake")}</span>`,
   filling: o => icon(FILLINGS[o.key] || "slice"),
   cream: o => `<span class="swatch" style="--c:${CREAMS[known(CREAMS, o.key)][0]}"></span>`,
   decor: o => icon(DECORS[o.key] || "crown"),

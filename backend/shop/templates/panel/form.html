@@ -1,5 +1,5 @@
 {% extends "panel/base.html" %}{% block title %}{{ title }}{% endblock %}
-{% block top %}<a class="icon" href="{% url back %}" aria-label="Назад"><svg class="i" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></a><h1>{{ title }}</h1>{% endblock %}
+{% block top %}<a class="icon" href="{% url back %}" aria-label="Назад">{% include 'panel/icons/back.svg' %}</a><h1>{{ title }}</h1>{% endblock %}
 {% block body %}<form method="post" enctype="multipart/form-data" class="f" novalidate>{% csrf_token %}{{ form.non_field_errors }}
 {% for f in form %}{% with t=f.field.widget.input_type %}<div class="field {% if f.errors %}bad{% endif %}">
 {% if t == "file" %}<label for="{{ f.id_for_label }}">{{ f.label }}</label><label class="pic"><img alt="" {% if f.name == "photo" and obj.src %}src="{{ obj.src }}"{% elif f.initial %}src="{{ f.initial.url }}"{% endif %}><span>{% if obj.src or f.initial %}Заменить фото{% else %}Выбрать фото{% endif %}</span>{{ f }}</label>

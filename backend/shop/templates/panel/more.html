@@ -1,10 +1,10 @@
 {% extends "panel/base.html" %}{% block title %}Ещё{% endblock %}{% block top %}<h1>Ещё</h1>{% endblock %}
 {% block body %}<div class="menu">
-<a href="{% url 'panel:promo' %}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 17.500 2 7l5 5 5-8 5 8 5-5-1.500 10.500zM4 21h16"/></svg><div><b>Торт недели и акции</b><small>{% if s.week_on and s.week_cake %}Торт недели: {{ s.week_cake }}{% else %}Торт недели выключен{% endif %}. {% if s.promo_on %}Акция включена{% else %}Акция выключена{% endif %}</small></div></a>
-<a href="{% url 'panel:prices' %}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21l1.500-5L17 4.500l3 3L8.500 19zM14.500 7l3 3"/></svg><div><b>Цены конструктора</b><small>Размеры, начинки, кремы и декор</small></div></a>
-<a href="{% url 'panel:contacts' %}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.500C7 15.500 5 12.500 5 9.500a7 7 0 0 1 14 0c0 3-2 6-7 12zM14.500 9.500a2.500 2.500 0 1 1-5 0 2.500 2.500 0 0 1 5 0"/></svg><div><b>Контакты</b><small>{% if s.whatsapp %}WhatsApp {{ s.whatsapp }}{% else %}Укажите номер WhatsApp, чтобы заказы приходили вам{% endif %}</small></div></a>
-<a href="{% url 'panel:about' %}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0M4 21c.500-5 3.500-7.500 8-7.500s7.500 2.500 8 7.500"/></svg><div><b>О нас</b><small>История, фото кондитера и кухни</small></div></a>
-<a href="{% url 'panel:reviews' %}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4a8 8 0 1 1 3.500 3zM9 11h6M9 14h4"/></svg><div><b>Отзывы</b><small>Добавить или скрыть</small></div></a>
-<a href="{% url 'panel:password' %}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10.500h12v10H6zM8.500 10.500V8a3.500 3.500 0 0 1 7 0v2.500M12 14.500v2.500"/></svg><div><b>Сменить пароль</b></div></a>
-<a href="/" target="_blank"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg><div><b>Открыть сайт</b></div></a>
-<form method="post" action="{% url 'panel:logout' %}">{% csrf_token %}<button><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="color:#a32424"><path d="M10 4H5v16h5M15 8l4 4-4 4M19 12H9"/></svg><div><b style="color:#a32424">Выйти</b></div></button></form></div>{% endblock %}
+<a href="{% url 'panel:promo' %}">{% include 'panel/icons/promo.svg' %}<div><b>Торт недели и акции</b><small>{% if s.week_on and s.week_cake %}Торт недели: {{ s.week_cake }}{% else %}Торт недели выключен{% endif %}. {% if s.promo_on %}Акция включена{% else %}Акция выключена{% endif %}</small></div></a>
+<a href="{% url 'panel:prices' %}">{% include 'panel/icons/prices.svg' %}<div><b>Цены конструктора</b><small>Размеры, начинки, кремы и декор</small></div></a>
+<a href="{% url 'panel:contacts' %}">{% include 'panel/icons/contacts.svg' %}<div><b>Контакты</b><small>{% if s.whatsapp %}WhatsApp {{ s.whatsapp }}{% else %}Укажите номер WhatsApp, чтобы заказы приходили вам{% endif %}</small></div></a>
+<a href="{% url 'panel:about' %}">{% include 'panel/icons/about.svg' %}<div><b>О нас</b><small>История, фото кондитера и кухни</small></div></a>
+<a href="{% url 'panel:reviews' %}">{% include 'panel/icons/reviews.svg' %}<div><b>Отзывы</b><small>Добавить или скрыть</small></div></a>
+<a href="{% url 'panel:password' %}">{% include 'panel/icons/password.svg' %}<div><b>Сменить пароль</b></div></a>
+<a href="/" target="_blank">{% include 'panel/icons/site.svg' %}<div><b>Открыть сайт</b></div></a>
+<form method="post" action="{% url 'panel:logout' %}">{% csrf_token %}<button>{% include 'panel/icons/logout.svg' %}<div><b style="color:#a32424">Выйти</b></div></button></form></div>{% endblock %}

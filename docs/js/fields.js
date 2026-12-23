@@ -2,8 +2,9 @@
 // Настоящие <select> и <input> остаются в форме и хранят значение: остальной код о подмене не знает.
 import { esc, isoDate, monthGrid, tomorrow } from "./core.js";
 import { $, $$ } from "./dom.js";
+import { icon } from "./icons.js";
 
-const arrow = '<svg class="chev" viewBox="0 0 12 8" aria-hidden="true"><path d="m1 1.500 5 5 5-5"/></svg>';
+const arrow = icon("down", "chev on");
 let opened = null; // одновременно открыта только одна панель
 
 /** Общая механика: кнопка, панель под ней, закрытие по Esc и клику мимо. */

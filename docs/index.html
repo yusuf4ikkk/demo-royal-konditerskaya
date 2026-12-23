@@ -15,44 +15,45 @@
 <link rel="icon" href="icon.png" type="image/png">
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="preload" as="image" type="image/webp" href="img/hero.webp" fetchpriority="high">
+<link rel="preload" as="image" type="image/webp" href="img/logo-crown.webp">
 <link rel="preload" as="font" type="font/woff2" href="fonts/korolevskiy-cyrillic.woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?16">
+<link rel="stylesheet" href="styles.css?18">
 <!-- Версия у всех модулей одна: старые файлы из кэша не смешаются с новыми -->
 <script type="importmap">
 {
  "imports": {
-  "./js/core.js": "./js/core.js?12",
-  "./js/dom.js": "./js/dom.js?12",
-  "./js/store.js": "./js/store.js?12",
-  "./js/icons.js": "./js/icons.js?12",
-  "./js/motion.js": "./js/motion.js?12",
-  "./js/nav.js": "./js/nav.js?12",
-  "./js/catalog.js": "./js/catalog.js?12",
-  "./js/builder.js": "./js/builder.js?12",
-  "./js/order.js": "./js/order.js?12",
-  "./js/gallery.js": "./js/gallery.js?12",
-  "./js/carousel.js": "./js/carousel.js?12",
-  "./js/fields.js": "./js/fields.js?12",
-  "./js/cart.js": "./js/cart.js?12",
-  "./js/sections.js": "./js/sections.js?12"
+  "./js/core.js": "./js/core.js?18",
+  "./js/dom.js": "./js/dom.js?18",
+  "./js/store.js": "./js/store.js?18",
+  "./js/icons.js": "./js/icons.js?18",
+  "./js/motion.js": "./js/motion.js?18",
+  "./js/nav.js": "./js/nav.js?18",
+  "./js/catalog.js": "./js/catalog.js?18",
+  "./js/builder.js": "./js/builder.js?18",
+  "./js/order.js": "./js/order.js?18",
+  "./js/gallery.js": "./js/gallery.js?18",
+  "./js/carousel.js": "./js/carousel.js?18",
+  "./js/fields.js": "./js/fields.js?18",
+  "./js/cart.js": "./js/cart.js?18",
+  "./js/sections.js": "./js/sections.js?18"
  }
 }
 </script>
-<link rel="modulepreload" href="js/main.js?12">
-<link rel="modulepreload" href="js/core.js?12">
-<link rel="modulepreload" href="js/dom.js?12">
-<link rel="modulepreload" href="js/store.js?12">
-<link rel="modulepreload" href="js/icons.js?12">
-<link rel="modulepreload" href="js/motion.js?12">
-<link rel="modulepreload" href="js/nav.js?12">
-<link rel="modulepreload" href="js/catalog.js?12">
-<link rel="modulepreload" href="js/builder.js?12">
-<link rel="modulepreload" href="js/order.js?12">
-<link rel="modulepreload" href="js/gallery.js?12">
-<link rel="modulepreload" href="js/carousel.js?12">
-<link rel="modulepreload" href="js/fields.js?12">
-<link rel="modulepreload" href="js/cart.js?12">
-<link rel="modulepreload" href="js/sections.js?12">
+<link rel="modulepreload" href="js/main.js?18">
+<link rel="modulepreload" href="js/core.js?18">
+<link rel="modulepreload" href="js/dom.js?18">
+<link rel="modulepreload" href="js/store.js?18">
+<link rel="modulepreload" href="js/icons.js?18">
+<link rel="modulepreload" href="js/motion.js?18">
+<link rel="modulepreload" href="js/nav.js?18">
+<link rel="modulepreload" href="js/catalog.js?18">
+<link rel="modulepreload" href="js/builder.js?18">
+<link rel="modulepreload" href="js/order.js?18">
+<link rel="modulepreload" href="js/gallery.js?18">
+<link rel="modulepreload" href="js/carousel.js?18">
+<link rel="modulepreload" href="js/fields.js?18">
+<link rel="modulepreload" href="js/cart.js?18">
+<link rel="modulepreload" href="js/sections.js?18">
 <script>
 // Открытие дворца: один раз за визит и только если человек не просил убрать анимацию
 (h => { h.classList.add("js"); try { if (!sessionStorage.palace && !matchMedia("(prefers-reduced-motion:reduce)").matches && !location.hash && !location.search.includes("cake=")) h.classList.add("intro"); sessionStorage.palace = 1; } catch {} })(document.documentElement);
@@ -67,9 +68,7 @@
 {
   const emblem = `<svg viewBox="0 0 400 340"><defs><radialGradient id="wax" cx=".38" cy=".32" r=".8"><stop offset="0" stop-color="#7a2530"/><stop offset=".55" stop-color="#4a1218"/><stop offset="1" stop-color="#2e090d"/></radialGradient></defs>
   <path class="d d0" pathLength="1" d="M200 138H120"/><path class="d d0" pathLength="1" d="M200 138H280"/>
-  <path class="d" pathLength="1" d="M140 138 128 74Q147 101 164 100 188 92 200 50"/><path class="d" pathLength="1" d="M260 138 272 74Q253 101 236 100 212 92 200 50"/>
-  <path class="d d2" pathLength="1" d="M142 128Q200 119 258 128"/><path class="d d2" pathLength="1" d="M200 104l6 8-6 8-6-8zM162 112l4 5-4 6-4-6zM238 112l4 5-4 6-4-6z"/>
-  <circle class="d d2" pathLength="1" cx="128" cy="69" r="4.500"/><circle class="d d2" pathLength="1" cx="272" cy="69" r="4.500"/><circle class="d d2" pathLength="1" cx="200" cy="44" r="5.500"/><circle class="d d2" pathLength="1" cx="164" cy="95" r="3.500"/><circle class="d d2" pathLength="1" cx="236" cy="95" r="3.500"/>
+  <image class="real" href="img/logo-crown.webp" x="134" y="46" width="132" height="84"/>
   <g class="nm"><text x="201" y="196">КОРОЛЕВСКИЙ ПИР</text></g>
   <g class="seal"><path fill="url(#wax)" d="M200 226c11-1 17 5 26 10 9 4 15 11 16 22 2 10 0 18-4 27-5 9-12 16-23 21-9 5-19 4-29 1-11-3-19-9-24-19-6-9-6-19-3-29 3-11 8-20 18-25 8-5 13-8 23-8z"/><circle cx="200" cy="268" r="29" fill="none" stroke="#8d3a43" stroke-width=".8"/><circle cx="200" cy="268" r="25.500" fill="none" stroke="#2a080c" stroke-width=".8"/><text x="200" y="280">К</text></g></svg>`;
   const root = document.documentElement, gate = document.getElementById("gate");
@@ -87,7 +86,7 @@
 
 <header class="site" id="top">
   <a class="logo" href="#top" aria-label="Королевский пир, в начало">
-    <img src="img/crown.webp" width="232" height="148" alt=""><img src="img/word.webp" width="420" height="95" alt="">
+    <img src="img/logo-crown.webp" width="232" height="148" alt=""><img src="img/logo-word.webp" width="420" height="95" alt="">
   </a>
   <nav id="nav" aria-label="Главное меню">
     <a href="#catalog">Каталог</a><a href="#builder">Конструктор</a><a href="#gallery">Наши работы</a><a href="#about">О нас</a><a href="#reviews">Отзывы</a><a href="#contacts">Контакты</a>
@@ -105,7 +104,7 @@
   <img src="img/hero.webp" width="1160" height="1270" alt="Трёхъярусный бордовый торт с золотой короной и кремовыми розами" fetchpriority="high">
   <div class="hero-act">
     <div class="btns"><a class="btn full" href="#builder">Заказать торт</a><a class="btn ghost" href="#catalog">Смотреть каталог</a></div>
-    <p class="plaque"><i data-icon="carriage"></i><span id="delivery">Доставка по Манасу</span></p>
+    <p class="plaque"><i data-icon="truck"></i><span id="delivery">Доставка по Манасу</span></p>
   </div>
 </section>
 
@@ -156,10 +155,10 @@
   <div class="carousel" id="carousel" role="group" aria-roledescription="карусель" aria-label="Наши работы">
     <div class="ring" id="ring"></div>
     <div class="ring-nav">
-      <button type="button" data-step="-1" aria-label="Предыдущий торт"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+      <button type="button" data-step="-1" aria-label="Предыдущий торт"><i data-icon="left"></i></button>
       <p id="ringCaption"></p>
-      <button type="button" data-step="1" aria-label="Следующий торт"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
-      <button type="button" data-play><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pause" d="M9 6v12M15 6v12"/><path class="play" d="M8 5l11 7-11 7z"/></svg></button>
+      <button type="button" data-step="1" aria-label="Следующий торт"><i data-icon="right"></i></button>
+      <button type="button" data-play><i data-icon="pause" class="pause"></i><i data-icon="play" class="play"></i></button>
     </div>
   </div>
 </section>
@@ -180,7 +179,7 @@
   <div class="in"><div class="title"><h2>Отзывы</h2></div><div id="rev"></div></div>
 </section>
 
-<div class="road" aria-hidden="true"><i data-icon="carriage"></i></div>
+<div class="road" aria-hidden="true"><i data-icon="truck"></i></div>
 
 <section class="contacts" id="contacts">
   <div class="in">
@@ -205,13 +204,13 @@
 </section>
 </main>
 
-<footer><div class="in"><p class="logo"><img src="img/crown.webp" width="232" height="148" loading="lazy" alt=""><img src="img/word.webp" loading="lazy" width="420" height="95" alt="Королевский"></p><p>Королевский пир, Манас. Десерты, достойные короны.</p><p id="demo" hidden>Демо-версия: цены, часы работы и изображения тортов приведены для примера.</p><a href="admin/">Вход для кондитера</a></div><a class="float" data-wa="Здравствуйте! Хочу заказать торт." target="_blank" rel="noopener" aria-label="Написать в WhatsApp"><i data-icon="chat"></i></a></footer>
+<footer><div class="in"><p class="logo"><img src="img/logo-crown.webp" width="232" height="148" loading="lazy" alt=""><img src="img/logo-word.webp" loading="lazy" width="420" height="95" alt="Королевский"></p><p>Королевский пир, Манас. Десерты, достойные короны.</p><p id="demo" hidden>Демо-версия: цены, часы работы и изображения тортов приведены для примера.</p><a href="admin/">Вход для кондитера</a></div><a class="float" data-wa="Здравствуйте! Хочу заказать торт." target="_blank" rel="noopener" aria-label="Написать в WhatsApp"><i data-icon="chat"></i></a></footer>
 
 
-<dialog id="box" aria-label="Фото"><div class="reel" id="reel"></div><button class="x" data-x autofocus aria-label="Закрыть"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button><button class="ar l" data-go="-1" aria-label="Предыдущее фото"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button><button class="ar r" data-go="1" aria-label="Следующее фото"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button></dialog>
+<dialog id="box" aria-label="Фото"><div class="reel" id="reel"></div><button class="x" data-x autofocus aria-label="Закрыть"><i data-icon="close"></i></button><button class="ar l" data-go="-1" aria-label="Предыдущее фото"><i data-icon="left"></i></button><button class="ar r" data-go="1" aria-label="Следующее фото"><i data-icon="right"></i></button></dialog>
 
 <dialog id="cart" class="cart" aria-labelledby="cartTitle"><div class="sheet">
-  <div class="top"><h2 id="cartTitle">Корзина</h2><button type="button" data-close aria-label="Закрыть корзину" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>
+  <div class="top"><h2 id="cartTitle">Корзина</h2><button type="button" data-close aria-label="Закрыть корзину" autofocus><i data-icon="close"></i></button></div>
   <div id="cartEmpty"><i data-icon="bag" class="big"></i><p>Пока пусто. Выберите торт в каталоге или соберите свой.</p><button type="button" class="btn ghost" data-close>Выбрать торт</button></div>
   <div id="cartBody" hidden>
     <ul id="cartList"></ul>
@@ -231,6 +230,6 @@
 <noscript><style>.catalog,.builder,.gallery{display:none}</style></noscript>
 <script src="config.js"></script>
 <!-- Если скрипт не загрузится, страница останется видимой без анимаций -->
-<script type="module" src="js/main.js?12" onerror="document.documentElement.classList.remove('js')"></script>
+<script type="module" src="js/main.js?18" onerror="document.documentElement.classList.remove('js')"></script>
 </body>
 </html>

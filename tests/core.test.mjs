@@ -95,3 +95,10 @@ test("календарь начинается с понедельника", () =
   assert.equal(monthGrid(2027, 2).filter(Boolean).length, 28);
   assert.equal(monthGrid(2027, 2)[0], "2027-02-01"); // понедельник
 });
+
+test("все картинки из разметки и каталога лежат на месте", async () => {
+  const html = await readFile(new URL("../docs/index.html", import.meta.url), "utf8");
+  const used = [...html.matchAll(/(?:src|href)="(img\/[^"]+)"/g)].map(m => m[1]).concat([...site.cakes, ...site.gallery].map(x => x.photo));
+  for (const f of new Set(used)) assert.ok((await readFile(new URL(`../docs/${f}`, import.meta.url))).length > 500, f);
+  assert.ok(!site.gallery.some(g => html.includes(`src="${g.photo}"`) && /logo/.test(g.photo)));
+});
