@@ -270,7 +270,7 @@ footer{text-align:left}footer .in{justify-items:start}
 @media(max-width:959px){.pair .pick-date .pick-panel{left:50%;translate:-50% 0}}
 @media(max-width:380px){.btns{flex-wrap:nowrap;gap:18px}.btns .btn{padding-inline:22px;white-space:nowrap}.btns .ghost{padding-inline:0}}
 
-/* логотип: корона и надпись, как на вывеске */
-.logo{gap:12px;font-size:29px;letter-spacing:.03em;color:#f0c98d}.logo img{width:54px;height:36px;flex:none}footer .logo{margin-bottom:8px}.site{padding-left:20px}
-@media(max-width:360px){.logo{font-size:26px;gap:9px}.logo img{width:46px;height:31px}}
+/* логотип: оригинальные корона и надпись с вывески */
+.logo{gap:13px}.logo img{flex:none;height:auto}.logo img:first-child{width:56px}.logo img+img{width:134px;margin-top:3px}footer .logo{margin-bottom:8px}.site{padding-left:20px}
+@media(max-width:360px){.logo{gap:9px}.logo img:first-child{width:46px}.logo img+img{width:112px}}
 @media(max-width:340px){.btns{gap:14px}.btns .btn{padding-inline:16px;font-size:13px;letter-spacing:0}.btns .ghost{padding-inline:0}}
