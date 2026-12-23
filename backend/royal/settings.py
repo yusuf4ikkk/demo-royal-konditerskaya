@@ -27,7 +27,18 @@ def env_list(name, default=""):
 
 DEBUG = os.environ.get("ROYAL_DEBUG") == "1"
 VERCEL = bool(os.environ.get("VERCEL"))
-DATABASE_URL = os.environ.get("DATABASE_URL") or os.environ.get("POSTGRES_URL") or ""
+
+
+def find_database(env):
+    """Адрес Postgres. Vercel может добавить к имени переменной префикс: ROYAL_DATABASE_URL."""
+    for name in ("DATABASE_URL", "POSTGRES_URL"):
+        for key in (name, *sorted(k for k in env if k.endswith(f"_{name}"))):
+            if env.get(key, "").startswith(("postgres://", "postgresql://")):
+                return env[key]
+    return ""
+
+
+DATABASE_URL = find_database(os.environ)
 SETUP_NEEDED = VERCEL and not DATABASE_URL  # сайт уже открыт, а базу к нему ещё не подключили
 SECRET_KEY = os.environ.get("ROYAL_SECRET_KEY", "")
 if not SECRET_KEY and DATABASE_URL:

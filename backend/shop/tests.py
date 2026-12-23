@@ -13,6 +13,8 @@ from django.test import TestCase, override_settings
 from django.utils import timezone
 from PIL import Image
 
+from royal.settings import find_database
+
 from .api import hit, hits
 from .models import Cake, GalleryPhoto, Order, SiteSettings, StoredFile, wa_digits
 
@@ -198,6 +200,12 @@ class ShopTests(TestCase):
         n, until = hits("k")
         self.assertEqual(n, 3)
         self.assertGreater(until - time.time(), 890)
+
+    def test_database_is_found_with_prefix(self):
+        url = "postgresql://u:p@host/db"
+        self.assertEqual(find_database({"ROYAL_DATABASE_URL": url, "ROYAL_DATABASE_URL_UNPOOLED": "postgres://x"}), url)
+        self.assertEqual(find_database({"DATABASE_URL": url, "A_DATABASE_URL": "postgres://x"}), url)
+        self.assertEqual(find_database({"ROYAL_AWS_REGION": "x", "DATABASE_URL": ""}), "")
 
     def test_phone_digits(self):
         self.assertEqual([wa_digits(x) for x in ("0700123456", "700 123 456", "+996 700 123-456")], ["996700123456"] * 3)
