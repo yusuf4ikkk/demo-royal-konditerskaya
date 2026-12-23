@@ -48,22 +48,26 @@ def site_data(url=lambda u: u):
 
     cakes = [{
         "id": c.id, "name": c.name, "price": c.price, "weight": c.weight, "filling": c.filling,
-        "category": c.category, "status": c.status, "photo": src(c), "builder": c.builder_filling,
+        "composition": c.composition, "category": c.category, "status": c.status, "photo": src(c), "builder": c.builder_filling,
     } for c in public_cakes()]
+    photos = [{"photo": src(g), "caption": g.caption, "about": g.in_about} for g in GalleryPhoto.objects.all()]
+    points = [{"address": a, "hours": h, "map": m} for a, h, m in
+              ((s.address, s.hours, s.map_query), (s.address2, s.hours2, f"{s.address2}, Манас")) if a]
     week = next((c["id"] for c in cakes if s.week_on and c["id"] == s.week_cake_id), None)
     return {
         "cakes": cakes,
         "options": [{"id": o.id, "group": o.group, "key": o.key, "name": o.name,
                      "kg": float(o.kg or 0), "price": o.price} for o in BuilderOption.objects.filter(active=True)],
-        "gallery": [{"photo": src(g), "caption": g.caption} for g in GalleryPhoto.objects.all()],
-        "reviews": [{"name": r.name, "text": r.text, "client": img(r.client_photo), "cake": img(r.cake_photo)}
+        "gallery": [{"photo": p["photo"], "caption": p["caption"]} for p in photos if not p["about"]],
+        "reviews": [{"name": r.name, "text": r.text, "client": img(r.client_photo),
+                     "cake": src(r) if r.src else "", "source": r.source}
                     for r in Review.objects.filter(visible=True)],
         "week": {"cake": week, "text": s.week_text} if week else None,
         "promo": {"title": s.promo_title, "text": s.promo_text} if s.promo_on and s.promo_title else None,
-        "contacts": {"phone": s.phone, "whatsapp": wa_digits(s.whatsapp), "address": s.address,
-                     "map": s.map_query, "hours": s.hours, "delivery": s.delivery},
+        "contacts": {"phone": s.phone, "whatsapp": wa_digits(s.whatsapp), "points": points,
+                     "delivery": s.delivery, "deliveryInfo": s.delivery_info, "payment": s.payment},
         "about": {"text": s.about, "baker": s.baker_name, "bakerPhoto": img(s.baker_photo),
-                  "kitchenPhoto": img(s.kitchen_photo)},
+                  "photos": [{"photo": p["photo"], "caption": p["caption"]} for p in photos if p["about"]]},
         "demo": s.demo_note,
     }
 
@@ -177,5 +181,5 @@ def create_order(request):
             cake, total = found.name, found.price
     order = Order.objects.create(name=name, phone=phone, date=date, cake=cake, total=total,
                                  details=details, occasion=text("occasion", 60),
-                                 budget=text("budget", 60))
+                                 budget=text("budget", 60), delivery=text("delivery", 160))
     return cors(request, JsonResponse({"ok": True, "number": order.id}, status=201))

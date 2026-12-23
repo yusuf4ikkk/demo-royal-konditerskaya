@@ -3,6 +3,7 @@
 {% block body %}<form method="post" action="{% url 'panel:order_status' o.pk %}" class="steps">{% csrf_token %}<input type="hidden" name="stay" value="1">{% for s in statuses %}<button name="status" value="{{ s.value }}" class="{% if s.value == o.status %}on{% endif %}">{{ s.label }}</button>{% endfor %}</form>
 <div class="acts"><a class="btn wa" href="https://wa.me/{{ o.wa_phone }}" target="_blank" rel="noopener">WhatsApp</a><a class="btn" href="tel:{{ o.phone }}">Позвонить</a></div>
 <dl><div><dt>Имя</dt><dd>{{ o.name }}</dd></div><div><dt>Телефон</dt><dd>{{ o.phone }}</dd></div><div><dt>Дата</dt><dd>{{ o.date|date:"j E Y, l" }}</dd></div>
+{% if o.delivery %}<div><dt>Получение</dt><dd>{{ o.delivery }}</dd></div>{% endif %}
 <div><dt>Торт</dt><dd>{{ o.cake|default:"Обсудить с клиентом" }}</dd></div>{% if o.details %}<div><dt>Детали</dt><dd>{{ o.details }}</dd></div>{% endif %}{% if o.total %}<div><dt>Сумма</dt><dd>{{ o.total }} сом</dd></div>{% endif %}
 {% if o.occasion %}<div><dt>Повод</dt><dd>{{ o.occasion }}</dd></div>{% endif %}{% if o.budget %}<div><dt>Бюджет</dt><dd>{{ o.budget }}</dd></div>{% endif %}<div><dt>Оформлен</dt><dd>{{ o.created|date:"j E, H:i" }}</dd></div></dl>
 <form method="post">{% csrf_token %}<div class="field"><label for="id_note">Заметка для себя</label>{{ form.note }}<p class="hint">Клиент её не видит</p></div><button class="btn main">Сохранить заметку</button></form>

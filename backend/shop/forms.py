@@ -43,7 +43,7 @@ class PhotoForm(forms.ModelForm):
 class CakeForm(PhotoForm):
     class Meta:
         model = Cake
-        fields = ["photo", "name", "price", "weight", "filling", "category", "status"]
+        fields = ["photo", "name", "price", "weight", "filling", "composition", "category", "status"]
         widgets = {"status": forms.RadioSelect, "category": forms.RadioSelect}
 
     def clean(self):
@@ -56,17 +56,18 @@ class CakeForm(PhotoForm):
 class GalleryForm(PhotoForm):
     class Meta:
         model = GalleryPhoto
-        fields = ["photo", "caption"]
+        fields = ["photo", "caption", "in_about"]
 
     def __init__(self, *a, **kw):
         super().__init__(*a, **kw)
-        self.fields["photo"].required = True
+        self.fields["photo"].required = not self.instance.preset
 
 
 class ReviewForm(PhotoForm):
     class Meta:
         model = Review
-        fields = ["name", "text", "client_photo", "cake_photo", "visible"]
+        fields = ["name", "text", "source", "photo", "client_photo", "visible"]
+        labels = {"photo": "Фото торта"}
 
 
 class PromoForm(forms.ModelForm):
@@ -86,7 +87,8 @@ class PromoForm(forms.ModelForm):
 class ContactsForm(forms.ModelForm):
     class Meta:
         model = SiteSettings
-        fields = ["whatsapp", "phone", "address", "map_query", "hours", "delivery", "demo_note"]
+        fields = ["whatsapp", "phone", "address", "map_query", "hours", "address2", "hours2",
+                  "delivery", "delivery_info", "payment", "demo_note"]
         widgets = {k: forms.TextInput(attrs={"type": "tel"}) for k in ("whatsapp", "phone")}
 
     def clean_whatsapp(self):
@@ -99,7 +101,7 @@ class ContactsForm(forms.ModelForm):
 class AboutForm(PhotoForm):
     class Meta:
         model = SiteSettings
-        fields = ["about", "baker_name", "baker_photo", "kitchen_photo"]
+        fields = ["about", "baker_name", "baker_photo"]
 
 
 class OptionForm(forms.ModelForm):

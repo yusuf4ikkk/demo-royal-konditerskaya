@@ -2,8 +2,7 @@
 
 export const GROUPS = { size: "Размер", filling: "Начинка", cream: "Крем", decor: "Декор" };
 export const CATEGORIES = {
-  all: ["Все", "crown"], custom: ["Торты на заказ", "cake"], wedding: ["Свадебные", "wedding"],
-  birthday: ["На день рождения", "birthday"], classic: ["Классика", "slice"], mini: ["Мини-десерты", "cupcake"],
+  all: ["Все", "crown"], cake: ["Торты", "cake"], bento: ["Бенто", "birthday"], dessert: ["Десерты", "cupcake"], bakery: ["Выпечка", "croissant"],
 };
 
 /** Текст из базы всегда экранируем перед вставкой в разметку. */
@@ -23,14 +22,36 @@ export function tomorrow(now = new Date()) {
 export const cakePrice = ({ size, filling, cream, decor }) =>
   Math.trunc(size.kg * (filling.price + cream.price) + decor.price + size.price);
 
+/** Из чего сложилась цена: [что, как посчитали, сколько]. Сумма строк равна cakePrice(). */
+export function priceLines({ size, filling, cream, decor }) {
+  const kg = String(size.kg).replace(".", ","), byKg = o => [o.name, `${som(o.price)} сом × ${kg} кг`, size.kg * o.price];
+  const lines = [["Начинка", ...byKg(filling)], ["Крем", ...byKg(cream)], ["Декор", decor.name, decor.price ? "за весь торт" : "", decor.price]];
+  if (size.price) lines.unshift(["Размер", size.name, "доплата", size.price]);
+  return lines.map(([group, name, how, sum]) => ({ group, name, how, sum }));
+}
+
 export const portions = kg => `${Math.round(kg * 6)}–${Math.round(kg * 8)} порций`;
 
-export function validateOrder({ name, phone, date }, now = new Date()) {
+export function validateOrder({ name, phone, date, way, address }, now = new Date()) {
   const digits = phone.replace(/\D/g, "").length, errors = {};
   if (!date || date < tomorrow(now)) errors.date = "Торт готовим за 24 часа: выберите дату начиная с завтрашней";
   if (!name.trim()) errors.name = "Напишите, как к вам обращаться";
   if (digits < 9 || digits > 15) errors.phone = "Проверьте номер, например 0700 123 456";
+  if (way === "delivery" && (address || "").trim().length < 4) errors.address = "Напишите улицу и дом, куда привезти";
   return errors;
+}
+
+/** Номер на лету: 0700123456 → 0700 123 456, 996700123456 → +996 700 123 456. Другие страны не трогаем. */
+export function formatPhone(value) {
+  const d = value.replace(/\D/g, ""), cut = (...at) => at.map((a, i) => d.slice(a, at[i + 1])).filter(Boolean).join(" ");
+  if (d.startsWith("996")) return `+${cut(0, 3, 6, 9)}`;
+  return d.startsWith("0") && !value.trim().startsWith("+") ? cut(0, 4, 7) : value;
+}
+
+/** Быстрый выбор даты: завтра, послезавтра, ближайшая суббота. */
+export function quickDates(now = new Date()) {
+  const day = n => isoDate(new Date(now.getFullYear(), now.getMonth(), now.getDate() + n)), sat = (6 - now.getDay() + 7) % 7 || 7;
+  return [["Завтра", 1], ["Послезавтра", 2], ["В субботу", sat]].filter(([, n], i) => i < 2 || n > 2).map(([name, n]) => [name, day(n)]);
 }
 
 export const waLink = (number, text) => `https://wa.me/${number || ""}?text=${encodeURIComponent(text)}`;

@@ -1,4 +1,4 @@
-import { GROUPS, cakePrice, esc, packCake, portions, sizeForGuests, som, unpackCake } from "./core.js";
+import { GROUPS, cakePrice, esc, packCake, portions, priceLines, sizeForGuests, som, unpackCake } from "./core.js";
 import { $ } from "./dom.js";
 import { icon } from "./icons.js";
 import { counter, sprinkle, watch } from "./motion.js";
@@ -99,10 +99,22 @@ function update(changed) {
   $("#slice").alt = `Начинка в разрезе: ${filling.name}`;
   $("#sliceName").textContent = filling.name;
   $("#sumText").textContent = [size, filling, cream, decor].map((o, i) => i ? o.name.toLowerCase() : o.name).join(", ");
-  setPrice(cakePrice({ size, filling, cream, decor }));
+  const c4 = { size, filling, cream, decor }, total = cakePrice(c4);
+  setPrice(total);
+  bill(c4, total);
+  $("#dockPic").src = src;
+  $("#dockText").textContent = `${size.name}, ${filling.name.toLowerCase()}`;
+  $("#dockTotal").textContent = som(total);
   lettering();
   if (changed === "decor") sprinkle(cake);
   if (changed === "filling") $(".slice").animate?.([{ rotate: "-14deg", scale: .9 }, { rotate: "none", scale: 1 }], { duration: 900, easing: "cubic-bezier(.2,.9,.3,1.2)" });
+}
+
+/** Чек: за что именно берём деньги и сколько выходит за порцию. */
+function bill(c, total) {
+  const least = Math.round(c.size.kg * 6), most = Math.round(c.size.kg * 8);
+  $("#bill").innerHTML = priceLines(c).map(l => `<div><dt>${esc(l.group)}: ${esc(l.name.toLowerCase())}${l.how ? `<small>${esc(l.how)}</small>` : ""}</dt><dd class="num">${l.sum ? `${som(l.sum)} сом` : "включено"}</dd></div>`).join("")
+    + `<div><dt>Надпись на торте</dt><dd class="num">бесплатно</dd></div><div class="all"><dt>Итого<small>${som(Math.round(total / most))}–${som(Math.round(total / least))} сом за порцию</small></dt><dd class="num">${som(total)} сом</dd></div>`;
 }
 
 /** Надпись ложится по дуге торта и сжимается, если не помещается. */

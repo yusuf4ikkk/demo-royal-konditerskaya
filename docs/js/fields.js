@@ -1,6 +1,6 @@
 // Выпадающий список и календарь в стиле сайта вместо системных.
 // Настоящие <select> и <input> остаются в форме и хранят значение: остальной код о подмене не знает.
-import { esc, isoDate, monthGrid, tomorrow } from "./core.js";
+import { esc, formatPhone, isoDate, monthGrid, quickDates, tomorrow } from "./core.js";
 import { $, $$ } from "./dom.js";
 import { icon } from "./icons.js";
 
@@ -105,6 +105,12 @@ export function niceDate(input) {
     d.text(input.value ? format(input.value, { day: "numeric", month: "long", weekday: "short" }) : "Выберите дату");
     button.classList.toggle("empty", !input.value);
   };
+  function set(iso) {
+    input.value = iso;
+    show();
+    $$("button", quick).forEach(b => b.setAttribute("aria-pressed", b.dataset.iso === iso));
+    ["input", "change"].forEach(t => input.dispatchEvent(new Event(t, { bubbles: true })));
+  }
   function draw() {
     const [y, m] = month.split("-").map(Number), title = format(`${month}-01`, { month: "long" });
     panel.innerHTML = `<div class="cal-head"><button type="button" data-m="-1" aria-label="Предыдущий месяц"${month <= first.slice(0, 7) ? " disabled" : ""}>${arrow}</button><b aria-live="polite">${title[0].toUpperCase()}${title.slice(1)} ${y}</b><button type="button" data-m="1" aria-label="Следующий месяц"${month >= last.slice(0, 7) ? " disabled" : ""}>${arrow}</button></div>
@@ -142,11 +148,14 @@ export function niceDate(input) {
       const again = $(`[data-m="${b.dataset.m}"]`, panel);
       return (again.disabled ? $(`[data-day="${cursor}"]`, panel) : again).focus({ preventScroll: true });
     }
-    input.value = b.dataset.day;
-    show();
+    set(b.dataset.day);
     d.close(true);
-    ["input", "change"].forEach(t => input.dispatchEvent(new Event(t, { bubbles: true })));
   });
+  const quick = document.createElement("div");
+  quick.className = "quick";
+  quick.innerHTML = quickDates().map(([name, iso]) => `<button type="button" data-iso="${iso}" aria-pressed="false">${name}</button>`).join("");
+  d.wrap.after(quick);
+  quick.addEventListener("click", e => { const b = e.target.closest("button"); if (b) set(b.dataset.iso); });
   button.addEventListener("keydown", e => { if (e.key === "ArrowDown") { e.preventDefault(); if (!d.isOpen()) button.click(); move(cursor); } });
   panel.addEventListener("keydown", e => {
     const days = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 }[e.key], months = { PageUp: -1, PageDown: 1 }[e.key];
@@ -157,7 +166,30 @@ export function niceDate(input) {
   show();
 }
 
+/** Самовывоз или доставка: адрес спрашиваем, только когда он нужен. */
+function wayField(box) {
+  const id = box.dataset.way;
+  box.innerHTML = `<fieldset class="way"><legend>Как получите заказ</legend><label><input type="radio" name="way" value="pickup" checked>${icon("bag")}Заберу сам</label><label><input type="radio" name="way" value="delivery">${icon("truck")}Доставка</label></fieldset>
+    <div class="f" hidden>${icon("pin")}<label for="${id}-address">Адрес доставки</label><input id="${id}-address" name="address" autocomplete="street-address" enterkeyhint="done" maxlength="120" placeholder="Улица, дом, квартира"></div>`;
+  box.addEventListener("change", e => {
+    if (e.target.name !== "way") return;
+    const on = e.target.value === "delivery";
+    $(".f", box).hidden = !on;
+    if (on) $("[name=address]", box).focus({ preventScroll: true });
+  });
+}
+
+/** Пробелы в номере ставим сами, но не мешаем править середину и стирать. */
+function phoneField(input) {
+  input.addEventListener("input", e => {
+    if (e.inputType?.startsWith("delete") || input.selectionStart !== input.value.length) return;
+    input.value = formatPhone(input.value);
+  });
+}
+
 export function initFields() {
+  $$("[data-way]").forEach(wayField);
+  $$("input[type=tel]").forEach(phoneField);
   $$("select").forEach(niceSelect);
   $$("input[type=date]").forEach(niceDate);
 }

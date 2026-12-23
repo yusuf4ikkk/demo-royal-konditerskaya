@@ -42,10 +42,10 @@ class ShopTests(TestCase):
         self.assertTrue(self.client.login(username="baker", password="tort-na-zakaz-7"))
 
     def test_hidden_cake_and_live_price(self):
-        c = Cake.objects.get(name="Медовик")
+        c = Cake.objects.get(name="Зебра")
         self.login()
-        r = self.client.post(f"/admin/cakes/{c.id}/", {"name": "Медовик", "price": 2100, "weight": "2 кг",
-                             "filling": "Мёд", "category": "classic", "status": "stock"})
+        r = self.client.post(f"/admin/cakes/{c.id}/", {"name": "Зебра", "price": 2100, "weight": "2 кг",
+                             "filling": "Мёд", "category": "cake", "status": "stock"})
         self.assertRedirects(r, "/admin/cakes/")
         self.assertEqual([x["price"] for x in self.site()["cakes"] if x["id"] == c.id], [2100])
         Cake.objects.filter(pk=c.pk).update(status="hidden")
@@ -53,7 +53,7 @@ class ShopTests(TestCase):
 
     def test_new_cake_photo_is_shrunk(self):
         self.login()
-        base = {"name": "Новый", "price": 1000, "weight": "1 кг", "filling": "x", "category": "mini", "status": "order"}
+        base = {"name": "Новый", "price": 1000, "weight": "1 кг", "filling": "x", "category": "dessert", "status": "order"}
         self.assertContains(self.client.post("/admin/cakes/new/", base), "Добавьте фото торта")
         self.client.post("/admin/cakes/new/", {**base, "photo": png()})
         c = Cake.objects.get(name="Новый")
@@ -82,11 +82,11 @@ class ShopTests(TestCase):
     def test_cart_order(self):
         ids = [BuilderOption.objects.get(group=g, **x).id for g, x in
                [("size", {"kg": 1}), ("filling", {"key": "honey"}), ("cream", {"key": "cheese"}), ("decor", {"key": "minimal"})]]
-        cake = Cake.objects.get(name="Медовик")
+        cake = Cake.objects.get(name="Зебра")
         r = self.order(items=[{"id": cake.id, "qty": 2, "price": 1}, {"options": ids, "text": "Ура", "qty": 1}])
         self.assertEqual(r.status_code, 201)
         o = Order.objects.get()
-        self.assertEqual((o.total, o.cake), (2 * 1800 + 1150, "Медовик ×2, Свой торт, 1 кг"))
+        self.assertEqual((o.total, o.cake), (2 * 1500 + 1150, "Зебра ×2, Свой торт, 1 кг"))
         self.assertIn("надпись «Ура»", o.details)
         for bad in ([], [{}], "x", [{"id": cake.id, "qty": 0}], [{"id": 999, "qty": 1}], [{"options": [1], "qty": 1}], [None]):
             self.assertEqual(self.order(items=bad).status_code, 400, bad)
@@ -109,7 +109,7 @@ class ShopTests(TestCase):
         for u in ("", "cakes/", "cakes/new/", "gallery/", "more/", "more/contacts/", "more/prices/", "more/reviews/"):
             self.assertRedirects(self.client.get("/admin/" + u), f"/admin/login/?next=/admin/{u}")
         self.assertEqual(self.client.post("/admin/cakes/1/delete/").status_code, 302)
-        self.assertEqual(Cake.objects.count(), 12)
+        self.assertEqual(Cake.objects.count(), 13)
 
     def test_login_is_locked_after_many_tries(self):
         for _ in range(8):
@@ -144,6 +144,18 @@ class ShopTests(TestCase):
                          "map_query": "Б", "hours": "В", "delivery": "Г"})
         self.assertEqual(self.site()["contacts"]["whatsapp"], "996700123456")
         self.assertFalse(SiteSettings.load().demo_note)
+        self.assertEqual(self.site()["contacts"]["points"], [{"address": "А", "hours": "В", "map": "Б"}])
+
+    def test_reviews_photos_and_delivery(self):
+        d = self.site()
+        self.assertTrue(all(r["source"].startswith("https://www.instagram.com/korolevskiy_kg/") for r in d["reviews"]))
+        self.assertEqual((len(d["contacts"]["points"]), len(d["about"]["photos"])), (2, 3))
+        self.assertFalse({p["photo"] for p in d["about"]["photos"]} & {p["photo"] for p in d["gallery"]})
+        self.login()
+        self.client.post("/admin/more/reviews/new/", {"name": "Айжан", "text": "Вкусно", "photo": png(200, 200), "visible": "on"})
+        self.assertIn("/media/photos/", self.site()["reviews"][0]["cake"])
+        self.order(delivery="Доставка: Ленина, 5")
+        self.assertContains(self.client.get(f"/admin/orders/{Order.objects.get().id}/"), "Доставка: Ленина, 5")
 
     def test_prices_form(self):
         self.login()

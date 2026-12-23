@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFile, readdir } from "node:fs/promises";
 import test from "node:test";
-import { cakePrice, cartLines, cartTotal, esc, monthGrid, openNow, packCake, portions, resolveCart, ringPlace, ruDate, sizeForGuests, som, tomorrow, unpackCake, validateOrder, waLink, wrap } from "../docs/js/core.js";
+import { cakePrice, cartLines, cartTotal, esc, formatPhone, monthGrid, openNow, packCake, portions, priceLines, quickDates, resolveCart, ringPlace, ruDate, sizeForGuests, som, tomorrow, unpackCake, validateOrder, waLink, wrap } from "../docs/js/core.js";
 import { icon, iconNames } from "../docs/js/icons.js";
 
 const now = new Date(2026, 11, 31, 23, 30);
@@ -98,7 +98,27 @@ test("календарь начинается с понедельника", () =
 
 test("все картинки из разметки и каталога лежат на месте", async () => {
   const html = await readFile(new URL("../docs/index.html", import.meta.url), "utf8");
-  const used = [...html.matchAll(/(?:src|href)="(img\/[^"]+)"/g)].map(m => m[1]).concat([...site.cakes, ...site.gallery].map(x => x.photo));
+  const used = [...html.matchAll(/(?:src|href)="(img\/[^"]+)"/g)].map(m => m[1]).concat([...site.cakes, ...site.gallery, ...site.about.photos].map(x => x.photo), site.reviews.map(r => r.cake).filter(Boolean));
   for (const f of new Set(used)) assert.ok((await readFile(new URL(`../docs/${f}`, import.meta.url))).length > 500, f);
   assert.ok(!site.gallery.some(g => html.includes(`src="${g.photo}"`) && /logo/.test(g.photo)));
+});
+
+test("строки расчёта складываются в цену торта", () => {
+  for (const size of site.options.filter(o => o.group === "size")) for (const filling of site.options.filter(o => o.group === "filling")) {
+    const c = { ...pickBy([2, "honey", "ganache", "crown"]), size, filling };
+    assert.equal(priceLines(c).reduce((n, l) => n + l.sum, 0), cakePrice(c));
+  }
+  assert.equal(priceLines(pickBy([2, "honey", "cheese", "minimal"]))[0].how, "1\u00a0000 сом × 2 кг");
+});
+
+test("телефон, быстрые даты и адрес доставки", () => {
+  assert.equal(formatPhone("0700123456"), "0700 123 456");
+  assert.equal(formatPhone("+996700123456"), "+996 700 123 456");
+  assert.equal(formatPhone("+79161234567"), "+79161234567");
+  assert.equal(formatPhone("070"), "070");
+  assert.deepEqual(quickDates(new Date(2026, 11, 23)).map(d => d[1]), ["2026-12-24", "2026-12-25", "2026-12-26"]);
+  assert.equal(quickDates(new Date(2026, 11, 25)).length, 2); // суббота уже завтра
+  const order = { name: "А", phone: "0700 123 456", date: "2027-01-01", way: "delivery", address: "" };
+  assert.ok(validateOrder(order, now).address);
+  assert.deepEqual(validateOrder({ ...order, address: "Ленина, 5" }, now), {});
 });

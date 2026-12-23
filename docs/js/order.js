@@ -1,4 +1,4 @@
-import { cakePrice, esc, ruDate, som, validateOrder } from "./core.js";
+import { cakePrice, esc, priceLines, ruDate, som, validateOrder } from "./core.js";
 import { choice } from "./builder.js";
 import { $, $$, recall, remember } from "./dom.js";
 import { seal } from "./icons.js";
@@ -16,8 +16,8 @@ function mark(field, text) {
 }
 
 function isValid(form) {
-  const { name, phone, date } = form.elements, fields = { name, phone, date };
-  const errors = validateOrder({ name: name.value, phone: phone.value, date: date.value });
+  const { name, phone, date, way, address } = form.elements, fields = { date, address, name, phone };
+  const errors = validateOrder({ name: name.value, phone: phone.value, date: date.value, way: way.value, address: address.value });
   Object.entries(fields).forEach(([k, el]) => mark(el, errors[k]));
   $("[aria-invalid=true]", form)?.focus();
   return !Object.keys(errors).length;
@@ -31,10 +31,11 @@ async function save(order) {
 /** Возвращает true, когда сервер сохранил заказ. */
 export async function send(form, extra, lines) {
   if (!isValid(form)) return false;
-  const { name, phone, date, website } = form.elements, button = $("button:not([type=button])", form), status = $(".status", form);
-  const order = { ...extra, name: name.value.trim(), phone: phone.value.trim(), date: date.value, website: website.value };
-  remember("client", { name: order.name, phone: order.phone });
-  const link = wa(["Здравствуйте! Хочу заказать торт.", ...lines, `Дата праздника: ${ruDate(order.date)}`, `Имя: ${order.name}`, `Телефон: ${order.phone}`].join("\n"));
+  const { name, phone, date, way, address, website } = form.elements, button = $("button:not([type=button])", form), status = $(".status", form);
+  const order = { ...extra, name: name.value.trim(), phone: phone.value.trim(), date: date.value, website: website.value,
+    delivery: way.value === "delivery" ? `Доставка: ${address.value.trim()}` : "Самовывоз" };
+  remember("client", { name: order.name, phone: order.phone, address: address.value.trim() });
+  const link = wa(["Здравствуйте! Хочу заказать торт.", ...lines, `Дата праздника: ${ruDate(order.date)}`, order.delivery, `Имя: ${order.name}`, `Телефон: ${order.phone}`].join("\n"));
   const say = (text, stamped) => {
     status.innerHTML = `${stamped ? seal() : ""}<span>${esc(text)} <a href="${esc(link)}" target="_blank" rel="noopener">Открыть WhatsApp</a></span>`;
   };
@@ -68,7 +69,8 @@ export function initOrders() {
     if (text) lines.push(`Надпись: «${text}»`);
     send(e.target, {
       cake: `Конструктор: ${c.size.name}, ${c.filling.name.toLowerCase()}`, details: lines.join("\n"), options: Object.values(c).map(o => o.id),
-    }, [...lines, `Цена на сайте: ${som(cakePrice(c))} сом`]);
+    }, [...lines, "", "Расчёт с сайта:", ...priceLines(c).filter(l => l.sum).map(l => `${l.group}: ${l.how.includes("×") ? `${l.how} = ` : ""}${som(l.sum)} сом`),
+      `Итого: ${som(cakePrice(c))} сом`, ""]);
   });
   $("#oform").addEventListener("submit", e => {
     e.preventDefault();
@@ -79,5 +81,6 @@ export function initOrders() {
   const client = recall("client", {});
   $$("input[name=name]").forEach(i => { i.value ||= client.name || ""; });
   $$("input[name=phone]").forEach(i => { i.value ||= client.phone || ""; });
+  $$("input[name=address]").forEach(i => { i.value ||= client.address || ""; });
   $$("form").forEach(f => f.addEventListener("input", e => { if ((e.target.face ?? e.target).getAttribute("aria-invalid") === "true") mark(e.target); }));
 }

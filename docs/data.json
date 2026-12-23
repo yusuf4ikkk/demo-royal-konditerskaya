@@ -1,135 +1,159 @@
 {
  "cakes": [
   {
-   "id": 1,
-   "name": "Коронация",
-   "price": 9500,
-   "weight": "5 кг",
-   "filling": "Шоколадный бисквит, вишня, крем-чиз",
-   "category": "custom",
-   "status": "order",
-   "photo": "img/coronation.webp",
-   "builder": "chocolate"
-  },
-  {
-   "id": 2,
-   "name": "Рубиновая корона",
-   "price": 3200,
-   "weight": "2 кг",
-   "filling": "Шоколадный мусс, вишня, зеркальная глазурь",
-   "category": "custom",
-   "status": "order",
-   "photo": "img/mirror.webp",
-   "builder": "chocolate"
-  },
-  {
-   "id": 3,
-   "name": "Ягодный сад",
-   "price": 2900,
-   "weight": "2 кг",
-   "filling": "Ванильный бисквит, клубника, малина, голубика",
-   "category": "custom",
-   "status": "order",
-   "photo": "img/fruit.webp",
-   "builder": "fruit"
-  },
-  {
-   "id": 4,
-   "name": "Белая церемония",
-   "price": 9000,
-   "weight": "5 кг",
-   "filling": "Ванильный бисквит, малина, крем-чиз",
-   "category": "wedding",
-   "status": "order",
-   "photo": "img/wed2.webp",
-   "builder": "fruit"
-  },
-  {
-   "id": 5,
-   "name": "Нежность",
-   "price": 10200,
-   "weight": "6 кг",
-   "filling": "Медовые коржи, сметанный крем",
-   "category": "wedding",
-   "status": "order",
-   "photo": "img/wed1.webp",
-   "builder": "honey"
-  },
-  {
-   "id": 6,
-   "name": "Золотой вечер",
-   "price": 2800,
-   "weight": "2 кг",
-   "filling": "Медовые коржи, солёная карамель",
-   "category": "birthday",
-   "status": "order",
-   "photo": "img/bday.webp",
-   "builder": "honey"
-  },
-  {
-   "id": 7,
-   "name": "Шоколадный трон",
-   "price": 2700,
-   "weight": "2 кг",
-   "filling": "Шоколадный бисквит, тёмный ганаш",
-   "category": "birthday",
-   "status": "stock",
-   "photo": "img/choc.webp",
-   "builder": "chocolate"
-  },
-  {
-   "id": 8,
-   "name": "Медовик",
-   "price": 1800,
+   "id": 21,
+   "name": "Зебра",
+   "price": 1500,
    "weight": "1,5 кг",
-   "filling": "Восемь медовых коржей, сметанный крем",
-   "category": "classic",
+   "filling": "Светлые и шоколадные коржи, крем из домашнего каймака",
+   "composition": "Светлый и шоколадный бисквит слоями, крем из натурального домашнего каймака, шоколадный узор, тёмная крошка по бокам.",
+   "category": "cake",
    "status": "stock",
-   "photo": "img/medovik.webp",
-   "builder": "honey"
+   "photo": "img/real-zebra.webp",
+   "builder": "chocolate"
   },
   {
-   "id": 9,
-   "name": "Наполеон",
-   "price": 1700,
-   "weight": "1,5 кг",
-   "filling": "Слоёные коржи, заварной крем",
-   "category": "classic",
-   "status": "stock",
-   "photo": "img/napoleon.webp",
-   "builder": "napoleon"
-  },
-  {
-   "id": 10,
+   "id": 22,
    "name": "Фисташковый",
-   "price": 2400,
+   "price": 1900,
    "weight": "1,5 кг",
-   "filling": "Фисташковый бисквит, малина, сливочный крем",
-   "category": "classic",
+   "filling": "Мягкий бисквит, светлый крем, фисташковая крошка",
+   "composition": "Бисквит с фисташковым вкусом, светлый крем, сверху крошка из орехов. Содержит орехи.",
+   "category": "cake",
    "status": "order",
-   "photo": "img/pist.webp",
+   "photo": "img/real-fist.webp",
    "builder": "pistachio"
   },
   {
-   "id": 11,
-   "name": "Тарталетки ассорти",
-   "price": 990,
-   "weight": "9 шт",
-   "filling": "Крем-чиз, шоколад, свежие ягоды",
-   "category": "mini",
+   "id": 23,
+   "name": "Каймачный",
+   "price": 1600,
+   "weight": "1,5 кг",
+   "filling": "Нежные коржи и сливочный каймачный крем",
+   "composition": "Мягкие коржи, каймачный крем внутри и снаружи. Содержит молочные продукты.",
+   "category": "cake",
    "status": "stock",
-   "photo": "img/mini.webp",
+   "photo": "img/real-kaymak.webp",
    "builder": ""
   },
   {
-   "id": 12,
-   "name": "Эклеры",
-   "price": 650,
-   "weight": "5 шт",
-   "filling": "Заварной крем, три вида глазури",
-   "category": "mini",
+   "id": 24,
+   "name": "Чёрный принц",
+   "price": 1700,
+   "weight": "1,5 кг",
+   "filling": "Шоколадные коржи, воздушный крем, стружка",
+   "composition": "Шоколадные коржи, пропитанные воздушным кремом, сверху и по бокам шоколадная стружка.",
+   "category": "cake",
    "status": "stock",
-   "photo": "img/eclair.webp",
+   "photo": "img/real-prince.webp",
+   "builder": "chocolate"
+  },
+  {
+   "id": 25,
+   "name": "Бенто «Сердечки»",
+   "price": 700,
+   "weight": "450 г",
+   "filling": "Маленький торт в коробке с вашей надписью",
+   "composition": "Кремовое покрытие, рисунок и надпись под ваш повод. Начинку подскажем, когда напишете.",
+   "category": "bento",
+   "status": "order",
+   "photo": "img/real-bento-my.webp",
+   "builder": ""
+  },
+  {
+   "id": 26,
+   "name": "Бенто «Ромашка»",
+   "price": 700,
+   "weight": "450 г",
+   "filling": "Розовый крем и ромашка сверху",
+   "composition": "Кремовое покрытие, цвет и рисунок можно поменять. Начинку подскажем, когда напишете.",
+   "category": "bento",
+   "status": "order",
+   "photo": "img/real-bento-romashka.webp",
+   "builder": ""
+  },
+  {
+   "id": 27,
+   "name": "Бенто «Голубые розы»",
+   "price": 750,
+   "weight": "450 г",
+   "filling": "Кремовые розы и серебряные бусины",
+   "composition": "Кремовое покрытие, кремовые розы, сахарные бусины. Начинку подскажем, когда напишете.",
+   "category": "bento",
+   "status": "order",
+   "photo": "img/real-bento-rozy.webp",
+   "builder": ""
+  },
+  {
+   "id": 28,
+   "name": "Бенто «Не папа, а золото»",
+   "price": 750,
+   "weight": "450 г",
+   "filling": "Надпись может быть любой",
+   "composition": "Кремовое покрытие, сахарные бусины, надпись кремом. Начинку подскажем, когда напишете.",
+   "category": "bento",
+   "status": "order",
+   "photo": "img/real-bento-papa.webp",
+   "builder": ""
+  },
+  {
+   "id": 29,
+   "name": "Манго-маракуйя",
+   "price": 180,
+   "weight": "1 шт",
+   "filling": "Десерт в стаканчике: бисквит, крем, манго",
+   "composition": "Слои бисквита и нежного крема, сверху манго и маракуйя с косточками.",
+   "category": "dessert",
+   "status": "stock",
+   "photo": "img/real-mango.webp",
+   "builder": ""
+  },
+  {
+   "id": 30,
+   "name": "Коробка десертов",
+   "price": 1500,
+   "weight": "9 шт",
+   "filling": "Тирамису-трайфл и манго-маракуйя в подарочной коробке",
+   "composition": "Порционные десерты: тирамису-трайфл с кофейным вкусом и манго-маракуйя. Лента и коробка уже в наборе.",
+   "category": "dessert",
+   "status": "order",
+   "photo": "img/real-box.webp",
+   "builder": ""
+  },
+  {
+   "id": 31,
+   "name": "Колечки с творогом",
+   "price": 480,
+   "weight": "8 шт",
+   "filling": "Заварные колечки с натуральным творогом",
+   "composition": "Заварное тесто, начинка из натурального творога (быштак). Содержит молочные продукты.",
+   "category": "bakery",
+   "status": "stock",
+   "photo": "img/real-kolechki.webp",
+   "builder": ""
+  },
+  {
+   "id": 32,
+   "name": "Круассан",
+   "price": 90,
+   "weight": "1 шт",
+   "filling": "Слоёный, к утреннему кофе",
+   "composition": "Слоёное тесто. Содержит глютен и молочные продукты.",
+   "category": "bakery",
+   "status": "stock",
+   "photo": "img/real-croissant.webp",
+   "builder": ""
+  },
+  {
+   "id": 33,
+   "name": "Плетёнка",
+   "price": 80,
+   "weight": "1 шт",
+   "filling": "Сдобное тесто с тёмной начинкой",
+   "composition": "Сдобное тесто, сладкая начинка внутри плетения. Точный состав уточните у нас.",
+   "category": "bakery",
+   "status": "stock",
+   "photo": "img/real-pletenka.webp",
    "builder": ""
   }
  ],
@@ -273,61 +297,115 @@
  ],
  "gallery": [
   {
-   "photo": "img/crown.webp",
-   "caption": "Корона и кремовые розы"
+   "photo": "img/real-prince-cut.webp",
+   "caption": "«Чёрный принц» в разрезе"
   },
   {
-   "photo": "img/cut-medovik.webp",
-   "caption": "Медовик в разрезе"
+   "photo": "img/real-bento-papa.webp",
+   "caption": "Бенто для папы"
   },
   {
-   "photo": "img/wed2.webp",
-   "caption": "Свадебный торт, три яруса"
+   "photo": "img/real-zebra-top.webp",
+   "caption": "«Зебра» целиком"
   },
   {
-   "photo": "img/cut-pist.webp",
-   "caption": "Фисташка с малиной"
+   "photo": "img/real-mango-top.webp",
+   "caption": "Манго и маракуйя"
   },
   {
-   "photo": "img/eclair.webp",
-   "caption": "Эклеры в цветной глазури"
+   "photo": "img/real-bento-rozy.webp",
+   "caption": "Бенто с кремовыми розами"
   },
   {
-   "photo": "img/choc.webp",
-   "caption": "Шоколадный с ганашем"
+   "photo": "img/real-kaymak-cut.webp",
+   "caption": "Кусок каймачного"
   },
   {
-   "photo": "img/cut-fruit.webp",
-   "caption": "Клубничный бисквит"
+   "photo": "img/real-box.webp",
+   "caption": "Десерты в подарок"
   },
   {
-   "photo": "img/wed1.webp",
-   "caption": "Свадебный торт с розами"
+   "photo": "img/real-fist.webp",
+   "caption": "Фисташковый торт"
   },
   {
-   "photo": "img/cut-choc.webp",
-   "caption": "Шоколадный в разрезе"
+   "photo": "img/real-bento-romashka.webp",
+   "caption": "Бенто с ромашкой"
+  },
+  {
+   "photo": "img/real-zebra.webp",
+   "caption": "«Зебра» в разрезе"
+  },
+  {
+   "photo": "img/real-kolechki.webp",
+   "caption": "Колечки с творогом"
   }
  ],
- "reviews": [],
+ "reviews": [
+  {
+   "name": "О торте «Чёрный принц»",
+   "text": "Самый вкусный торт 🎂 я абажаю",
+   "client": "",
+   "cake": "img/real-prince-cut.webp",
+   "source": "https://www.instagram.com/korolevskiy_kg/reel/DeRjGpTsxbF/"
+  },
+  {
+   "name": "О коржиках",
+   "text": "Менин балдарымдын сүйүктүү шириндиги 1жаштан 90жашка чейин жага турган.\n\nПеревод: любимая сладость моих детей, нравится от года до 90 лет.",
+   "client": "",
+   "cake": "",
+   "source": "https://www.instagram.com/korolevskiy_kg/reel/DeLcO2asGaJ/"
+  },
+  {
+   "name": "Об угощении на празднике женщин Джалал-Абадской области",
+   "text": "Ага демөөрчүлүк көрсөткөн \"Королевский Пир\" кондитердик ишканасына чексиз ыраазычылык!\n\nПеревод: безграничная благодарность кондитерской «Королевский пир», которая стала спонсором праздника.",
+   "client": "",
+   "cake": "img/real-packs.webp",
+   "source": "https://www.instagram.com/korolevskiy_kg/reel/DeeSsXrs9Bp/"
+  }
+ ],
  "week": {
-  "cake": 2,
-  "text": "Вишня и тёмный шоколад под зеркальной глазурью."
+  "cake": 24,
+  "text": "Шоколадные коржи, воздушный крем и целая гора шоколадной стружки."
  },
  "promo": null,
  "contacts": {
-  "phone": "",
+  "phone": "+996 506 02 70 01",
   "whatsapp": "996552373735",
-  "address": "г. Манас, Джалал-Абадская область",
-  "map": "Манас, Джалал-Абад, Кыргызстан",
-  "hours": "Ежедневно, 9:00–20:00",
-  "delivery": "Доставка по Манасу"
+  "points": [
+   {
+    "address": "пр. Т. Байзакова, 189А",
+    "hours": "Ежедневно, 8:00–19:00",
+    "map": "проспект Тумонбая Байзакова 189а, Манас, Кыргызстан"
+   },
+   {
+    "address": "ул. Б. Осмонова, 2 (мкр. СМУ, «Азия»)",
+    "hours": "Ежедневно, 9:00–22:00",
+    "map": "ул. Б. Осмонова, 2 (мкр. СМУ, «Азия»), Манас"
+   }
+  ],
+  "delivery": "Доставка по Манасу",
+  "deliveryInfo": "Возим по Манасу. Стоимость и время назовём в WhatsApp, как только узнаем адрес.",
+  "payment": "Наличные, карта, перевод или QR-код."
  },
  "about": {
-  "text": "Мы печём торты на заказ в Манасе: свадебные, детские и те, что просто к чаю.\n\nКоржи печём под каждый заказ, крем варим сами. Расскажите, какой повод и сколько будет гостей, а мы посоветуем вес и начинку. Цену называем до того, как начнём работу.",
+  "text": "«Королевский пир» уже пять лет печёт торты, бенто, десерты и выпечку. У нас два магазина в Манасе.\n\nКаймак для «Зебры» берём домашний, творог для колечек натуральный. Расскажите, какой повод и сколько будет гостей, а мы посоветуем вес и начинку.",
   "baker": "",
   "bakerPhoto": "",
-  "kitchenPhoto": ""
+  "photos": [
+   {
+    "photo": "img/real-croissant.webp",
+    "caption": "Кофе и круассан у нас за столиком"
+   },
+   {
+    "photo": "img/real-kolechki-box.webp",
+    "caption": "Заказы упаковываем с фирменной лентой"
+   },
+   {
+    "photo": "img/real-packs.webp",
+    "caption": "Наша выпечка на празднике в Манасе"
+   }
+  ]
  },
  "demo": true
 }
