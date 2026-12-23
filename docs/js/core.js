@@ -39,15 +39,15 @@ export const waLink = (number, text) => `https://wa.me/${number || ""}?text=${en
 export const wrap = (d, n) => n ? d - n * Math.round(d / n) : 0;
 
 /**
- * Место карточки на круглом блюде. offset: сколько карточек до передней.
- * x: -1…1 вбок, far: 0 спереди и 1 сзади, turn: поворот в градусах, show: видимость.
- * Когда фото больше десяти, круг показывает ближайшие, остальные ждут за спиной.
+ * Место картины на круге. offset: сколько картин до передней.
+ * angle: угол в градусах, картина всегда смотрит наружу; far: 0 спереди и 1 сзади; show: видимость.
+ * Когда фото больше десяти, на круге стоят ближайшие, остальные ждут за ним.
  */
+export const ringSlots = n => Math.min(10, Math.max(6, n));
 export function ringPlace(offset, n) {
-  const slots = Math.min(10, Math.max(6, n)), angle = offset * 2 * Math.PI / slots;
-  const edge = Math.min(n, slots) / 2, closed = n === slots;
+  const slots = ringSlots(n), angle = offset * 360 / slots, edge = Math.min(n, slots) / 2;
   return {
-    x: Math.sin(angle), far: (1 - Math.cos(angle)) / 2, turn: Math.sin(angle) * 48,
-    show: closed ? 1 : Math.max(0, Math.min(1, (edge - Math.abs(offset)) * 2)),
+    angle, far: (1 - Math.cos(angle * Math.PI / 180)) / 2,
+    show: n === slots ? 1 : Math.max(0, Math.min(1, (edge - Math.abs(offset)) * 2)),
   };
 }

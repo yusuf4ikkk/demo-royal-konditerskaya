@@ -44,9 +44,9 @@ test("все иконки из разметки и модулей существ
 test("карусель замкнута в круг", () => {
   assert.equal(wrap(8, 9), -1); // последняя карточка стоит слева от первой
   assert.equal(wrap(-13, 9), -4);
-  assert.deepEqual(ringPlace(0, 9), { x: 0, far: 0, turn: 0, show: 1 });
-  const left = ringPlace(-4.5, 9), right = ringPlace(4.5, 9); // стык сзади без скачка
-  assert.ok(Math.abs(left.x - right.x) < 1e-9 && left.far > .999);
+  assert.deepEqual(ringPlace(0, 9), { angle: 0, far: 0, show: 1 });
+  assert.equal(ringPlace(2.25, 9).angle, 90); // четверть круга: картина смотрит точно вбок
+  assert.equal(ringPlace(4.5, 9).angle - ringPlace(-4.5, 9).angle, 360); // стык сзади без скачка
   assert.equal(ringPlace(12, 30).show, 0);
   assert.equal(ringPlace(1.5, 3).show, 0);
 });

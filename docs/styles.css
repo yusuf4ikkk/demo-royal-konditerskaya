@@ -210,7 +210,7 @@ nav a[aria-current]{background-size:100% 1px}
 /* блики на золоте */
 .glint{position:absolute;z-index:1;width:34px;height:34px;left:70%;top:59%;opacity:0;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath fill='%23fff3d2' d='M20 0c.8 14 5.200 19.200 20 20-14.800.8-19.200 6-20 20-.8-14-5.200-19.200-20-20 14.800-.8 19.200-6 20-20z'/%3E%3C/svg%3E") center/contain no-repeat}
 .glint+.glint{left:21%;top:62%;width:24px;height:24px}
-.on>.glint,.cake-card.front>.glint{animation:glint 5.200s calc(var(--n,0)*.7s + 1.800s) infinite}.on>.glint+.glint{animation-delay:calc(var(--n,0)*.7s + 4.100s)}
+.on>.glint{animation:glint 5.200s calc(var(--n,0)*.7s + 1.800s) infinite}.on>.glint+.glint{animation-delay:calc(var(--n,0)*.7s + 4.100s)}
 @keyframes glint{0%{opacity:0;transform:scale(.2) rotate(-20deg)}9%{opacity:.95;transform:none}20%,100%{opacity:0;transform:scale(.2) rotate(35deg)}}
 /* торт на первом экране медленно приближается */
 .js .hero img{animation:appear 3.600s var(--ease) both,breathe 14s 3s ease-in-out infinite alternate}@keyframes breathe{to{scale:1.070}}
@@ -218,15 +218,17 @@ nav a[aria-current]{background-size:100% 1px}
 
 /* ---------- Круговая карусель ---------- */
 .gallery{overflow:hidden}.gallery .title{margin-bottom:20px}
-.carousel{--w:clamp(170px,53vw,330px);position:relative;padding-bottom:var(--pad);touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab}.carousel.dragging{cursor:grabbing}
-.ring{position:relative;height:calc(var(--w)*1.620);isolation:isolate}
-.cake-card{position:absolute;left:calc(50% - var(--w)/2);top:calc(var(--w)*.18);width:var(--w);aspect-ratio:4/5;padding:0;border:1px solid var(--hair);background:var(--choc);cursor:inherit;will-change:transform;-webkit-touch-callout:none}
-.cake-card img{width:100%;height:100%;object-fit:cover;pointer-events:none}.cake-card::after{content:"";position:absolute;inset:0;background:var(--choc);opacity:var(--shade,0)}
-.cake-card.front{border-color:var(--gold);cursor:pointer}.cake-card .ic{position:absolute;right:14px;bottom:14px;width:26px;height:26px;color:var(--ivory);opacity:0!important;transition:opacity .6s}.cake-card.front .ic{opacity:.9!important}
+.carousel{--w:clamp(128px,41vw,290px);perspective:clamp(760px,80vw,1300px);perspective-origin:50% 38%;position:relative;padding-bottom:var(--pad);touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab}.carousel.dragging{cursor:grabbing}
+.ring{--floor:calc(var(--w)*.660);position:relative;height:calc(var(--w)*1.740);transform-style:preserve-3d;will-change:transform}
+.cake-card{position:absolute;left:calc(50% - var(--w)/2);top:calc(var(--w)*.180);width:var(--w);aspect-ratio:4/5;padding:0;border:0;background:none;cursor:inherit;transform-style:preserve-3d;-webkit-touch-callout:none;outline:0}.cake-card.front{cursor:pointer}
+.strip{position:absolute;left:50%;top:0;height:100%;overflow:hidden;background:var(--choc);border:solid var(--hair);border-width:1px 0;opacity:var(--show,1);transition:border-color .6s}.strip:first-child{border-left-width:1px}.strip:nth-last-child(2){border-right-width:1px}.front .strip{border-color:var(--gold)}.cake-card:focus-visible .strip{border-color:var(--ivory)}
+.strip b{position:absolute;top:0;height:100%;background:center/cover no-repeat}.near .strip b{background-image:var(--photo)}.strip::after{content:"";position:absolute;inset:0;background:var(--choc);opacity:var(--shade,0);transition:opacity .35s linear}
+.face{position:absolute;inset:0;transform:translateZ(calc(var(--r,0px) + 1px));pointer-events:none}.face img{width:100%;height:100%;object-fit:cover;opacity:0}.flat .face img{opacity:1}.flat .strip{visibility:hidden}
+.face .ic{position:absolute;right:14px;bottom:14px;width:26px;height:26px;color:var(--ivory);opacity:0!important;transition:opacity .6s}.front .face .ic{opacity:.9!important}.front .face .glint{animation:glint 5.200s 1.800s infinite}
 .dragging .cake-card{cursor:grabbing}
 /* тёплый свет на полу, а на нём тени картин: каждая едет вместе со своей карточкой */
-.carousel::before{content:"";position:absolute;left:50%;top:calc(var(--w)*.720);width:min(150vw,calc(var(--w)*5.200));height:calc(var(--w)*1.150);transform:translateX(-50%);background:radial-gradient(closest-side,rgb(122 78 50/.62),rgb(96 58 38/.34) 45%,transparent);pointer-events:none}
-.cake-card::before{content:"";position:absolute;z-index:-1;left:-9%;right:-9%;top:96%;height:20%;background:radial-gradient(closest-side,rgb(6 2 1/.92),rgb(6 2 1/.55) 48%,transparent);pointer-events:none}
+.carousel::before{content:"";position:absolute;left:50%;top:calc(var(--w)*.780);width:min(150vw,calc(var(--w)*5.200));height:calc(var(--w)*1.150);transform:translateX(-50%);background:radial-gradient(closest-side,rgb(122 78 50/.62),rgb(96 58 38/.34) 45%,transparent);pointer-events:none}
+.cast{position:absolute;left:calc(50% - var(--w)*.580);top:calc(var(--w)*.430);width:calc(var(--w)*1.160);height:calc(var(--w)*.760);background:radial-gradient(closest-side,rgb(6 2 1/.95),rgb(6 2 1/.6) 45%,transparent);pointer-events:none}
 .ring-nav{position:relative;display:grid;grid-template-columns:52px minmax(0,340px) 52px;justify-content:center;align-items:center;gap:6px;margin-top:22px;padding-inline:16px;text-align:center;cursor:default}.ring-nav p{font:400 20px/1.300 var(--sub);min-height:2.600em;display:grid;place-items:center}
 .ring-nav button{width:52px;height:52px;border:1px solid var(--hair);border-radius:50%;background:none;display:grid;place-items:center;transition:border-color .5s,scale .35s var(--ease)}.ring-nav button:active{scale:.92}@media(hover:hover){.ring-nav button:hover{border-color:var(--gold)}}
 .ring-nav svg{width:22px;fill:none;stroke:var(--gold);stroke-width:1.300;stroke-linejoin:round;stroke-linecap:round}.ring-nav [data-play]{grid-column:2;justify-self:center;border-color:transparent}.play,[aria-pressed=true] .pause{display:none}[aria-pressed=true] .play{display:block}

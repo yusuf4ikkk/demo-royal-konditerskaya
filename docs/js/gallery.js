@@ -1,15 +1,18 @@
 import { createCarousel } from "./carousel.js";
 import { esc } from "./core.js";
-import { $, transition } from "./dom.js";
+import { $, $$, transition } from "./dom.js";
 import { icon } from "./icons.js";
 import { store } from "./store.js";
 
+const STRIPS = 9; // из скольких полос собрана изогнутая картина
 let carousel;
 
 export function renderGallery() {
   const { gallery } = store.data;
   $("#gallery").hidden = !gallery.length;
-  $("#ring").innerHTML = gallery.map((g, i) => `<button type="button" class="cake-card" aria-label="Открыть фото: ${esc(g.caption || i + 1)}"><img src="${esc(g.photo)}" alt="" width="900" height="1125" loading="lazy" draggable="false"><i class="glint"></i>${icon("zoom", "on")}</button>`).join("");
+  const strips = '<i class="strip"><b></b></i>'.repeat(STRIPS);
+  $("#ring").innerHTML = gallery.map((g, i) => `<button type="button" class="cake-card" aria-label="Открыть фото: ${esc(g.caption || i + 1)}">${strips}<span class="face"><img src="${esc(g.photo)}" alt="" loading="lazy" draggable="false"><i class="glint"></i>${icon("zoom", "on")}</span></button><i class="cast"></i>`).join("");
+  $$(".cake-card").forEach((card, i) => card.style.setProperty("--photo", `url(${JSON.stringify(new URL(gallery[i].photo, document.baseURI).href)})`));
   $("#reel").innerHTML = gallery.map(g => `<figure><img src="${esc(g.photo)}" alt="${esc(g.caption)}" loading="lazy"><figcaption>${esc(g.caption)}</figcaption></figure>`).join("");
   carousel.refresh();
 }
@@ -26,11 +29,13 @@ export function initGallery() {
   const go = (i, behavior = "smooth") => reel.children[Math.max(0, Math.min(reel.children.length - 1, i))]?.scrollIntoView({ behavior, inline: "center", block: "nearest" });
   const thumb = i => $("img", carousel.card(i)), full = i => $("img", reel.children[i]);
 
-  /** Карточка вырастает в большое фото и возвращается обратно на своё место. */
+  /** Картина распрямляется, вырастает в большое фото и возвращается обратно на своё место. */
   async function morph(from, to, change) {
-    from.style.viewTransitionName = "photo";
-    await transition(async () => { from.style.viewTransitionName = ""; change(); await to().decode().catch(() => {}); to().style.viewTransitionName = "photo"; }, "photo");
-    from.style.viewTransitionName = to().style.viewTransitionName = "";
+    const flat = (el, on) => { el.style.viewTransitionName = on ? "photo" : ""; el.closest(".cake-card")?.classList.toggle("flat", on); };
+    flat(from, true);
+    await transition(async () => { flat(from, false); change(); await to().decode().catch(() => {}); flat(to(), true); }, "photo");
+    flat(from, false);
+    flat(to(), false);
   }
   const open = i => {
     // Ленивая загрузка соседнего фото меняет вёрстку и сбивает плавное листание, поэтому грузим все сразу

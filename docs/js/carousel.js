@@ -1,38 +1,61 @@
-import { ringPlace, wrap } from "./core.js";
+import { ringPlace, ringSlots, wrap } from "./core.js";
 import { $, isCalm } from "./dom.js";
 
 const SPIN = .16;      // карточек в секунду, пока карусель никто не трогает
-const DEPTH = 1000;    // расстояние до «камеры», px
 const REST = 2600;     // пауза после касания, мс
 
 /**
- * Круговая карусель: карточки едут по кругу, у которого нет начала и конца.
+ * Круговая карусель: изогнутые картины стоят по кругу и смотрят наружу, как на карусели в парке.
  * Крутится сама, от свайпа, от прокрутки страницы, стрелками и кнопками.
  */
 export function createCarousel(root, { onOpen, onFront }) {
   const ring = $(".ring", root), playButton = $("[data-play]", root);
-  let cards = [], pos = 0, speed = 0, target = null, front = -1;
-  let visible = false, paused = isCalm(), hold = 0, drag = null, moved = false, raf = 0, last = 0, radius = 0, lift = 0, scrollAt = scrollY;
+  let cards = [], shadows = [], looks = [], seats = [], pos = 0, speed = 0, target = null, front = -1;
+  let visible = false, paused = isCalm(), hold = 0, drag = null, moved = false, raf = 0, last = 0, radius = 0, slots = 6, scrollAt = scrollY;
 
   const measure = () => {
+    // Картина — дуга круга: длина дуги равна её ширине, между соседями небольшой зазор
     const w = cards[0]?.offsetWidth || 0;
-    radius = Math.min(root.clientWidth * .5, w * 1.75);
-    lift = w * .26;
+    slots = ringSlots(cards.length);
+    const span = 360 / slots * .94;
+    radius = w / (span * Math.PI / 180);
+    ring.style.setProperty("--r", `${radius.toFixed(1)}px`);
+    // Полосы ставим один раз, дальше поворачивается вся картина целиком
+    for (const card of cards) {
+      const strips = card.querySelectorAll(".strip"), part = span / strips.length;
+      const width = 2 * radius * Math.tan(part * Math.PI / 360) + .8; // нахлёст прячет стыки
+      strips.forEach((el, k) => {
+        el.style.width = `${width.toFixed(2)}px`;
+        el.style.transform = `translateX(-50%) rotateY(${((k - (strips.length - 1) / 2) * part).toFixed(3)}deg) translateZ(${radius.toFixed(1)}px)`;
+        el.firstElementChild.style.left = `${(-k * w / strips.length).toFixed(2)}px`;
+        el.firstElementChild.style.width = `${w}px`;
+      });
+    }
+    looks = []; seats = [];
     place();
   };
 
   function place() {
-    const n = cards.length;
+    const n = cards.length, step = 360 / slots;
+    // Каждый кадр поворачивается только сам круг, картины на нём стоят на своих местах
+    ring.style.transform = `translateZ(${(-radius).toFixed(1)}px) rotateX(-11deg) rotateY(${(-pos * step).toFixed(3)}deg)`;
     cards.forEach((card, i) => {
-      const p = ringPlace(wrap(i - pos, n), n);
-// Перспективу считаем сами, а порядок задаём через z-index: в общем 3D-пространстве
-      // широкие карточки на узком экране прорезали бы друг друга
-      const scale = DEPTH / (DEPTH + p.far * radius * 1.7);
-      card.style.transform = `translate(${(p.x * radius * scale).toFixed(1)}px,${(-p.far * lift).toFixed(1)}px) scale(${scale.toFixed(4)}) perspective(1100px) rotateY(${p.turn.toFixed(1)}deg)`;
-      card.style.zIndex = Math.round((1 - p.far) * 100);
-      card.style.opacity = p.show.toFixed(3);
-      card.style.setProperty("--shade", (p.far * .82).toFixed(3));
-      card.style.visibility = p.show < .02 ? "hidden" : "";
+      const offset = wrap(i - pos, n), p = ringPlace(offset, n), seat = Math.round(pos + offset);
+      if (seats[i] !== seat) {
+        seats[i] = seat;
+        const turn = `rotateY(${(seat * step).toFixed(3)}deg)`;
+        card.style.transform = turn;
+        shadows[i].style.transform = `${turn} translateZ(${radius.toFixed(1)}px) translateY(var(--floor)) rotateX(90deg)`;
+      }
+      // Смена цвета перерисовывает полосы: обновляем её редко и только когда нужно
+      const look = `${Math.round(p.show * 20) / 20}|${(Math.round(p.far ** 1.2 * 15) / 15 * .74).toFixed(2)}`;
+      if (looks[i] === look) return;
+      looks[i] = look;
+      const [show, shade] = look.split("|");
+      card.style.visibility = shadows[i].style.visibility = show === "0" ? "hidden" : "";
+      card.style.setProperty("--show", show);
+      card.style.setProperty("--shade", shade);
+      shadows[i].style.opacity = show;
     });
     const now = n ? wrapIndex(Math.round(pos)) : -1;
     if (now !== front) {
@@ -86,7 +109,7 @@ export function createCarousel(root, { onOpen, onFront }) {
     const dx = e.clientX - drag.x, before = pos;
     if (!moved && Math.abs(dx) < 7) return;
     if (!moved) { moved = true; root.classList.add("dragging"); }
-    pos = drag.from - dx / (radius * .72);
+    pos = drag.from - dx / radius * slots / (2 * Math.PI);
     drag.v = .7 * drag.v + .3 * (pos - before) / Math.max(.008, (e.timeStamp - drag.t) / 1000);
     drag.t = e.timeStamp;
   });
@@ -127,12 +150,15 @@ export function createCarousel(root, { onOpen, onFront }) {
   }, { passive: true });
 
   new IntersectionObserver(([e]) => { visible = e.isIntersecting; run(); }).observe(root);
+  // Фото загружаются, только когда до галереи почти долистали
+  const near = new IntersectionObserver(([e]) => { if (e.isIntersecting) { root.classList.add("near"); near.disconnect(); } }, { rootMargin: "900px 0px" });
+  near.observe(root);
   document.addEventListener("visibilitychange", run);
   new ResizeObserver(measure).observe(root);
 
   return {
     /** Новый набор карточек после загрузки данных. */
-    refresh() { cards = [...ring.children]; front = -1; pos = cards.length ? wrapIndex(Math.round(pos)) : 0; target = null; measure(); },
+    refresh() { cards = [...ring.querySelectorAll(".cake-card")]; shadows = [...ring.querySelectorAll(".cast")]; front = -1; pos = cards.length ? wrapIndex(Math.round(pos)) : 0; target = null; measure(); },
     /** Мгновенно ставит карточку вперёд. */
     show(i) { pos = i; target = null; speed = 0; rest(); place(); },
     card: i => cards[i],
