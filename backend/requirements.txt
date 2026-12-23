@@ -2,3 +2,4 @@ Django>=5.2,<6.1
 Pillow>=11
 whitenoise>=6.7
 gunicorn>=23
+psycopg[binary]>=3.2

@@ -2,16 +2,19 @@ import datetime as dt
 import io
 import json
 import tempfile
+import time
+from unittest import mock
 
 from django.contrib.auth.models import User
 from django.core.cache import cache
 from django.core.files.uploadedfile import SimpleUploadedFile
-from django.core.management import call_command
+from django.core.management import CommandError, call_command
 from django.test import TestCase, override_settings
 from django.utils import timezone
 from PIL import Image
 
-from .models import Cake, GalleryPhoto, Order, SiteSettings, wa_digits
+from .api import hit, hits
+from .models import Cake, GalleryPhoto, Order, SiteSettings, StoredFile, wa_digits
 
 ORIGIN = "https://yusuf4ikkk.github.io"
 
@@ -157,6 +160,44 @@ class ShopTests(TestCase):
         self.assertEqual((r["rating"], r["date"]), (5, "2026-12-20"))
         self.order(delivery="Доставка: Ленина, 5")
         self.assertContains(self.client.get(f"/admin/orders/{Order.objects.get().id}/"), "Доставка: Ленина, 5")
+
+    def test_photos_can_live_in_database(self):
+        db = {"default": {"BACKEND": "shop.storage.DatabaseStorage"},
+              "staticfiles": {"BACKEND": "django.contrib.staticfiles.storage.StaticFilesStorage"}}
+        self.login()
+        with override_settings(STORAGES=db):
+            self.client.post("/admin/gallery/new/", {"photo": png(300, 200), "caption": "В базе"})
+            self.client.post("/admin/gallery/new/", {"photo": png(300, 200), "caption": "Лишнее"})
+            names = list(StoredFile.objects.values_list("name", flat=True))
+            self.assertEqual(len(set(names)), 2)
+            r = self.client.get(f"/media/{GalleryPhoto.objects.get(caption='В базе').photo.name}")
+            self.assertEqual((r.status_code, r["Content-Type"], r.content[:4]), (200, "image/webp", b"RIFF"))
+            GalleryPhoto.objects.get(caption="Лишнее").delete()
+            call_command("deploy", stdout=io.StringIO())
+            self.assertEqual(StoredFile.objects.count(), 1)
+        for bad in ("/media/нет.webp", "/media/../royal/settings.py"):
+            self.assertIn(self.client.get(bad).status_code, (400, 404), bad)
+
+    def test_first_admin_from_environment(self):
+        User.objects.all().delete()
+        for env in ({}, {"ADMIN_LOGIN": "a", "ADMIN_PASSWORD": "123"}):
+            with mock.patch.dict("os.environ", env), self.assertRaises(CommandError):
+                call_command("deploy", stdout=io.StringIO())
+        with mock.patch.dict("os.environ", {"ADMIN_LOGIN": "konditer", "ADMIN_PASSWORD": "tort-na-zakaz-7"}):
+            call_command("deploy", stdout=io.StringIO())
+        self.assertTrue(self.client.login(username="konditer", password="tort-na-zakaz-7"))
+
+    @override_settings(SETUP_NEEDED=True)
+    def test_site_opens_before_database_is_connected(self):
+        self.assertEqual(self.client.get("/").status_code, 200)
+        self.assertContains(self.client.get("/admin/"), "Storage", status_code=503)
+
+    def test_lock_period_does_not_shrink(self):
+        for _ in range(3):
+            hit("k", 900)
+        n, until = hits("k")
+        self.assertEqual(n, 3)
+        self.assertGreater(until - time.time(), 890)
 
     def test_phone_digits(self):
         self.assertEqual([wa_digits(x) for x in ("0700123456", "700 123 456", "+996 700 123-456")], ["996700123456"] * 3)

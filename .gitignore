@@ -6,3 +6,6 @@ backend/staticfiles/
 backend/.cache/
 .env
 venv/
+.vercel/
+.env*.local
+node_modules/

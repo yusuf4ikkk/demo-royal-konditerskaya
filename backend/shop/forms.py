@@ -1,4 +1,5 @@
 from io import BytesIO
+from uuid import uuid4
 
 from django import forms
 from django.core.files.base import ContentFile
@@ -15,7 +16,7 @@ def shrink(upload, side=1400):
     im.thumbnail((side, side), Image.LANCZOS)
     buf = BytesIO()
     im.save(buf, "WEBP", quality=82)
-    return ContentFile(buf.getvalue(), name="photo.webp")
+    return ContentFile(buf.getvalue(), name=f"{uuid4().hex[:12]}.webp")  # новое имя: в кэше не останется старое фото
 
 
 class PhotoForm(forms.ModelForm):

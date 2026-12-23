@@ -111,6 +111,12 @@ class SiteSettings(models.Model):
         return cls.objects.select_related("week_cake").get_or_create(pk=1)[0]
 
 
+class StoredFile(models.Model):
+    """Загруженное фото, если у хостинга нет диска. См. shop/storage.py."""
+    name = models.CharField(max_length=200, unique=True)
+    data = models.BinaryField()
+
+
 class Order(models.Model):
     class Status(models.TextChoices):
         NEW = "new", "Новый"

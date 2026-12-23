@@ -4,9 +4,13 @@ ROYAL_DEBUG=1            локальная разработка
 ROYAL_SECRET_KEY=...     обязателен на сервере
 ROYAL_HOSTS=a.com,b.com  домены, на которых отвечает Django
 ROYAL_SITE_ORIGINS=https://user.github.io   откуда витрине можно слать заказы
+DATABASE_URL=postgres://...  база Postgres; тогда и фото хранятся в ней, диск не нужен (Vercel)
 """
+import hashlib
 import os
+import secrets
 from pathlib import Path
+from urllib.parse import parse_qsl, unquote, urlsplit
 
 from django.core.exceptions import ImproperlyConfigured
 
@@ -19,13 +23,23 @@ def env_list(name, default=""):
 
 
 DEBUG = os.environ.get("ROYAL_DEBUG") == "1"
+VERCEL = bool(os.environ.get("VERCEL"))
+DATABASE_URL = os.environ.get("DATABASE_URL") or os.environ.get("POSTGRES_URL") or ""
+SETUP_NEEDED = VERCEL and not DATABASE_URL  # сайт уже открыт, а базу к нему ещё не подключили
 SECRET_KEY = os.environ.get("ROYAL_SECRET_KEY", "")
+if not SECRET_KEY and DATABASE_URL:
+    # Адрес базы с паролем и так секретный: из него получаем постоянный ключ, и вводить его не нужно
+    SECRET_KEY = hashlib.sha256(f"royal:{DATABASE_URL}".encode()).hexdigest()
+if not SECRET_KEY and SETUP_NEEDED:
+    SECRET_KEY = secrets.token_urlsafe(50)
 if not SECRET_KEY:
     if not DEBUG:
         raise ImproperlyConfigured("Задайте ROYAL_SECRET_KEY (или ROYAL_DEBUG=1 для локального запуска).")
     SECRET_KEY = "only-for-local-development"
 
 ALLOWED_HOSTS = env_list("ROYAL_HOSTS", "localhost,127.0.0.1,[::1]")
+if VERCEL:
+    ALLOWED_HOSTS.append(".vercel.app")
 CSRF_TRUSTED_ORIGINS = [f"https://{h}" for h in ALLOWED_HOSTS if h[0] not in ".[*"]
 SITE_ORIGINS = env_list("ROYAL_SITE_ORIGINS", "https://yusuf4ikkk.github.io")
 
@@ -40,6 +54,7 @@ INSTALLED_APPS = [
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
     "whitenoise.middleware.WhiteNoiseMiddleware",
+    "shop.site.SetupMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
     "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
@@ -61,8 +76,17 @@ TEMPLATES = [{
 }]
 DATABASES = {"default": {
     "ENGINE": "django.db.backends.sqlite3",
-    "NAME": os.environ.get("ROYAL_DB", BASE_DIR / "db.sqlite3"),
+    "NAME": os.environ.get("ROYAL_DB", ":memory:" if SETUP_NEEDED else BASE_DIR / "db.sqlite3"),
 }}
+if DATABASE_URL:
+    u = urlsplit(DATABASE_URL)
+    DATABASES["default"] = {
+        "ENGINE": "django.db.backends.postgresql", "NAME": u.path.lstrip("/"),
+        "USER": unquote(u.username or ""), "PASSWORD": unquote(u.password or ""),
+        "HOST": u.hostname or "", "PORT": u.port or "",
+        "OPTIONS": {k: v for k, v in parse_qsl(u.query) if k in ("sslmode", "channel_binding", "host")},
+        "DISABLE_SERVER_SIDE_CURSORS": True,  # соединения идут через пул (PgBouncer)
+    }
 AUTH_PASSWORD_VALIDATORS = [
     {"NAME": "django.contrib.auth.password_validation.MinimumLengthValidator"},
     {"NAME": "django.contrib.auth.password_validation.CommonPasswordValidator"},
@@ -73,6 +97,9 @@ CACHES = {"default": {
     "BACKEND": "django.core.cache.backends.filebased.FileBasedCache",
     "LOCATION": BASE_DIR / ".cache",
 }}
+
+if DATABASE_URL:
+    CACHES["default"] = {"BACKEND": "django.core.cache.backends.db.DatabaseCache", "LOCATION": "royal_cache"}
 
 LANGUAGE_CODE = "ru"
 TIME_ZONE = "Asia/Bishkek"
@@ -85,6 +112,10 @@ STATIC_ROOT = BASE_DIR / "staticfiles"
 MEDIA_URL = "/media/"
 MEDIA_ROOT = Path(os.environ.get("ROYAL_MEDIA", BASE_DIR / "media"))
 WHITENOISE_USE_FINDERS = True
+STORAGES = {
+    "default": {"BACKEND": "shop.storage.DatabaseStorage" if DATABASE_URL else "django.core.files.storage.FileSystemStorage"},
+    "staticfiles": {"BACKEND": "django.contrib.staticfiles.storage.StaticFilesStorage"},
+}
 
 LOGIN_URL = "panel:login"
 LOGIN_REDIRECT_URL = "panel:orders"

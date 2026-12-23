@@ -25,6 +25,19 @@ python manage.py runserver
 
 Сайт: http://localhost:8000, админка: http://localhost:8000/admin/
 
+## Публикация на Vercel
+
+Сайт и админка вместе, данные и фото в базе Postgres. Настройки уже лежат в `vercel.json`.
+
+1. https://vercel.com/new → импортируйте этот репозиторий, Root Directory не меняйте.
+2. В Environment Variables добавьте `ADMIN_LOGIN` и `ADMIN_PASSWORD` (от 8 символов, не только цифры). Нажмите Deploy.
+3. Вкладка Storage → Create Database → Neon, регион Frankfurt. Подключите к проекту.
+4. Deployments → последняя публикация → Redeploy.
+
+Админка: `https://ПРОЕКТ.vercel.app/admin/`. При каждой публикации команда `manage.py deploy` обновляет таблицы базы.
+Логин и пароль из переменных нужны один раз: потом переменную `ADMIN_PASSWORD` удалите, а пароль меняйте в админке.
+Если на хостинге меняется адрес базы, все заново входят в админку: ключ сессий получается из него (или задайте `ROYAL_SECRET_KEY`).
+
 ## Публикация Django (на примере PythonAnywhere)
 
 Нужен хостинг с постоянным диском: на нём лежат база SQLite и фото. Serverless-площадки и бесплатные
@@ -41,7 +54,7 @@ python manage.py runserver
    Сценарий скачает проект, создаст базу и секретный ключ, настроит сервер. Та же команда потом обновляет сайт.
    Затем на вкладке Web нажмите Reload. Сайт: `https://ЛОГИН.pythonanywhere.com`, админка: `/admin/`.
 
-4. Чтобы сайт на GitHub Pages получал те же данные, впишите адрес сервера в `docs/config.js`:
+4. Чтобы сайт на GitHub Pages получал те же данные, впишите адрес сервера (Vercel или PythonAnywhere) в `docs/config.js`:
 
    ```js
    window.ROYAL_API = "https://ЛОГИН.pythonanywhere.com";

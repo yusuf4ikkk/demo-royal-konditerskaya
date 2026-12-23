@@ -1,6 +1,7 @@
 """Открытое API витрины: чтение содержимого сайта и приём заказов."""
 import datetime as dt
 import json
+import time
 
 from django.conf import settings
 from django.core.cache import cache
@@ -17,13 +18,17 @@ def client_ip(request):
     return fwd.split(",")[-1].strip() if fwd else request.META.get("REMOTE_ADDR", "")
 
 
+def hits(key):
+    """Сколько раз уже обращались за текущий период, и когда он закончится."""
+    n, until = cache.get(key) or (0, 0)
+    return (n, until) if until > time.time() else (0, 0)
+
+
 def hit(key, seconds):
-    """Счётчик обращений за период, возвращает номер текущего."""
-    cache.add(key, 0, seconds)
-    try:
-        return cache.incr(key)
-    except ValueError:
-        return 1
+    n, until = hits(key)
+    until = until or time.time() + seconds
+    cache.set(key, (n + 1, until), max(1, int(until - time.time())))
+    return n + 1
 
 
 def cors(request, response):
@@ -82,7 +87,8 @@ def site(request):
 
 def config_js(request):
     """Когда витрину отдаёт сам Django, API находится на том же домене."""
-    return HttpResponse('window.ROYAL_API = "";\n', content_type="text/javascript")
+    address = "null" if settings.SETUP_NEEDED else '""'  # null: базы ещё нет, заказы идут только в WhatsApp
+    return HttpResponse(f"window.ROYAL_API = {address};\n", content_type="text/javascript")
 
 
 def cart_order(items):
