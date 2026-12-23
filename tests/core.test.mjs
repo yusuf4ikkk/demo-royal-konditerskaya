@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
-import { readFile } from "node:fs/promises";
+import { readFile, readdir } from "node:fs/promises";
 import test from "node:test";
-import { cakePrice, esc, portions, ruDate, som, tomorrow, validateOrder, waLink } from "../docs/js/core.js";
+import { cakePrice, esc, portions, ringPlace, ruDate, som, tomorrow, validateOrder, waLink, wrap } from "../docs/js/core.js";
 import { icon, iconNames } from "../docs/js/icons.js";
 
 const now = new Date(2026, 11, 31, 23, 30);
@@ -39,4 +39,22 @@ test("все иконки из разметки и модулей существ
   const html = await readFile(new URL("../docs/index.html", import.meta.url), "utf8");
   for (const [, name] of html.matchAll(/data-icon="([^"]+)"/g)) assert.ok(iconNames.includes(name), name);
   for (const name of iconNames) assert.doesNotMatch(icon(name), /NaN|undefined/, name);
+});
+
+test("карусель замкнута в круг", () => {
+  assert.equal(wrap(8, 9), -1); // последняя карточка стоит слева от первой
+  assert.equal(wrap(-13, 9), -4);
+  assert.deepEqual(ringPlace(0, 9), { x: 0, far: 0, turn: 0, show: 1 });
+  const left = ringPlace(-4.5, 9), right = ringPlace(4.5, 9); // стык сзади без скачка
+  assert.ok(Math.abs(left.x - right.x) < 1e-9 && left.far > .999);
+  assert.equal(ringPlace(12, 30).show, 0);
+  assert.equal(ringPlace(1.5, 3).show, 0);
+});
+
+test("у всех модулей в index.html одна версия", async () => {
+  const html = await readFile(new URL("../docs/index.html", import.meta.url), "utf8");
+  const { imports } = JSON.parse(html.match(/<script type="importmap">([\s\S]+?)<\/script>/)[1]);
+  const files = (await readdir(new URL("../docs/js/", import.meta.url))).filter(f => f !== "main.js").sort();
+  assert.deepEqual(Object.keys(imports).sort(), files.map(f => `./js/${f}`));
+  assert.equal(new Set([...html.matchAll(/js\/\w+\.js\?(\d+)/g)].map(m => m[1])).size, 1);
 });

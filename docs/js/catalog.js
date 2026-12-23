@@ -4,16 +4,17 @@ import { icon } from "./icons.js";
 import { watch } from "./motion.js";
 import { store, wa } from "./store.js";
 
-const FIRST = 6;
+const FIRST = 8;
 let category = "all", expanded = false, cards = new Map();
 
 const orderText = c => `Здравствуйте! Хочу заказать торт «${c.name}» (${c.weight}, ${som(c.price)} сом).`;
 
-function card(c) {
+function card(c, i) {
   const el = document.createElement("article");
   el.className = "item";
+  el.style.setProperty("--n", i % 4);
   el.style.setProperty("--vt", `cake-${c.id}`);
-  el.innerHTML = `<div class="ph dev"><img src="${esc(c.photo)}" alt="${esc(`${c.name}: ${c.filling}`)}" width="900" height="1125" loading="lazy"></div>
+  el.innerHTML = `<div class="ph dev drift"><img src="${esc(c.photo)}" alt="${esc(`${c.name}: ${c.filling}`)}" width="900" height="1125" loading="lazy"><i class="glint"></i><i class="glint"></i></div>
     <h3>${esc(c.name)}</h3><p class="fill">${esc(c.filling)}</p>
     <span class="hr"></span><div class="row"><b class="num">${som(c.price)} сом</b><span>${icon("weight")}${esc(c.weight)}${c.status === "stock" ? ", в наличии" : ""}</span></div>
     <div class="two"><a class="btn full" href="${esc(wa(orderText(c)))}" target="_blank" rel="noopener">Заказать в WhatsApp</a>${c.builder ? `<button class="btn thin" data-build="${esc(c.builder)}">В конструктор</button>` : ""}</div>`;
@@ -31,7 +32,7 @@ function show() {
 }
 
 export function renderCatalog() {
-  cards = new Map(store.data.cakes.map(c => [c.id, card(c)]));
+  cards = new Map(store.data.cakes.map((c, i) => [c.id, card(c, i)]));
   $("#filters").innerHTML = Object.entries(CATEGORIES).map(([k, [name, ic]]) => `<button type="button" data-cat="${k}" aria-pressed="${k === category}">${icon(ic)}${name}</button>`).join("");
   show();
 }
@@ -39,7 +40,7 @@ export function renderCatalog() {
 export function renderSpecial() {
   const { week, promo, cakes } = store.data, w = week && cakes.find(c => c.id === week.cake), box = $("#special");
   box.innerHTML = (promo ? `<div class="promo">${icon("gift")}<div><b>${esc(promo.title)}</b>${esc(promo.text)}</div></div>` : "")
-    + (w ? `<div class="week"><div class="dev"><img src="${esc(w.photo)}" alt="${esc(w.name)}" width="900" height="1125" loading="lazy"></div><div>
+    + (w ? `<div class="week"><div class="dev drift"><i class="glint"></i><i class="glint"></i><img src="${esc(w.photo)}" alt="${esc(w.name)}" width="900" height="1125" loading="lazy"></div><div>
     ${icon("crown", "big")}<p class="kind">Торт недели</p><h2>${esc(w.name)}</h2><p class="rise">${esc(week.text || w.filling)}</p><span class="rule"><i></i></span><p class="num">${som(w.price)} сом за ${esc(w.weight)}</p>
     <a class="btn ghost" href="${esc(wa(orderText(w)))}" target="_blank" rel="noopener">${icon("chat")}Заказать в WhatsApp</a></div></div>` : "");
   box.hidden = !box.innerHTML;

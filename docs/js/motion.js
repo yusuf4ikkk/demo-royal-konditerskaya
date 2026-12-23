@@ -29,9 +29,18 @@ function split(h) {
   }));
 }
 
+// Фото, которые сейчас на экране: только их двигаем вслед за прокруткой
+const drifting = new Set();
+const driftEye = new IntersectionObserver(es => es.forEach(e => drifting[e.isIntersecting ? "add" : "delete"](e.target)), { rootMargin: "10% 0px" });
+function drift(vh) {
+  const moves = [...drifting].map(box => [box, box.getBoundingClientRect()]); // сначала все чтения, потом записи
+  for (const [box, r] of moves) $("img", box).style.translate = `0 ${(((r.top + r.height / 2) / vh - .5) * -11).toFixed(2)}%`;
+}
+
 export function watch(root = document) {
   root.querySelectorAll("h1,h2").forEach(split);
   root.querySelectorAll(".rule,.hr,.dev,.ic,h1,h2,.rise").forEach(x => x.classList.contains("on") || eye.observe(x));
+  root.querySelectorAll(".drift").forEach(x => driftEye.observe(x));
 }
 
 /* ---------- Движение, привязанное к прокрутке ---------- */
@@ -45,6 +54,7 @@ export function followScroll() {
     bar.classList.toggle("solid", y > 24);
     if (isCalm()) return;
     if (y < hero.offsetHeight) heroImg.style.translate = `0 ${(y * .12).toFixed(1)}px`;
+    drift(vh);
     const r = road.getBoundingClientRect();
     if (r.top < vh && r.bottom > 0) {
       const p = 1 - r.top / vh;

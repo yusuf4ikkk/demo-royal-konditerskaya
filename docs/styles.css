@@ -31,7 +31,7 @@ h3,legend{font-family:var(--sub);font-weight:400;font-size:24px;line-height:1.25
 .js .on.rule::before,.js .on.rule::after,.js .on.hr::before{transform:none}.js .on.rule i{opacity:1}
 .title{display:grid;gap:26px;justify-items:center;text-align:center;margin-bottom:clamp(44px,6vw,84px)}.title p{max-width:46ch}
 /* фото проявляются из темноты */
-.dev{background:var(--choc);overflow:hidden}.js .dev img{opacity:0;transform:scale(1.045);transition:opacity 2s var(--ease),transform 2.800s var(--ease)}.js .dev.on img{opacity:1;transform:none}
+.dev{background:var(--choc);overflow:hidden}.js .dev img{opacity:0;transform:scale(1.24);transition:opacity 1.500s calc(var(--n,0)*130ms) var(--ease),transform 2.800s calc(var(--n,0)*130ms) var(--ease)}.js .dev.on img{opacity:1;transform:none}
 
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:11px;min-height:54px;padding:13px 32px;border:1px solid var(--gold);background:none;font:400 14px/1.3 Manrope,sans-serif;letter-spacing:.04em;text-decoration:none;text-align:center;transition:background-color .7s var(--ease),color .7s var(--ease),border-color .7s}
 .btn svg,.float svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.200;stroke-linejoin:round;flex:none}
@@ -67,7 +67,7 @@ nav{display:flex;gap:clamp(16px,2.300vw,36px)}nav a{text-decoration:none;font-si
 .catalog,.about,.reviews{background:var(--ivory)}
 .filters{position:relative;display:flex;gap:6px 32px;overflow-x:auto;margin:0 calc(var(--g)*-1) 46px;padding:0 var(--g);scrollbar-width:none}.filters::-webkit-scrollbar{display:none}@media(min-width:860px){.filters{justify-content:center}}
 .filters button{flex:none;border:0;background:linear-gradient(var(--gold),var(--gold)) 50% 88%/0 1px no-repeat;padding:12px 0;font-weight:400;font-size:14px;color:var(--soft);transition:color .6s,background-size .9s var(--ease)}.filters [aria-pressed=true]{color:var(--choc);background-size:100% 1px}
-.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:72px clamp(24px,3.600vw,56px)}@media(min-width:1000px){.cards{max-width:980px;margin-inline:auto;row-gap:96px}}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:72px clamp(24px,3.600vw,56px)}@media(min-width:900px){.catalog .in{max-width:1480px;padding-inline:clamp(28px,4vw,72px)}.cards{grid-template-columns:repeat(4,minmax(0,1fr));gap:72px clamp(18px,1.900vw,32px)}.item h3{font-size:23px;margin-top:20px}.fill{font-size:14px;line-height:1.650}.item .row .num{font-size:25px}.two{grid-template-columns:1fr}}
 .item{display:flex;flex-direction:column}.ph{position:relative;aspect-ratio:4/5}.ph img{width:100%;height:100%;object-fit:cover}
 .item h3{font-size:27px;margin-top:26px}.fill{color:var(--soft);margin:6px 0 18px}
 .item .row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:12px 0 20px}.item .row .num{font-size:28px;color:var(--bord)}.row span{color:var(--soft)}.item .hr{margin-top:auto}
@@ -96,8 +96,6 @@ nav{display:flex;gap:clamp(16px,2.300vw,36px)}nav a{text-decoration:none;font-si
 
 /* галерея */
 .gallery{background:var(--choc);color:var(--ivory)}.gallery .in{padding-bottom:0}
-.mosaic{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 10px var(--pad)}.mosaic button{border:0;padding:0;aspect-ratio:1}.mosaic button:nth-child(6n+1){grid-column:span 2}.mosaic img{width:100%;height:100%;object-fit:cover}.mosaic button:focus-visible{outline-offset:-4px}
-@media(min-width:760px){.mosaic{grid-template-columns:repeat(4,1fr);grid-auto-flow:dense;gap:16px;padding-inline:16px}.mosaic button:nth-child(6n+1){grid-row:span 2;aspect-ratio:auto}.mosaic button:nth-child(9n){grid-column:span 2;aspect-ratio:auto}}
 dialog{border:0;padding:0;margin:0;max-width:none;max-height:none;width:100vw;height:100dvh;background:rgb(26 15 10/.985);color:var(--ivory);opacity:0;transition:opacity .8s var(--ease),display .8s allow-discrete,overlay .8s allow-discrete}dialog[open]{opacity:1}@starting-style{dialog[open]{opacity:0}}
 .reel{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.reel::-webkit-scrollbar{display:none}.reel figure{flex:0 0 100%;scroll-snap-align:center;margin:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:64px 0 32px}.reel img{max-width:100%;max-height:calc(100dvh - 170px);object-fit:contain}.reel figcaption{font:400 20px/1.3 var(--sub);text-align:center;padding:0 20px}
 dialog button{position:absolute;width:52px;height:52px;border:0;background:none;display:grid;place-items:center}dialog svg{width:26px;fill:none;stroke:var(--gold);stroke-width:1}.x{top:10px;right:10px}.ar{top:calc(50% - 26px)}.l{left:14px}.r{right:14px}@media(max-width:700px){.ar{display:none}}
@@ -151,8 +149,7 @@ footer{background:var(--choc);color:#cdbfa9;font-size:14px;border-top:1px solid 
 .swatch{width:32px;height:32px;border-radius:50%;background:radial-gradient(circle at 34% 28%,rgb(255 255 255/.34),transparent 46%),var(--c);border:1px solid var(--gold)}
 .opt label:has(:checked) .ic>*,.filters [aria-pressed=true] .ic>*{animation:ink 1.100s var(--slow)}@keyframes ink{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
 .opt label:has(:checked) .swatch{animation:pour .8s var(--ease)}@keyframes pour{from{transform:scale(.55)}}
-.mosaic button{position:relative}.js .mosaic .ic.on{opacity:.85}.mosaic .ic{position:absolute;right:14px;bottom:14px;width:26px;height:26px;color:var(--ivory);stroke-width:1.400;opacity:.85}
-@media(hover:hover){.pros li:hover .ic>*,.pros li:hover .ic g>*,.btn:hover .ic>*,.filters button:hover .ic>*{animation:ink 1.100s var(--slow)}.js .mosaic .ic.on{opacity:0}.js .mosaic button:hover .ic,.js .mosaic button:focus-visible .ic{opacity:1}}
+@media(hover:hover){.pros li:hover .ic>*,.pros li:hover .ic g>*,.btn:hover .ic>*,.filters button:hover .ic>*{animation:ink 1.100s var(--slow)}}
 
 /* ---------- Движение ---------- */
 /* заголовки загораются по буквам */
@@ -169,7 +166,7 @@ nav a[aria-current]{background-size:100% 1px}
 @media(max-width:940px){nav a{opacity:0;translate:0 16px;transition:opacity .7s var(--ease),translate .7s var(--ease)}nav.open a{opacity:1;translate:none;transition-delay:calc(var(--i)*70ms + .15s)}nav a[aria-current]{background-size:36% 1px}}
 /* кнопки: по нажатию подаются, при наведении по ним проходит отсвет */
 .btn{position:relative;overflow:hidden;transition:background-color .7s var(--ease),color .7s var(--ease),border-color .7s,scale .35s var(--ease)}.btn:active{scale:.98}
-.btn::before{content:"";position:absolute;inset:0 auto 0 0;width:45%;background:linear-gradient(100deg,transparent,rgb(247 241 230/.16),transparent);transform:translateX(-110%)}@media(hover:hover){.btn:hover::before{transform:translateX(340%);transition:transform 1.300s var(--ease)}.item .ph img,.mosaic img{scale:1;transition:opacity 2s var(--ease),transform 2.800s var(--ease),scale 1.600s var(--ease)}.item:hover .ph img,.mosaic button:hover img{scale:1.045}}
+.btn::before{content:"";position:absolute;inset:0 auto 0 0;width:45%;background:linear-gradient(100deg,transparent,rgb(247 241 230/.16),transparent);transform:translateX(-110%)}@media(hover:hover){.btn:hover::before{transform:translateX(340%);transition:transform 1.300s var(--ease)}.item .ph img{scale:1;transition:opacity 1.500s calc(var(--n,0)*130ms) var(--ease),transform 2.800s calc(var(--n,0)*130ms) var(--ease),scale 1.600s var(--ease)}.item:hover .ph img{scale:1.09}}
 /* конструктор */
 .cake{transform:scale(var(--size,1))}.crumb{position:absolute;top:34%;width:4px;height:4px;border-radius:50%;background:var(--gold);opacity:0;pointer-events:none}
 .status{display:flex;align-items:center;gap:20px}.wax{width:84px;flex:none;animation:stamp .9s var(--ease) both}.wax circle,.wax .mark{fill:none;stroke:#d9b9a8;stroke-width:1.300;stroke-linejoin:round;stroke-linecap:round}@keyframes stamp{0%{opacity:0;transform:scale(1.9) rotate(-14deg)}55%{opacity:1;transform:scale(.94) rotate(2deg)}100%{transform:none}}
@@ -203,3 +200,37 @@ nav a[aria-current]{background-size:100% 1px}
 @media(max-width:400px){.opt label{padding:8px 9px;gap:9px;font-size:14px}.opt small{font-size:12px}.opt .ic,.swatch{width:27px;height:27px}}
 @media(max-width:940px) and (max-height:480px){nav{gap:0}nav a{font-size:19px;padding:6px 0}}
 @media(max-width:350px){.opt label{padding:8px 5px;gap:6px;font-size:13px}.opt .ic,.swatch{width:22px;height:22px}}
+
+/* ---------- Живые картинки ---------- */
+/* фото больше рамки и скользит внутри неё вслед за прокруткой */
+.drift{position:relative}.drift img{position:absolute;left:0;top:-7%;width:100%;height:114%!important;max-height:none!important;object-fit:cover}
+.week .drift{aspect-ratio:1}@media(min-width:760px){.week .drift{aspect-ratio:auto;min-height:600px}}
+/* отсвет один раз проходит по фото, когда оно проявилось */
+.dev{position:relative}.js .dev::after{content:"";position:absolute;inset:-10% auto -10% 0;width:60%;background:linear-gradient(100deg,transparent,rgb(247 235 205/.26),transparent);transform:translateX(-120%) skewX(-12deg);pointer-events:none}.js .dev.on::after{transform:translateX(300%) skewX(-12deg);transition:transform 1.900s calc(var(--n,0)*130ms + .5s) var(--ease)}
+/* блики на золоте */
+.glint{position:absolute;z-index:1;width:34px;height:34px;left:70%;top:59%;opacity:0;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath fill='%23fff3d2' d='M20 0c.8 14 5.200 19.200 20 20-14.800.8-19.200 6-20 20-.8-14-5.200-19.200-20-20 14.800-.8 19.200-6 20-20z'/%3E%3C/svg%3E") center/contain no-repeat}
+.glint+.glint{left:21%;top:62%;width:24px;height:24px}
+.on>.glint,.cake-card.front>.glint{animation:glint 5.200s calc(var(--n,0)*.7s + 1.800s) infinite}.on>.glint+.glint{animation-delay:calc(var(--n,0)*.7s + 4.100s)}
+@keyframes glint{0%{opacity:0;transform:scale(.2) rotate(-20deg)}9%{opacity:.95;transform:none}20%,100%{opacity:0;transform:scale(.2) rotate(35deg)}}
+/* торт на первом экране медленно приближается */
+.js .hero img{animation:appear 3.600s var(--ease) both,breathe 14s 3s ease-in-out infinite alternate}@keyframes breathe{to{scale:1.070}}
+@media(max-width:599px){.glint{width:24px;height:24px}.glint+.glint{width:17px;height:17px}}
+
+/* ---------- Круговая карусель ---------- */
+.gallery{overflow:hidden}.gallery .title{margin-bottom:20px}
+.carousel{--w:clamp(170px,53vw,330px);position:relative;padding-bottom:var(--pad);touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab}.carousel.dragging{cursor:grabbing}
+.ring{position:relative;height:calc(var(--w)*1.620);isolation:isolate}
+.cake-card{position:absolute;left:calc(50% - var(--w)/2);top:calc(var(--w)*.18);width:var(--w);aspect-ratio:4/5;padding:0;border:1px solid var(--hair);background:var(--choc);cursor:inherit;will-change:transform;-webkit-touch-callout:none}
+.cake-card img{width:100%;height:100%;object-fit:cover;pointer-events:none}.cake-card::after{content:"";position:absolute;inset:0;background:var(--choc);opacity:var(--shade,0)}
+.cake-card.front{border-color:var(--gold);cursor:pointer}.cake-card .ic{position:absolute;right:14px;bottom:14px;width:26px;height:26px;color:var(--ivory);opacity:0!important;transition:opacity .6s}.cake-card.front .ic{opacity:.9!important}
+.dragging .cake-card{cursor:grabbing}
+/* тёплый свет на полу, а на нём тени картин: каждая едет вместе со своей карточкой */
+.carousel::before{content:"";position:absolute;left:50%;top:calc(var(--w)*.720);width:min(150vw,calc(var(--w)*5.200));height:calc(var(--w)*1.150);transform:translateX(-50%);background:radial-gradient(closest-side,rgb(122 78 50/.62),rgb(96 58 38/.34) 45%,transparent);pointer-events:none}
+.cake-card::before{content:"";position:absolute;z-index:-1;left:-9%;right:-9%;top:96%;height:20%;background:radial-gradient(closest-side,rgb(6 2 1/.92),rgb(6 2 1/.55) 48%,transparent);pointer-events:none}
+.ring-nav{position:relative;display:grid;grid-template-columns:52px minmax(0,340px) 52px;justify-content:center;align-items:center;gap:6px;margin-top:22px;padding-inline:16px;text-align:center;cursor:default}.ring-nav p{font:400 20px/1.300 var(--sub);min-height:2.600em;display:grid;place-items:center}
+.ring-nav button{width:52px;height:52px;border:1px solid var(--hair);border-radius:50%;background:none;display:grid;place-items:center;transition:border-color .5s,scale .35s var(--ease)}.ring-nav button:active{scale:.92}@media(hover:hover){.ring-nav button:hover{border-color:var(--gold)}}
+.ring-nav svg{width:22px;fill:none;stroke:var(--gold);stroke-width:1.300;stroke-linejoin:round;stroke-linecap:round}.ring-nav [data-play]{grid-column:2;justify-self:center;border-color:transparent}.play,[aria-pressed=true] .pause{display:none}[aria-pressed=true] .play{display:block}
+
+/* Если на телефоне отключена анимация, движение убираем, но мягкое проявление остаётся */
+@media(prefers-reduced-motion:reduce){.js .dev img{transform:none;transition:opacity 1.200s ease!important}.js .dev::after,.glint{display:none}}
+@media(min-width:900px) and (max-width:1500px){.two{grid-template-columns:1fr}.two .btn{min-height:46px}}

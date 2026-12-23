@@ -34,3 +34,20 @@ export function validateOrder({ name, phone, date }, now = new Date()) {
 }
 
 export const waLink = (number, text) => `https://wa.me/${number || ""}?text=${encodeURIComponent(text)}`;
+
+/** Кратчайшее расстояние по кругу из n карточек: от -n/2 до n/2. */
+export const wrap = (d, n) => n ? d - n * Math.round(d / n) : 0;
+
+/**
+ * Место карточки на круглом блюде. offset: сколько карточек до передней.
+ * x: -1…1 вбок, far: 0 спереди и 1 сзади, turn: поворот в градусах, show: видимость.
+ * Когда фото больше десяти, круг показывает ближайшие, остальные ждут за спиной.
+ */
+export function ringPlace(offset, n) {
+  const slots = Math.min(10, Math.max(6, n)), angle = offset * 2 * Math.PI / slots;
+  const edge = Math.min(n, slots) / 2, closed = n === slots;
+  return {
+    x: Math.sin(angle), far: (1 - Math.cos(angle)) / 2, turn: Math.sin(angle) * 48,
+    show: closed ? 1 : Math.max(0, Math.min(1, (edge - Math.abs(offset)) * 2)),
+  };
+}

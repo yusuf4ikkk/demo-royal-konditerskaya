@@ -17,19 +17,39 @@
 <link rel="preload" as="image" type="image/webp" href="img/hero-w.webp" media="(min-width:821px)" fetchpriority="high">
 <link rel="preload" as="font" type="font/woff2" href="fonts/garamond-cyrillic.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="fonts/forum-cyrillic.woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?6">
-<link rel="modulepreload" href="js/main.js">
-<link rel="modulepreload" href="js/core.js">
-<link rel="modulepreload" href="js/dom.js">
-<link rel="modulepreload" href="js/store.js">
-<link rel="modulepreload" href="js/icons.js">
-<link rel="modulepreload" href="js/motion.js">
-<link rel="modulepreload" href="js/nav.js">
-<link rel="modulepreload" href="js/catalog.js">
-<link rel="modulepreload" href="js/builder.js">
-<link rel="modulepreload" href="js/order.js">
-<link rel="modulepreload" href="js/gallery.js">
-<link rel="modulepreload" href="js/sections.js">
+<link rel="stylesheet" href="styles.css?7">
+<!-- Версия у всех модулей одна: старые файлы из кэша не смешаются с новыми -->
+<script type="importmap">
+{
+ "imports": {
+  "./js/core.js": "./js/core.js?7",
+  "./js/dom.js": "./js/dom.js?7",
+  "./js/store.js": "./js/store.js?7",
+  "./js/icons.js": "./js/icons.js?7",
+  "./js/motion.js": "./js/motion.js?7",
+  "./js/nav.js": "./js/nav.js?7",
+  "./js/catalog.js": "./js/catalog.js?7",
+  "./js/builder.js": "./js/builder.js?7",
+  "./js/order.js": "./js/order.js?7",
+  "./js/gallery.js": "./js/gallery.js?7",
+  "./js/carousel.js": "./js/carousel.js?7",
+  "./js/sections.js": "./js/sections.js?7"
+ }
+}
+</script>
+<link rel="modulepreload" href="js/main.js?7">
+<link rel="modulepreload" href="js/core.js?7">
+<link rel="modulepreload" href="js/dom.js?7">
+<link rel="modulepreload" href="js/store.js?7">
+<link rel="modulepreload" href="js/icons.js?7">
+<link rel="modulepreload" href="js/motion.js?7">
+<link rel="modulepreload" href="js/nav.js?7">
+<link rel="modulepreload" href="js/catalog.js?7">
+<link rel="modulepreload" href="js/builder.js?7">
+<link rel="modulepreload" href="js/order.js?7">
+<link rel="modulepreload" href="js/gallery.js?7">
+<link rel="modulepreload" href="js/carousel.js?7">
+<link rel="modulepreload" href="js/sections.js?7">
 <script>
 // Открытие дворца: один раз за визит и только если человек не просил убрать анимацию
 (h => { h.classList.add("js"); try { if (!sessionStorage.palace && !matchMedia("(prefers-reduced-motion:reduce)").matches && !location.hash) h.classList.add("intro"); sessionStorage.palace = 1; } catch {} })(document.documentElement);
@@ -130,8 +150,16 @@
 </section>
 
 <section class="gallery" id="gallery">
-  <div class="in"><div class="title"><span class="rule"><i></i></span><h2>Наши работы</h2><p>Нажмите на фото, чтобы рассмотреть детали.</p></div></div>
-  <div class="mosaic" id="mosaic"></div>
+  <div class="in"><div class="title"><span class="rule"><i></i></span><h2>Наши работы</h2><p>Крутите карусель пальцем или мышью. Нажмите на торт, чтобы рассмотреть детали.</p></div></div>
+  <div class="carousel" id="carousel" role="group" aria-roledescription="карусель" aria-label="Наши работы">
+    <div class="ring" id="ring"></div>
+    <div class="ring-nav">
+      <button type="button" data-step="-1" aria-label="Предыдущий торт"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+      <p id="ringCaption"></p>
+      <button type="button" data-step="1" aria-label="Следующий торт"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+      <button type="button" data-play><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pause" d="M9 6v12M15 6v12"/><path class="play" d="M8 5l11 7-11 7z"/></svg></button>
+    </div>
+  </div>
 </section>
 
 <section class="about" id="about">
@@ -184,6 +212,6 @@
 <noscript><style>.catalog,.builder,.gallery{display:none}</style></noscript>
 <script src="config.js"></script>
 <!-- Если скрипт не загрузится, страница останется видимой без анимаций -->
-<script type="module" src="js/main.js" onerror="document.documentElement.classList.remove('js')"></script>
+<script type="module" src="js/main.js?7" onerror="document.documentElement.classList.remove('js')"></script>
 </body>
 </html>
