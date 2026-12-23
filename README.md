@@ -30,33 +30,16 @@ python manage.py runserver
 Нужен хостинг с постоянным диском: на нём лежат база SQLite и фото. Serverless-площадки и бесплатные
 контейнеры, которые стирают диск при перезапуске, не подходят.
 
-1. Откройте Bash-консоль:
+1. Зарегистрируйтесь на https://www.pythonanywhere.com (бесплатный Beginner).
+2. Вкладка Web → Add a new web app → Manual configuration → Python 3.13.
+3. Вкладка Consoles → Bash. Вставьте команду и придумайте логин с паролем:
 
    ```bash
-   git clone https://github.com/yusuf4ikkk/demo-royal-konditerskaya.git royal
-   cd royal/backend
-   python3 -m venv venv && source venv/bin/activate
-   pip install -r requirements.txt
-   python -c "import secrets; print(secrets.token_urlsafe(50))"   # это ваш секретный ключ
-   export ROYAL_DEBUG=1
-   python manage.py migrate && python manage.py seed && python manage.py createsuperuser
+   curl -sL https://raw.githubusercontent.com/yusuf4ikkk/demo-royal-konditerskaya/main/backend/pythonanywhere.sh -o r.sh && bash r.sh
    ```
 
-2. На вкладке Web создайте приложение (Manual configuration), укажите virtualenv `/home/ЛОГИН/royal/backend/venv`
-   и вставьте в WSGI-файл:
-
-   ```python
-   import os, sys
-   sys.path.insert(0, "/home/ЛОГИН/royal/backend")
-   os.environ["DJANGO_SETTINGS_MODULE"] = "royal.settings"
-   os.environ["ROYAL_SECRET_KEY"] = "ключ из шага 1"
-   os.environ["ROYAL_HOSTS"] = "ЛОГИН.pythonanywhere.com"
-   os.environ["ROYAL_SITE_ORIGINS"] = "https://yusuf4ikkk.github.io"
-   from django.core.wsgi import get_wsgi_application
-   application = get_wsgi_application()
-   ```
-
-3. Нажмите Reload. Весь сайт уже открывается на `https://ЛОГИН.pythonanywhere.com`, админка на `/admin/`.
+   Сценарий скачает проект, создаст базу и секретный ключ, настроит сервер. Та же команда потом обновляет сайт.
+   Затем на вкладке Web нажмите Reload. Сайт: `https://ЛОГИН.pythonanywhere.com`, админка: `/admin/`.
 
 4. Чтобы сайт на GitHub Pages получал те же данные, впишите адрес сервера в `docs/config.js`:
 
