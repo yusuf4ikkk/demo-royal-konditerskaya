@@ -4,7 +4,7 @@ import { esc, isoDate, monthGrid, tomorrow } from "./core.js";
 import { $, $$ } from "./dom.js";
 import { icon } from "./icons.js";
 
-const arrow = icon("down", "chev on");
+const arrow = icon("down", "chev");
 let opened = null; // одновременно открыта только одна панель
 
 /** Общая механика: кнопка, панель под ней, закрытие по Esc и клику мимо. */

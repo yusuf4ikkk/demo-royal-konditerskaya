@@ -39,9 +39,8 @@ const SHAPES = {
 };
 /* конец набора */
 
-// pathLength="1" позволяет прорисовать любую иконку одной CSS-анимацией
 export const icon = (name, cls = "") =>
-  `<svg class="ic ${cls}" viewBox="0 0 24 24" aria-hidden="true" focusable="false">${(SHAPES[name] || SHAPES.crown).replace(/<(path|circle|rect|ellipse)/g, '<$1 pathLength="1"')}</svg>`;
+  `<svg class="ic ${cls}" viewBox="0 0 24 24" aria-hidden="true" focusable="false">${SHAPES[name] || SHAPES.crown}</svg>`;
 
 /** Подставляет иконки в готовую разметку: <i data-icon="pin"></i> */
 export const hydrateIcons = root => root.querySelectorAll("i[data-icon]").forEach(el => { el.outerHTML = icon(el.dataset.icon, el.className); });

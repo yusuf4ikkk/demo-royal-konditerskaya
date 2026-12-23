@@ -21,7 +21,7 @@ function drift(vh) {
 }
 
 export function watch(root = document) {
-  root.querySelectorAll(".hr,.dev,.ic").forEach(x => x.classList.contains("on") || eye.observe(x));
+  root.querySelectorAll(".hr,.dev").forEach(x => x.classList.contains("on") || eye.observe(x));
   root.querySelectorAll(".drift").forEach(x => driftEye.observe(x));
 }
 

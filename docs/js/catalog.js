@@ -14,7 +14,7 @@ function card(c, i) {
   el.className = "item";
   el.style.setProperty("--n", i % 4);
   el.style.setProperty("--vt", `cake-${c.id}`);
-  el.innerHTML = `<div class="ph dev drift"><img src="${esc(c.photo)}" alt="${esc(`${c.name}: ${c.filling}`)}" width="900" height="1125" loading="lazy"><button type="button" class="put" data-cart="${c.id}" aria-label="В корзину: ${esc(c.name)}">${icon("bag", "on")}</button></div>
+  el.innerHTML = `<div class="ph dev drift"><img src="${esc(c.photo)}" alt="${esc(`${c.name}: ${c.filling}`)}" width="900" height="1125" loading="lazy"><button type="button" class="put" data-cart="${c.id}" aria-label="В корзину: ${esc(c.name)}">${icon("bag")}</button></div>
     <h3>${esc(c.name)}</h3><p class="fill">${esc(c.filling)}</p>
     <span class="hr"></span><div class="row"><b class="num">${som(c.price)} сом</b><span>${esc(c.weight)}${c.status === "stock" ? ", в наличии" : ""}</span></div>
     <div class="two"><a class="btn full" href="${esc(wa(orderText(c)))}" target="_blank" rel="noopener">Заказать в WhatsApp</a>${c.builder ? `<button class="btn thin" data-build="${esc(c.builder)}">В конструктор</button>` : ""}</div>`;

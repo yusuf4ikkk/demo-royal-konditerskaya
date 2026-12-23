@@ -116,7 +116,6 @@ footer{background:var(--choc);color:#cdbfa9;font-size:14px;border-top:1px solid 
 
 /* ---------- Иконки ---------- */
 .ic{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}.ic.big{width:62px;height:62px}
-.js .ic>*,.js .ic g>*{stroke-dasharray:1 1.100;stroke-dashoffset:1.050;transition:stroke-dashoffset 1.800s var(--slow)}.js .ic{opacity:0;transition:opacity .5s,color .6s}.js .ic.on{opacity:1}.js .ic.on>*,.js .ic.on g>*{stroke-dashoffset:0}
 .btn .ic{width:23px;height:23px}.float .ic{width:30px;height:30px}
 .plaque{display:flex;align-items:center;justify-content:center;gap:12px}.plaque .ic{width:34px;height:34px;color:var(--gold)}
 .filters button{display:grid;justify-items:center;gap:8px;white-space:nowrap}.filters .ic{width:38px;height:38px;color:var(--soft);transition:color .6s}.filters [aria-pressed=true] .ic{color:var(--bord)}
@@ -126,14 +125,11 @@ footer{background:var(--choc);color:#cdbfa9;font-size:14px;border-top:1px solid 
 .f{position:relative}.f>.ic{position:absolute;left:0;top:41px;width:22px;height:22px;color:var(--gold);pointer-events:none}.f:has(>.ic) input{padding-left:36px}
 .opt label{grid-template-columns:auto 1fr;align-items:center;gap:13px}.opt label>span:last-child{display:grid}.opt .ic{width:34px;height:34px;color:var(--gold)}
 .swatch{width:32px;height:32px;border-radius:50%;background:radial-gradient(circle at 34% 28%,rgb(255 255 255/.34),transparent 46%),var(--c);border:1px solid var(--gold)}
-.opt label:has(:checked) .ic>*,.filters [aria-pressed=true] .ic>*{animation:ink 1.100s var(--slow)}@keyframes ink{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
 .opt label:has(:checked) .swatch{animation:pour .8s var(--ease)}@keyframes pour{from{transform:scale(.55)}}
-@media(hover:hover){.btn:hover .ic>*,.filters button:hover .ic>*{animation:ink 1.100s var(--slow)}}
 
 /* ---------- Движение ---------- */
 /* первый экран: пыль и очередь появления после открытия дверей */
 .js .hero h1,.js .slogan,.js .hero-act{animation:come 1.600s .9s var(--ease) both}.js .hero-act{animation-delay:1.300s}.intro:not(.parting) .hero h1,.intro:not(.parting) .slogan,.intro:not(.parting) .hero-act{animation-play-state:paused}@keyframes come{from{opacity:0;translate:0 12px}}
-.logo path{stroke-dasharray:1}
 nav a[aria-current]{background-size:100% 1px}
 /* кнопки: по нажатию подаются, при наведении по ним проходит отсвет */
 .btn{position:relative;overflow:hidden;transition:background-color .7s var(--ease),color .7s var(--ease),border-color .7s,scale .35s var(--ease)}.btn:active{scale:.98}
@@ -149,7 +145,6 @@ nav a[aria-current]{background-size:100% 1px}
 [data-vt=filter] .item{view-transition-name:var(--vt)}[data-vt=filter] .site{view-transition-name:site}[data-vt=filter] .float{view-transition-name:float}
 ::view-transition-group(*){animation-duration:.75s;animation-timing-function:cubic-bezier(.22,.61,.2,1)}::view-transition-old(root),::view-transition-new(root){animation-duration:.55s}
 [data-vt=photo] dialog{transition:none}
-@media(prefers-reduced-motion:reduce){.js .ic{opacity:1}.js .ic>*,.js .ic g>*{stroke-dashoffset:0}}
 
 /* ---------- Телефон ---------- */
 .f input{scroll-margin-top:320px;scroll-margin-bottom:40px}.card .f input{scroll-margin-top:120px}

@@ -17,43 +17,43 @@
 <link rel="preload" as="image" type="image/webp" href="img/hero.webp" fetchpriority="high">
 <link rel="preload" as="image" type="image/webp" href="img/logo-crown.webp">
 <link rel="preload" as="font" type="font/woff2" href="fonts/korolevskiy-cyrillic.woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?18">
+<link rel="stylesheet" href="styles.css?19">
 <!-- Версия у всех модулей одна: старые файлы из кэша не смешаются с новыми -->
 <script type="importmap">
 {
  "imports": {
-  "./js/core.js": "./js/core.js?18",
-  "./js/dom.js": "./js/dom.js?18",
-  "./js/store.js": "./js/store.js?18",
-  "./js/icons.js": "./js/icons.js?18",
-  "./js/motion.js": "./js/motion.js?18",
-  "./js/nav.js": "./js/nav.js?18",
-  "./js/catalog.js": "./js/catalog.js?18",
-  "./js/builder.js": "./js/builder.js?18",
-  "./js/order.js": "./js/order.js?18",
-  "./js/gallery.js": "./js/gallery.js?18",
-  "./js/carousel.js": "./js/carousel.js?18",
-  "./js/fields.js": "./js/fields.js?18",
-  "./js/cart.js": "./js/cart.js?18",
-  "./js/sections.js": "./js/sections.js?18"
+  "./js/core.js": "./js/core.js?19",
+  "./js/dom.js": "./js/dom.js?19",
+  "./js/store.js": "./js/store.js?19",
+  "./js/icons.js": "./js/icons.js?19",
+  "./js/motion.js": "./js/motion.js?19",
+  "./js/nav.js": "./js/nav.js?19",
+  "./js/catalog.js": "./js/catalog.js?19",
+  "./js/builder.js": "./js/builder.js?19",
+  "./js/order.js": "./js/order.js?19",
+  "./js/gallery.js": "./js/gallery.js?19",
+  "./js/carousel.js": "./js/carousel.js?19",
+  "./js/fields.js": "./js/fields.js?19",
+  "./js/cart.js": "./js/cart.js?19",
+  "./js/sections.js": "./js/sections.js?19"
  }
 }
 </script>
-<link rel="modulepreload" href="js/main.js?18">
-<link rel="modulepreload" href="js/core.js?18">
-<link rel="modulepreload" href="js/dom.js?18">
-<link rel="modulepreload" href="js/store.js?18">
-<link rel="modulepreload" href="js/icons.js?18">
-<link rel="modulepreload" href="js/motion.js?18">
-<link rel="modulepreload" href="js/nav.js?18">
-<link rel="modulepreload" href="js/catalog.js?18">
-<link rel="modulepreload" href="js/builder.js?18">
-<link rel="modulepreload" href="js/order.js?18">
-<link rel="modulepreload" href="js/gallery.js?18">
-<link rel="modulepreload" href="js/carousel.js?18">
-<link rel="modulepreload" href="js/fields.js?18">
-<link rel="modulepreload" href="js/cart.js?18">
-<link rel="modulepreload" href="js/sections.js?18">
+<link rel="modulepreload" href="js/main.js?19">
+<link rel="modulepreload" href="js/core.js?19">
+<link rel="modulepreload" href="js/dom.js?19">
+<link rel="modulepreload" href="js/store.js?19">
+<link rel="modulepreload" href="js/icons.js?19">
+<link rel="modulepreload" href="js/motion.js?19">
+<link rel="modulepreload" href="js/nav.js?19">
+<link rel="modulepreload" href="js/catalog.js?19">
+<link rel="modulepreload" href="js/builder.js?19">
+<link rel="modulepreload" href="js/order.js?19">
+<link rel="modulepreload" href="js/gallery.js?19">
+<link rel="modulepreload" href="js/carousel.js?19">
+<link rel="modulepreload" href="js/fields.js?19">
+<link rel="modulepreload" href="js/cart.js?19">
+<link rel="modulepreload" href="js/sections.js?19">
 <script>
 // Открытие дворца: один раз за визит и только если человек не просил убрать анимацию
 (h => { h.classList.add("js"); try { if (!sessionStorage.palace && !matchMedia("(prefers-reduced-motion:reduce)").matches && !location.hash && !location.search.includes("cake=")) h.classList.add("intro"); sessionStorage.palace = 1; } catch {} })(document.documentElement);
@@ -230,6 +230,6 @@
 <noscript><style>.catalog,.builder,.gallery{display:none}</style></noscript>
 <script src="config.js"></script>
 <!-- Если скрипт не загрузится, страница останется видимой без анимаций -->
-<script type="module" src="js/main.js?18" onerror="document.documentElement.classList.remove('js')"></script>
+<script type="module" src="js/main.js?19" onerror="document.documentElement.classList.remove('js')"></script>
 </body>
 </html>
