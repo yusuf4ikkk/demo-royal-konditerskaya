@@ -1,10 +1,9 @@
 import { initBuilder, renderBuilder, startFrom } from "./builder.js";
 import { initCart, renderCart, toast } from "./cart.js";
 import { initCatalog, renderCatalog, renderSpecial } from "./catalog.js";
-import { $ } from "./dom.js";
 import { initGallery, renderGallery } from "./gallery.js";
 import { hydrateIcons } from "./icons.js";
-import { followScroll, goldDust, watch } from "./motion.js";
+import { followScroll, watch } from "./motion.js";
 import { initNav } from "./nav.js";
 import { initOrders } from "./order.js";
 import { renderAbout, renderContacts, renderReviews, wireWhatsApp } from "./sections.js";
@@ -18,7 +17,6 @@ initOrders();
 initCart();
 initGallery();
 followScroll();
-goldDust($("#dust"));
 watch();
 
 loadSite(() => {

@@ -11,7 +11,7 @@ export function renderGallery() {
   const { gallery } = store.data;
   $("#gallery").hidden = !gallery.length;
   const strips = '<i class="strip"><b></b></i>'.repeat(STRIPS);
-  $("#ring").innerHTML = gallery.map((g, i) => `<button type="button" class="cake-card" aria-label="Открыть фото: ${esc(g.caption || i + 1)}">${strips}<span class="face"><img src="${esc(g.photo)}" alt="" loading="lazy" draggable="false"><i class="glint"></i>${icon("zoom", "on")}</span></button><i class="cast"></i>`).join("");
+  $("#ring").innerHTML = gallery.map((g, i) => `<button type="button" class="cake-card" aria-label="Открыть фото: ${esc(g.caption || i + 1)}">${strips}<span class="face"><img src="${esc(g.photo)}" alt="" loading="lazy" draggable="false">${icon("zoom", "on")}</span></button><i class="cast"></i>`).join("");
   $$(".cake-card").forEach((card, i) => card.style.setProperty("--photo", `url(${JSON.stringify(new URL(gallery[i].photo, document.baseURI).href)})`));
   $("#reel").innerHTML = gallery.map(g => `<figure><img src="${esc(g.photo)}" alt="${esc(g.caption)}" loading="lazy"><figcaption>${esc(g.caption)}</figcaption></figure>`).join("");
   carousel.refresh();

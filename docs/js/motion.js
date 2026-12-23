@@ -12,23 +12,6 @@ const eye = new IntersectionObserver(entries => {
   }
 }, { threshold: .12, rootMargin: "0px 0px -6% 0px" });
 
-/** Заголовок загорается буква за буквой; для читалок он остаётся одной фразой. */
-function split(h) {
-  if (h.dataset.split || isCalm()) return;
-  const text = h.textContent;
-  let i = 0;
-  h.dataset.split = 1;
-  h.setAttribute("aria-label", text.replace(/\s+/g, " "));
-  h.replaceChildren(...text.split(/( |\u00a0)/).map(word => {
-    if (!word.trim()) return document.createTextNode(word);
-    const w = document.createElement("span");
-    w.className = "w";
-    w.setAttribute("aria-hidden", "true");
-    w.append(...[...word].map(ch => { const s = document.createElement("span"); s.textContent = ch; s.style.setProperty("--i", i++); return s; }));
-    return w;
-  }));
-}
-
 // Фото, которые сейчас на экране: только их двигаем вслед за прокруткой
 const drifting = new Set();
 const driftEye = new IntersectionObserver(es => es.forEach(e => drifting[e.isIntersecting ? "add" : "delete"](e.target)), { rootMargin: "10% 0px" });
@@ -38,20 +21,17 @@ function drift(vh) {
 }
 
 export function watch(root = document) {
-  root.querySelectorAll("h1,h2").forEach(split);
-  root.querySelectorAll(".rule,.hr,.dev,.ic,h1,h2,.rise").forEach(x => x.classList.contains("on") || eye.observe(x));
+  root.querySelectorAll(".hr,.dev,.ic").forEach(x => x.classList.contains("on") || eye.observe(x));
   root.querySelectorAll(".drift").forEach(x => driftEye.observe(x));
 }
 
 /* ---------- Движение, привязанное к прокрутке ---------- */
 export function followScroll() {
-  const bar = $(".site"), hero = $(".hero"), heroImg = $(".hero img"), road = $(".road");
+  const hero = $(".hero"), heroImg = $(".hero img"), road = $(".road");
   let queued = false;
   const frame = () => {
     queued = false;
-    const y = scrollY, vh = innerHeight, max = document.documentElement.scrollHeight - vh;
-    bar.style.setProperty("--read", max > 0 ? (y / max).toFixed(4) : 0);
-    bar.classList.toggle("solid", y > 24);
+    const y = scrollY, vh = innerHeight;
     if (isCalm()) return;
     if (y < hero.offsetHeight) heroImg.style.translate = `0 ${(y * .12).toFixed(1)}px`;
     drift(vh);
@@ -66,42 +46,6 @@ export function followScroll() {
   addEventListener("scroll", queue, { passive: true });
   addEventListener("resize", queue);
   frame();
-}
-
-/* ---------- Золотая пыль на первом экране ---------- */
-export function goldDust(canvas) {
-  if (isCalm()) return;
-  const ctx = canvas.getContext("2d"), scale = Math.min(devicePixelRatio, 1.5);
-  let w, h, specks = [], raf = 0, visible = false, last = 0;
-  const speck = anywhere => ({
-    x: Math.random() * w, y: anywhere ? Math.random() * h : h + 8, r: .5 + Math.random() * 1.3,
-    v: 5 + Math.random() * 13, sway: Math.random() * 6.28, blink: .5 + Math.random() * 1.2,
-  });
-  const fit = () => {
-    w = canvas.clientWidth; h = canvas.clientHeight;
-    canvas.width = w * scale; canvas.height = h * scale;
-    specks = Array.from({ length: Math.min(54, Math.round(w / 15)) }, () => speck(true));
-  };
-  const draw = t => {
-    const dt = Math.min(.05, (t - last) / 1000);
-    last = t;
-    ctx.setTransform(scale, 0, 0, scale, 0, 0);
-    ctx.clearRect(0, 0, w, h);
-    ctx.fillStyle = "#e2c98f";
-    specks.forEach((s, i) => {
-      s.y -= s.v * dt;
-      if (s.y < -8) specks[i] = speck(false);
-      ctx.globalAlpha = (.12 + .5 * (.5 + .5 * Math.sin(t / 1000 * s.blink + s.sway)) ** 3) * Math.min(1, s.y / (h * .3));
-      ctx.beginPath();
-      ctx.arc(s.x + Math.sin(t / 2600 + s.sway) * 14, s.y, s.r, 0, 6.29);
-      ctx.fill();
-    });
-    raf = requestAnimationFrame(draw);
-  };
-  const toggle = () => { cancelAnimationFrame(raf); if (visible && !document.hidden) raf = requestAnimationFrame(t => { last = t; draw(t); }); };
-  new ResizeObserver(fit).observe(canvas);
-  new IntersectionObserver(([e]) => { visible = e.isIntersecting; toggle(); }).observe(canvas);
-  document.addEventListener("visibilitychange", toggle);
 }
 
 /* ---------- Ответ на действие ---------- */

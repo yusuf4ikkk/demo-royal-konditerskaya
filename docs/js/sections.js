@@ -5,7 +5,7 @@ import { store, wa } from "./store.js";
 
 export function renderAbout() {
   const a = store.data.about;
-  $("#story").innerHTML = a.text.split(/\n\s*\n/).filter(Boolean).map(p => `<p class="rise">${esc(p)}</p>`).join("");
+  $("#story").innerHTML = a.text.split(/\n\s*\n/).filter(Boolean).map(p => `<p>${esc(p)}</p>`).join("");
   if (a.kitchenPhoto) $("#kitchen").src = a.kitchenPhoto;
   $("#baker")?.remove();
   if (a.bakerPhoto) $("#people").insertAdjacentHTML("afterbegin", `<figure id="baker" class="dev"><img src="${esc(a.bakerPhoto)}" alt="${esc(a.baker || "Кондитер")}" loading="lazy">${a.baker ? `<figcaption>${esc(a.baker)}</figcaption>` : ""}</figure>`);
@@ -16,12 +16,12 @@ const review = r => `<figure class="rv">${r.cake ? `<div class="dev"><img src="$
 export function renderReviews() {
   const list = store.data.reviews;
   $("#rev").innerHTML = list.length ? `<div class="revs">${list.map(review).join("")}</div>`
-    : `<div class="ask"><p class="rise">Мы только открываем эту страницу. Если вы уже пробовали наш торт, расскажите о нём и пришлите фото.</p><a class="btn" data-wa="Здравствуйте! Хочу оставить отзыв о торте." target="_blank" rel="noopener">${icon("chat")}Оставить отзыв в WhatsApp</a></div>`;
+    : `<div class="ask"><p>Отзывов пока нет, сайт новый. Если вы уже брали у нас торт, напишите пару слов, и мы поставим их сюда.</p><a class="btn" data-wa="Здравствуйте! Хочу оставить отзыв о торте." target="_blank" rel="noopener">${icon("chat")}Оставить отзыв в WhatsApp</a></div>`;
 }
 
 export function renderContacts() {
   const c = store.data.contacts, now = openNow(c.hours);
-  const badge = now ? `<small class="open${now.open ? " yes" : ""}">${now.open ? `Сейчас открыто до ${esc(now.to)}` : `Сейчас закрыто, откроемся в ${esc(now.from)}`}</small>` : "";
+  const badge = now ? `<small class="hours-now${now.open ? " yes" : ""}">${now.open ? `Сейчас открыто до ${esc(now.to)}` : `Сейчас закрыто, откроемся в ${esc(now.from)}`}</small>` : "";
   const tel = c.phone.replace(/[^\d+]/g, "");
   $("#delivery").textContent = c.delivery;
   $("#cinfo").innerHTML = [

@@ -1,15 +1,32 @@
 import { $, $$ } from "./dom.js";
 
+const root = document.documentElement;
+export const showHeader = () => root.classList.remove("head-off");
+
+/** Островок прячется, когда листают вниз, и возвращается, как только потянули вверх. */
+function hideOnScroll(closeMenu) {
+  let last = scrollY, travel = 0;
+  addEventListener("scroll", () => {
+    // Резиновая прокрутка iPhone выходит за края страницы: такие скачки не считаем
+    const y = Math.max(0, Math.min(scrollY, root.scrollHeight - innerHeight)), dy = y - last;
+    last = y;
+    travel = Math.sign(dy) === Math.sign(travel) ? travel + dy : dy;
+    if (y < 90 || travel < -10) showHeader();
+    else if (travel > 14) { root.classList.add("head-off"); closeMenu(); }
+  }, { passive: true });
+  $(".site").addEventListener("focusin", showHeader);
+}
+
 export function initNav() {
   const nav = $("#nav"), burger = $("#burger"), links = $$("a", nav);
-  links.forEach((a, i) => a.style.setProperty("--i", i));
   const toggle = open => {
     nav.classList.toggle("open", open);
     burger.setAttribute("aria-expanded", open);
-    document.documentElement.style.overflowY = open ? "hidden" : "";
   };
   burger.addEventListener("click", () => toggle(!nav.classList.contains("open")));
   nav.addEventListener("click", e => { if (e.target.closest("a")) toggle(false); });
+  addEventListener("click", e => { if (nav.classList.contains("open") && !e.target.closest(".site")) toggle(false); });
+  hideOnScroll(() => { if (nav.classList.contains("open")) toggle(false); });
   addEventListener("keydown", e => {
     if (e.key === "Escape" && nav.classList.contains("open")) { toggle(false); burger.focus(); }
   });

@@ -2,6 +2,7 @@ import { GROUPS, cartLines, cartTotal, esc, resolveCart, som } from "./core.js";
 import { choice } from "./builder.js";
 import { $, $$, isCalm, remember, recall } from "./dom.js";
 import { icon } from "./icons.js";
+import { showHeader } from "./nav.js";
 import { send } from "./order.js";
 import { store } from "./store.js";
 
@@ -27,6 +28,7 @@ function add(item, picture) {
   if (!old && items.length >= MAX) return toast("В корзине уже 20 разных тортов, напишите нам в WhatsApp");
   if (old) old.qty = Math.min(MAX, old.qty + 1); else items.push(item);
   changed();
+  showHeader();
   fly(picture);
   toast("Торт в корзине", { label: "Открыть", run: openCart });
 }
@@ -35,12 +37,12 @@ function add(item, picture) {
 function fly(img) {
   const to = $("#cartOpen");
   if (!img || isCalm() || !img.animate) return;
-  const a = img.getBoundingClientRect(), b = to.getBoundingClientRect(), ghost = img.cloneNode();
+  const a = img.getBoundingClientRect(), b = to.getBoundingClientRect(), bar = $(".site"), ghost = img.cloneNode();
   ghost.removeAttribute("id");
   ghost.className = "flying";
   Object.assign(ghost.style, { left: `${a.left}px`, top: `${a.top}px`, width: `${a.width}px`, height: `${a.height}px`, translate: "none" });
   document.body.append(ghost);
-  const x = b.left + b.width / 2 - a.left - a.width / 2, y = b.top + b.height / 2 - a.top - a.height / 2;
+  const x = b.left + b.width / 2 - a.left - a.width / 2, y = bar.offsetTop + bar.offsetHeight / 2 - a.top - a.height / 2;
   ghost.animate([
     { transform: "none", opacity: 1, borderRadius: "0" },
     { transform: `translate(${x * .5}px,${y * .5 - 60}px) scale(.45)`, opacity: 1, borderRadius: "50%", offset: .55 },
