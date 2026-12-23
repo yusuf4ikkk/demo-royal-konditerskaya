@@ -136,6 +136,7 @@ class Command(BaseCommand):
         s = SiteSettings.load()
         s.about = ABOUT
         s.week_cake = Cake.objects.get(name="Чёрный принц")
+        s.week_preset = "stock-week.webp"
         s.week_text = "Шоколадные коржи, воздушный крем и целая гора шоколадной стружки."
         s.phone, s.whatsapp = "+996 506 02 70 01", "+996552373735"  # WhatsApp пока разработчика: заказы на демо пробные
         s.address, s.map_query, s.hours = ("пр. Т. Байзакова, 189А", "проспект Тумонбая Байзакова 189а, Манас, Кыргызстан",

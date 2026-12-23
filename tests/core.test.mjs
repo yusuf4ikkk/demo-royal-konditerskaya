@@ -98,7 +98,7 @@ test("календарь начинается с понедельника", () =
 
 test("все картинки из разметки и каталога лежат на месте", async () => {
   const html = await readFile(new URL("../docs/index.html", import.meta.url), "utf8");
-  const used = [...html.matchAll(/(?:src|href)="(img\/[^"]+)"/g)].map(m => m[1]).concat([...site.cakes, ...site.gallery, ...site.about.photos].map(x => x.photo), site.reviews.map(r => r.cake).filter(Boolean));
+  const used = [...html.matchAll(/(?:src|href)="(img\/[^"]+)"/g)].map(m => m[1]).concat([...site.cakes, ...site.gallery, ...site.about.photos].map(x => x.photo), site.week?.photo || [], site.reviews.map(r => r.cake).filter(Boolean));
   for (const f of new Set(used)) assert.ok((await readFile(new URL(`../docs/${f}`, import.meta.url))).length > 500, f);
   assert.ok(!site.gallery.some(g => html.includes(`src="${g.photo}"`) && /logo/.test(g.photo)));
 });

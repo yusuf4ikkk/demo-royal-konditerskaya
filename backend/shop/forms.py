@@ -71,15 +71,17 @@ class ReviewForm(PhotoForm):
         labels = {"photo": "Фото торта"}
 
 
-class PromoForm(forms.ModelForm):
+class PromoForm(PhotoForm):
     class Meta:
         model = SiteSettings
-        fields = ["week_on", "week_cake", "week_text", "promo_on", "promo_title", "promo_text"]
+        fields = ["week_on", "week_cake", "week_photo", "week_text", "promo_on", "promo_title", "promo_text"]
 
     def clean(self):
         d = super().clean()
         if d.get("week_on") and not d.get("week_cake"):
             self.add_error("week_cake", "Выберите торт недели")
+        if "week_cake" in self.changed_data:
+            self.instance.week_preset = ""  # стартовое фото подходит только стартовому торту
         if d.get("promo_on") and not d.get("promo_title"):
             self.add_error("promo_title", "Напишите название акции")
         return d

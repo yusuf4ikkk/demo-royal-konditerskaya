@@ -116,6 +116,9 @@ class SiteSettings(models.Model):
     # Торт недели и акция
     week_on = models.BooleanField("Показывать «Торт недели»", default=True)
     week_cake = models.ForeignKey(Cake, models.SET_NULL, null=True, blank=True, verbose_name="Какой торт")
+    week_photo = models.ImageField("Большое фото для «Торта недели»", upload_to="week", blank=True,
+                                   help_text="Без него покажем фото торта из каталога. Поменяли торт недели, поменяйте и фото")
+    week_preset = models.CharField(max_length=80, blank=True, editable=False)
     week_text = models.CharField("Почему его стоит попробовать", max_length=200, blank=True)
     promo_on = models.BooleanField("Показывать акцию", default=False)
     promo_title = models.CharField("Название акции", max_length=80, blank=True)

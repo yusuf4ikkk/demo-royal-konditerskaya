@@ -136,7 +136,12 @@ class ShopTests(TestCase):
 
     def test_week_cake_switch_and_contacts(self):
         self.login()
-        self.assertIsNotNone(self.site()["week"])
+        self.assertTrue(self.site()["week"]["sample"])
+        other = {"week_on": "on", "week_cake": Cake.objects.get(name="Зебра").id}
+        self.client.post("/admin/more/promo/", other)
+        self.assertEqual(self.site()["week"]["photo"], "")
+        self.client.post("/admin/more/promo/", {**other, "week_photo": png()})
+        self.assertIn("/media/week/", self.site()["week"]["photo"])
         self.client.post("/admin/more/promo/", {"promo_on": "on", "promo_title": "Скидка", "promo_text": "До пятницы"})
         d = self.site()
         self.assertIsNone(d["week"])

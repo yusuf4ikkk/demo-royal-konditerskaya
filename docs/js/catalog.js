@@ -45,7 +45,7 @@ export function renderCatalog() {
 export function renderSpecial() {
   const { week, promo, cakes } = store.data, w = week && cakes.find(c => c.id === week.cake), box = $("#special");
   box.innerHTML = (promo ? `<div class="promo">${icon("gift")}<div><b>${esc(promo.title)}</b>${esc(promo.text)}</div></div>` : "")
-    + (w ? `<div class="week"><div class="dev drift"><img src="${esc(w.photo)}" alt="${esc(w.name)}" width="900" height="1125" loading="lazy"></div><div>
+    + (w ? `<div class="week"><div class="dev drift"><img src="${esc(week.photo || w.photo)}" alt="${esc(w.name)}" width="1200" height="1200" loading="lazy">${week.sample || !week.photo && w.sample ? "<small class=\"sample\">пример</small>" : ""}</div><div>
     <p class="kind">Торт недели</p><h2>${esc(w.name)}</h2><p>${esc(week.text || w.filling)}</p><p class="num">${som(w.price)} сом за ${esc(w.weight)}</p>
     <a class="btn ghost" href="${esc(wa(orderText(w)))}" target="_blank" rel="noopener">${icon("chat")}Заказать в WhatsApp</a></div></div>` : "");
   box.hidden = !box.innerHTML;

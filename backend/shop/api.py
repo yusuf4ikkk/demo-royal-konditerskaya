@@ -64,7 +64,9 @@ def site_data(url=lambda u: u):
                      "rating": r.rating, "date": str(r.date or ""), "client": img(r.client_photo),
                      "cake": src(r) if r.src else "", "source": r.source}
                     for r in Review.objects.filter(visible=True)],
-        "week": {"cake": week, "text": s.week_text} if week else None,
+        "week": {"cake": week, "text": s.week_text,
+                 "photo": img(s.week_photo) or (f"img/{s.week_preset}" if s.week_preset else ""),
+                 "sample": bool(s.week_preset) and not s.week_photo} if week else None,
         "promo": {"title": s.promo_title, "text": s.promo_text} if s.promo_on and s.promo_title else None,
         "contacts": {"phone": s.phone, "whatsapp": wa_digits(s.whatsapp), "points": points,
                      "delivery": s.delivery, "deliveryInfo": s.delivery_info, "payment": s.payment},
