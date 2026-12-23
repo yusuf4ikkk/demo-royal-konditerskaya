@@ -91,16 +91,13 @@ dialog{border:0;padding:0;margin:0;max-width:none;max-height:none;width:100vw;he
 .people figure:first-child:nth-last-child(odd){grid-column:1/-1}.people figure:first-child:nth-last-child(odd) .dev{aspect-ratio:5/4}.people figure:first-child:nth-last-child(odd) img{object-position:50% 72%}
 
 /* отзывы */
-.reviews .in{padding-top:0}.revs{display:grid;gap:44px;margin-bottom:64px}@media(min-width:860px){.revs{grid-template-columns:repeat(3,1fr);gap:44px clamp(28px,3.500vw,60px)}}
-.rv{margin:0;display:grid;gap:22px;align-content:start}.rv .dev{border-radius:50% 50% 0 0/40% 40% 0 0;width:min(100%,220px)}.rv .dev img{width:100%;aspect-ratio:4/5;object-fit:cover}.rv blockquote{margin:0;font:300 17px/1.750 Manrope,sans-serif;white-space:pre-line;overflow-wrap:anywhere}.rv figcaption{display:flex;gap:14px;margin-top:16px;font-size:14px;line-height:1.6;color:var(--soft)}.rv figcaption span{display:grid;justify-items:start}.rv figcaption a{color:var(--bord);padding:6px 0;text-underline-offset:4px}.rv figcaption img{width:52px;height:52px;border-radius:50%;object-fit:cover}
-@media(min-width:480px) and (max-width:859px){.rv:has(.dev){grid-template-columns:180px 1fr;align-items:center}}
+.reviews .in{padding-top:0}
 
 /* контакты */
 .contacts{background:var(--choc);color:var(--ivory)}.contacts .in{display:grid;gap:84px}.info dl{margin:34px 0 38px}.info dl div{padding:16px 0}.info dt{font-size:13px;color:var(--gold)}.info dd{margin:0;letter-spacing:.02em;font:400 27px/1.250 var(--big)}.info dd a{text-decoration:none}
 .map{margin-top:46px;height:300px;border:1px solid var(--hair)}.map iframe{border:0;width:100%;height:100%;display:block;filter:grayscale(1) sepia(.35) brightness(.86)}
 .card{border:1px solid var(--hair);padding:clamp(34px,5vw,64px) clamp(22px,4.500vw,60px);display:grid;gap:26px;align-content:start}.card h3{font-size:42px}
 @media(min-width:900px){.contacts .in{grid-template-columns:1fr 1fr;gap:clamp(56px,8vw,130px)}}
-footer{background:var(--choc);color:#cdbfa9;font-size:14px;border-top:1px solid var(--hair);text-align:center}footer .in{padding-block:44px 104px;display:grid;gap:8px;justify-items:center}footer a{padding:10px 0}
 .float{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:15;width:58px;height:58px;border-radius:50%;background:var(--choc);border:1px solid var(--gold);color:var(--ivory);display:grid;place-items:center;transition:transform .9s var(--ease),opacity .9s}.float svg{width:28px;height:28px}.float.off{transform:translateY(90px);opacity:0;pointer-events:none}
 
 /* открытие дворца */
@@ -235,7 +232,6 @@ nav a[aria-current]{background-size:100% 1px}
 .pros{list-style:none;margin:0;padding:0;border-top:1px solid #d9c9ab}.pros li{display:grid;gap:4px 40px;padding:24px 0;border-bottom:1px solid #d9c9ab}.pros h3{font-size:clamp(32px,3.700vw,50px)}.pros p{color:var(--soft)}
 @media(min-width:860px){.about .in{grid-template-columns:1fr 1.150fr;align-items:start}.pros{grid-column:1/-1}.pros li{grid-template-columns:1fr 1.150fr;align-items:baseline;padding:28px 0}.pros li p{padding-left:clamp(28px,3.500vw,55px)}}
 .reviews .title{margin-bottom:24px}.ask{display:flex;flex-wrap:wrap;gap:26px 60px;align-items:center;justify-content:space-between}.ask p{font:300 clamp(17px,1.500vw,20px)/1.750 Manrope,sans-serif;max-width:34em}.ask .btn{color:var(--choc)}
-footer{text-align:left}footer .in{justify-items:start}
 .item .row{flex-wrap:wrap;gap:2px 10px}.item .row .num{flex:none}
 
 /* ---------- Первый экран: торт стоит между шапкой и кнопками на любом экране ---------- */
@@ -264,7 +260,7 @@ footer{text-align:left}footer .in{justify-items:start}
 @media(max-width:380px){.btns{flex-wrap:nowrap;gap:18px}.btns .btn{padding-inline:22px;white-space:nowrap}.btns .ghost{padding-inline:0}}
 
 /* логотип: оригинальные корона и надпись с вывески */
-.logo{gap:13px}.logo img{flex:none;height:auto}.logo img:first-child{width:56px}.logo img+img{width:134px;margin-top:3px}footer .logo{margin-bottom:8px}.site{padding-left:20px}
+.logo{gap:13px}.logo img{flex:none;height:auto}.logo img:first-child{width:56px}.logo img+img{width:134px;margin-top:3px}.site{padding-left:20px}
 @media(max-width:360px){.logo{gap:9px}.logo img:first-child{width:46px}.logo img+img{width:112px}}
 @media(max-width:340px){.btns{gap:14px}.btns .btn{padding-inline:16px;font-size:13px;letter-spacing:0}.btns .ghost{padding-inline:0}}
 
@@ -296,3 +292,25 @@ footer{text-align:left}footer .in{justify-items:start}
 .put{min-width:44px;min-height:44px}
 .sample{position:absolute;left:0;bottom:0;padding:5px 12px 5px 10px;background:var(--ivory);color:var(--soft);font-size:12px;line-height:1.4;border-radius:0 12px 0 0}
 .more[hidden]{display:none}
+
+/* ---------- Отзывы: карточки, на телефоне листаются вбок ---------- */
+.revs{list-style:none;margin:0 calc(var(--g)*-1);padding:4px var(--g) 18px;display:grid;grid-auto-flow:column;grid-auto-columns:min(82%,340px);gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--g);scrollbar-width:none}.revs::-webkit-scrollbar{display:none}
+@media(min-width:860px){.revs{margin:0;padding:0;grid-auto-flow:row;grid-template-columns:repeat(3,1fr);gap:20px;overflow:visible}}
+.rv{scroll-snap-align:start;display:flex;flex-direction:column;gap:16px;padding:24px;border-radius:24px;background:#fffdf8;border:1px solid #e6d9bf}
+.rv header{display:flex;align-items:center;gap:12px}.rv header img,.ava{width:46px;height:46px;flex:none;border-radius:50%;object-fit:cover}.ava{display:grid;place-items:center;background:var(--bord);color:var(--ivory);font:400 22px/1 var(--big)}.ava .ic{width:24px;height:24px}
+.rv header p,.rv footer p{line-height:1.45}.rv strong{display:block;font-weight:600;font-size:15px}.rv header span{font-size:13px;color:var(--soft)}
+.rv blockquote{margin:0;font:400 17px/1.65 Manrope,sans-serif;white-space:pre-line;overflow-wrap:anywhere}.rv .mix{margin:-14px 0 -8px}
+.rv footer{margin-top:auto;padding-top:16px;border-top:1px solid #e6d9bf;display:flex;align-items:center;gap:14px}.rv footer img{width:52px;height:60px;border-radius:12px;object-fit:cover}.rv footer span{display:block;font-weight:500;font-size:14px}.rv footer a{display:inline-block;padding:6px 0;font-size:13px;color:var(--bord);text-underline-offset:4px}
+.stars{display:flex;gap:3px;color:#d8c9a8}.stars i{display:flex}.stars .ic{width:20px;height:20px}.stars .yes{color:#b98a2f}.stars .yes .ic{fill:currentColor}
+.yours{background:var(--bord);border-color:var(--bord);color:var(--ivory);justify-content:center;align-items:flex-start}.yours h3{font-size:36px}
+
+/* ---------- Подвал ---------- */
+.site-foot{background:#120a07;color:#d8cbb6;border-top:1px solid var(--hair);font-size:15px;line-height:1.6}
+.site-foot .in{padding-block:clamp(52px,6vw,84px) 30px;display:grid;grid-template-columns:1fr 1fr;gap:42px 24px}.brand,.shops,.legal{grid-column:1/-1}
+.site-foot h3{font-size:25px;color:var(--ivory);margin-bottom:10px}.site-foot ul{list-style:none;margin:0;padding:0}.site-foot a{text-decoration:none}.site-foot li a,.legal a{display:inline-flex;align-items:center;min-height:44px}
+.site-foot nav{display:block}.site-foot nav a{padding:0;font-size:15px;font-weight:300;letter-spacing:0;background:none}
+.brand .logo{margin-bottom:18px}.brand>p{max-width:34ch}.social{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}.social a{display:inline-flex;align-items:center;gap:9px;min-height:46px;padding:8px 18px 8px 14px;border:1px solid var(--hair);border-radius:24px;color:var(--ivory)}.social .ic{color:var(--gold)}
+.shops li+li{margin-top:8px}.shops small{display:block;font-size:13px;opacity:.85;margin-top:-6px}.shops li:first-child a{font:400 28px/1.2 var(--big);letter-spacing:.02em;color:var(--ivory)}
+.legal{display:flex;flex-wrap:wrap;align-items:center;gap:4px 28px;padding-top:20px;border-top:1px solid rgb(198 166 100/.24);font-size:13px}.legal [data-demo]{flex-basis:100%;opacity:.85;max-width:90ch;padding-bottom:64px}
+@media(hover:hover){.site-foot li a:hover,.legal a:hover{text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:5px}.social a:hover{border-color:var(--gold);background:rgb(198 166 100/.1)}}
+@media(min-width:960px){.site-foot .in{grid-template-columns:1.500fr .8fr 1fr 1.400fr;gap:56px clamp(28px,4vw,64px)}.brand,.shops{grid-column:auto}.site-foot li a{min-height:36px}.shops small{margin-top:-2px}.legal [data-demo]{padding-bottom:0}}

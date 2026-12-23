@@ -61,6 +61,8 @@ export function initCatalog(onBuild) {
     row.scrollTo({ left: b.offsetLeft - (row.clientWidth - b.offsetWidth) / 2, behavior: "smooth" });
     transition(show, "filter");
   });
+  // Ссылки из подвала открывают каталог сразу на нужной категории
+  $$("[data-pick]").forEach(a => a.addEventListener("click", () => $(`#filters [data-cat="${a.dataset.pick}"]`)?.click()));
   $("#sort").addEventListener("change", () => transition(show, "filter"));
   $("#more").addEventListener("click", () => {
     expanded = true;

@@ -66,7 +66,8 @@ class GalleryForm(PhotoForm):
 class ReviewForm(PhotoForm):
     class Meta:
         model = Review
-        fields = ["name", "text", "source", "photo", "client_photo", "visible"]
+        fields = ["name", "about", "text", "original", "rating", "date", "source", "photo", "client_photo", "visible"]
+        widgets = {"date": forms.DateInput(attrs={"type": "date"}, format="%Y-%m-%d")}
         labels = {"photo": "Фото торта"}
 
 

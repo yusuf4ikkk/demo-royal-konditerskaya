@@ -153,8 +153,11 @@ class ShopTests(TestCase):
         self.assertEqual((len(d["contacts"]["points"]), len(d["about"]["photos"])), (2, 3))
         self.assertFalse({p["photo"] for p in d["about"]["photos"]} & {p["photo"] for p in d["gallery"]})
         self.login()
-        self.client.post("/admin/more/reviews/new/", {"name": "Айжан", "text": "Вкусно", "photo": png(200, 200), "visible": "on"})
-        self.assertIn("/media/photos/", self.site()["reviews"][0]["cake"])
+        self.client.post("/admin/more/reviews/new/", {"name": "Айжан", "text": "Вкусно", "rating": 5,
+                         "date": "2026-12-20", "photo": png(200, 200), "visible": "on"})
+        r = self.site()["reviews"][0]
+        self.assertIn("/media/photos/", r["cake"])
+        self.assertEqual((r["rating"], r["date"]), (5, "2026-12-20"))
         self.order(delivery="Доставка: Ленина, 5")
         self.assertContains(self.client.get(f"/admin/orders/{Order.objects.get().id}/"), "Доставка: Ленина, 5")
 

@@ -78,7 +78,12 @@ class GalleryPhoto(PhotoMixin):
 
 class Review(PhotoMixin):
     name = models.CharField("Имя клиента", max_length=60)
+    about = models.CharField("О чём отзыв", max_length=80, blank=True, help_text="Например: торт «Зебра»")
     text = models.TextField("Отзыв", max_length=600)
+    original = models.TextField("Оригинал на другом языке", max_length=600, blank=True, help_text="Если выше стоит перевод")
+    rating = models.PositiveSmallIntegerField("Оценка", choices=[(n, "★" * n) for n in range(5, 0, -1)], null=True, blank=True,
+                                              help_text="Только если клиент сам её поставил")
+    date = models.DateField("Дата отзыва", null=True, blank=True)
     client_photo = models.ImageField("Фото клиента", upload_to="reviews/%Y/%m", blank=True)
     source = models.URLField("Ссылка на отзыв", blank=True,
                              help_text="Instagram, 2ГИС: клиент сможет проверить, что отзыв настоящий")
@@ -86,7 +91,7 @@ class Review(PhotoMixin):
     created = models.DateTimeField(auto_now_add=True)
 
     class Meta:
-        ordering = ["-created"]
+        ordering = ["-created", "-id"]
 
 
 class SiteSettings(models.Model):

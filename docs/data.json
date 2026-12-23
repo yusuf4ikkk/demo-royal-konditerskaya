@@ -512,25 +512,59 @@
  ],
  "reviews": [
   {
-   "name": "О торте «Чёрный принц»",
+   "name": "Гость из Instagram",
+   "about": "Торт «Чёрный принц»",
    "text": "Самый вкусный торт 🎂 я абажаю",
+   "original": "",
+   "rating": null,
+   "date": "2026-10-09",
    "client": "",
    "cake": "img/real-prince-cut.webp",
    "source": "https://www.instagram.com/korolevskiy_kg/reel/DeRjGpTsxbF/"
   },
   {
-   "name": "О коржиках",
-   "text": "Менин балдарымдын сүйүктүү шириндиги 1жаштан 90жашка чейин жага турган.\n\nПеревод: любимая сладость моих детей, нравится от года до 90 лет.",
+   "name": "Гость из Instagram",
+   "about": "Коржики",
+   "text": "Любимая сладость моих детей, нравится от года до 90 лет.",
+   "original": "Менин балдарымдын сүйүктүү шириндиги 1жаштан 90жашка чейин жага турган.",
+   "rating": null,
+   "date": "2026-10-06",
    "client": "",
    "cake": "",
    "source": "https://www.instagram.com/korolevskiy_kg/reel/DeLcO2asGaJ/"
   },
   {
-   "name": "Об угощении на празднике женщин Джалал-Абадской области",
-   "text": "Ага демөөрчүлүк көрсөткөн \"Королевский Пир\" кондитердик ишканасына чексиз ыраазычылык!\n\nПеревод: безграничная благодарность кондитерской «Королевский пир», которая стала спонсором праздника.",
+   "name": "Гость из Instagram",
+   "about": "Угощение на областном празднике",
+   "text": "Безграничная благодарность кондитерской «Королевский пир», которая стала спонсором праздника!",
+   "original": "Ага демөөрчүлүк көрсөткөн \"Королевский Пир\" кондитердик ишканасына чексиз ыраазычылык!",
+   "rating": null,
+   "date": "2026-10-14",
    "client": "",
    "cake": "img/real-packs.webp",
    "source": "https://www.instagram.com/korolevskiy_kg/reel/DeeSsXrs9Bp/"
+  },
+  {
+   "name": "Гость из Instagram",
+   "about": "Колечки с творогом",
+   "text": "Ммм, здорово 🔥🔥🔥",
+   "original": "Ммм сонун🔥🔥🔥",
+   "rating": null,
+   "date": "2026-10-10",
+   "client": "",
+   "cake": "img/real-kolechki.webp",
+   "source": "https://www.instagram.com/korolevskiy_kg/reel/DeULQ_WMQ3s/"
+  },
+  {
+   "name": "Гость из Instagram",
+   "about": "Свежая выпечка",
+   "text": "Какие вкусняшки😍",
+   "original": "",
+   "rating": null,
+   "date": "2026-10-19",
+   "client": "",
+   "cake": "img/real-croissant.webp",
+   "source": "https://www.instagram.com/korolevskiy_kg/reel/DerQWbqMr8T/"
   }
  ],
  "week": {

@@ -60,7 +60,8 @@ def site_data(url=lambda u: u):
         "options": [{"id": o.id, "group": o.group, "key": o.key, "name": o.name,
                      "kg": float(o.kg or 0), "price": o.price} for o in BuilderOption.objects.filter(active=True)],
         "gallery": [{"photo": p["photo"], "caption": p["caption"]} for p in photos if not p["about"]],
-        "reviews": [{"name": r.name, "text": r.text, "client": img(r.client_photo),
+        "reviews": [{"name": r.name, "about": r.about, "text": r.text, "original": r.original,
+                     "rating": r.rating, "date": str(r.date or ""), "client": img(r.client_photo),
                      "cake": src(r) if r.src else "", "source": r.source}
                     for r in Review.objects.filter(visible=True)],
         "week": {"cake": week, "text": s.week_text} if week else None,

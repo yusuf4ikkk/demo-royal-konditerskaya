@@ -19,43 +19,43 @@
 <link rel="preload" as="image" type="image/webp" href="img/hero.webp" fetchpriority="high">
 <link rel="preload" as="image" type="image/webp" href="img/logo-crown.webp">
 <link rel="preload" as="font" type="font/woff2" href="fonts/korolevskiy-cyrillic.woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?22">
+<link rel="stylesheet" href="styles.css?23">
 <!-- Версия у всех модулей одна: старые файлы из кэша не смешаются с новыми -->
 <script type="importmap">
 {
  "imports": {
-  "./js/core.js": "./js/core.js?22",
-  "./js/dom.js": "./js/dom.js?22",
-  "./js/store.js": "./js/store.js?22",
-  "./js/icons.js": "./js/icons.js?22",
-  "./js/motion.js": "./js/motion.js?22",
-  "./js/nav.js": "./js/nav.js?22",
-  "./js/catalog.js": "./js/catalog.js?22",
-  "./js/builder.js": "./js/builder.js?22",
-  "./js/order.js": "./js/order.js?22",
-  "./js/gallery.js": "./js/gallery.js?22",
-  "./js/carousel.js": "./js/carousel.js?22",
-  "./js/fields.js": "./js/fields.js?22",
-  "./js/cart.js": "./js/cart.js?22",
-  "./js/sections.js": "./js/sections.js?22"
+  "./js/core.js": "./js/core.js?23",
+  "./js/dom.js": "./js/dom.js?23",
+  "./js/store.js": "./js/store.js?23",
+  "./js/icons.js": "./js/icons.js?23",
+  "./js/motion.js": "./js/motion.js?23",
+  "./js/nav.js": "./js/nav.js?23",
+  "./js/catalog.js": "./js/catalog.js?23",
+  "./js/builder.js": "./js/builder.js?23",
+  "./js/order.js": "./js/order.js?23",
+  "./js/gallery.js": "./js/gallery.js?23",
+  "./js/carousel.js": "./js/carousel.js?23",
+  "./js/fields.js": "./js/fields.js?23",
+  "./js/cart.js": "./js/cart.js?23",
+  "./js/sections.js": "./js/sections.js?23"
  }
 }
 </script>
-<link rel="modulepreload" href="js/main.js?22">
-<link rel="modulepreload" href="js/core.js?22">
-<link rel="modulepreload" href="js/dom.js?22">
-<link rel="modulepreload" href="js/store.js?22">
-<link rel="modulepreload" href="js/icons.js?22">
-<link rel="modulepreload" href="js/motion.js?22">
-<link rel="modulepreload" href="js/nav.js?22">
-<link rel="modulepreload" href="js/catalog.js?22">
-<link rel="modulepreload" href="js/builder.js?22">
-<link rel="modulepreload" href="js/order.js?22">
-<link rel="modulepreload" href="js/gallery.js?22">
-<link rel="modulepreload" href="js/carousel.js?22">
-<link rel="modulepreload" href="js/fields.js?22">
-<link rel="modulepreload" href="js/cart.js?22">
-<link rel="modulepreload" href="js/sections.js?22">
+<link rel="modulepreload" href="js/main.js?23">
+<link rel="modulepreload" href="js/core.js?23">
+<link rel="modulepreload" href="js/dom.js?23">
+<link rel="modulepreload" href="js/store.js?23">
+<link rel="modulepreload" href="js/icons.js?23">
+<link rel="modulepreload" href="js/motion.js?23">
+<link rel="modulepreload" href="js/nav.js?23">
+<link rel="modulepreload" href="js/catalog.js?23">
+<link rel="modulepreload" href="js/builder.js?23">
+<link rel="modulepreload" href="js/order.js?23">
+<link rel="modulepreload" href="js/gallery.js?23">
+<link rel="modulepreload" href="js/carousel.js?23">
+<link rel="modulepreload" href="js/fields.js?23">
+<link rel="modulepreload" href="js/cart.js?23">
+<link rel="modulepreload" href="js/sections.js?23">
 <script>
 // Открытие дворца: один раз за визит и только если человек не просил убрать анимацию
 (h => { h.classList.add("js"); try { if (!sessionStorage.palace && !matchMedia("(prefers-reduced-motion:reduce)").matches && !location.hash && !location.search.includes("cake=")) h.classList.add("intro"); sessionStorage.palace = 1; } catch {} })(document.documentElement);
@@ -182,12 +182,12 @@
 </section>
 
 <section class="reviews" id="reviews">
-  <div class="in"><div class="title"><h2>Отзывы</h2><p id="revNote" hidden>Настоящие комментарии из Instagram. По ссылке откроется сама публикация.</p></div><div id="rev"></div></div>
+  <div class="in"><div class="title"><h2>Отзывы</h2><p id="revNote" hidden>Комментарии из нашего Instagram, где 72 тысячи подписчиков. Каждый можно открыть и проверить.</p></div><div id="rev"></div></div>
 </section>
 
 <div class="road" aria-hidden="true"><i data-icon="truck"></i></div>
 
-<section class="getting" aria-labelledby="gettingTitle">
+<section class="getting" id="dostavka" aria-labelledby="gettingTitle">
   <div class="in"><h2 id="gettingTitle">Доставка и оплата</h2><ul id="getting"></ul></div>
 </section>
 
@@ -216,7 +216,16 @@
 </section>
 </main>
 
-<footer><div class="in"><p class="logo"><img src="img/logo-crown.webp" width="232" height="148" loading="lazy" alt=""><img src="img/logo-word.webp" loading="lazy" width="420" height="95" alt="Королевский"></p><p>Королевский пир, Манас. Десерты, достойные короны.</p><p data-demo="footer" hidden>Демо-версия: адреса, комментарии и фото без пометки настоящие. Цены, вес, торт на первом экране, картинки конструктора и фото с пометкой «пример» показаны для примера.</p><a href="admin/">Вход для кондитера</a></div><a class="float" data-wa="Здравствуйте! Хочу заказать торт." target="_blank" rel="noopener" aria-label="Написать в WhatsApp"><i data-icon="chat"></i></a></footer>
+<footer class="site-foot"><div class="in">
+  <div class="brand"><p class="logo"><img src="img/logo-crown.webp" width="232" height="148" loading="lazy" alt=""><img src="img/logo-word.webp" loading="lazy" width="420" height="95" alt="Королевский"></p>
+    <p>Торты, бенто, десерты и выпечка в Манасе. Уже пять лет.</p>
+    <p class="social"><a href="https://www.instagram.com/korolevskiy_kg/" target="_blank" rel="noopener"><i data-icon="instagram"></i>Instagram</a><a data-wa="Здравствуйте! Хочу заказать торт." target="_blank" rel="noopener"><i data-icon="chat"></i>WhatsApp</a></p></div>
+  <nav aria-labelledby="f1"><h3 id="f1">Каталог</h3><ul><li><a href="#catalog" data-pick="cake">Торты</a></li><li><a href="#catalog" data-pick="wedding">Свадебные</a></li><li><a href="#catalog" data-pick="party">Праздничные</a></li><li><a href="#catalog" data-pick="bento">Бенто</a></li><li><a href="#catalog" data-pick="dessert">Десерты</a></li><li><a href="#catalog" data-pick="bakery">Выпечка</a></li></ul></nav>
+  <nav aria-labelledby="f2"><h3 id="f2">Покупателям</h3><ul><li><a href="#builder">Собрать свой торт</a></li><li><a href="#dostavka">Доставка и оплата</a></li><li><a href="#gallery">Наши работы</a></li><li><a href="#reviews">Отзывы</a></li><li><a href="#about">О нас</a></li></ul></nav>
+  <section class="shops" aria-labelledby="f3"><h3 id="f3">Магазины</h3><ul id="fshops"></ul></section>
+  <div class="legal"><p>© 2026 Королевский пир, Манас</p><a href="admin/">Вход для кондитера</a><p data-demo="footer" hidden>Демо-версия: адреса, комментарии и фото без пометки настоящие. Цены, вес, торт на первом экране, картинки конструктора и фото с пометкой «пример» показаны для примера.</p></div>
+</div></footer>
+<a class="float" data-wa="Здравствуйте! Хочу заказать торт." target="_blank" rel="noopener" aria-label="Написать в WhatsApp"><i data-icon="chat"></i></a>
 
 
 <dialog id="box" aria-label="Фото"><div class="reel" id="reel"></div><button class="x" data-x autofocus aria-label="Закрыть"><i data-icon="close"></i></button><button class="ar l" data-go="-1" aria-label="Предыдущее фото"><i data-icon="left"></i></button><button class="ar r" data-go="1" aria-label="Следующее фото"><i data-icon="right"></i></button></dialog>
@@ -245,6 +254,6 @@
 <noscript><style>.catalog,.builder,.gallery{display:none}</style></noscript>
 <script src="config.js"></script>
 <!-- Если скрипт не загрузится, страница останется видимой без анимаций -->
-<script type="module" src="js/main.js?22" onerror="document.documentElement.classList.remove('js')"></script>
+<script type="module" src="js/main.js?23" onerror="document.documentElement.classList.remove('js')"></script>
 </body>
 </html>

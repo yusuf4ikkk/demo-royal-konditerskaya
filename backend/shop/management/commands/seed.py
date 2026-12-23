@@ -96,12 +96,16 @@ ABOUT = ("«Королевский пир» уже пять лет печёт т
 POST = "https://www.instagram.com/korolevskiy_kg/reel/"
 # Настоящие комментарии под публикациями кондитерской. Имена авторов не публикуем, есть ссылка на источник.
 REVIEWS = [
-    ("О торте «Чёрный принц»", "Самый вкусный торт 🎂 я абажаю", "prince-cut", "DeRjGpTsxbF/"),
-    ("О коржиках", "Менин балдарымдын сүйүктүү шириндиги 1жаштан 90жашка чейин жага турган.\n\n"
-     "Перевод: любимая сладость моих детей, нравится от года до 90 лет.", "", "DeLcO2asGaJ/"),
-    ("Об угощении на празднике женщин Джалал-Абадской области", "Ага демөөрчүлүк көрсөткөн \"Королевский Пир\" кондитердик "
-     "ишканасына чексиз ыраазычылык!\n\nПеревод: безграничная благодарность кондитерской «Королевский пир», "
-     "которая стала спонсором праздника.", "packs", "DeeSsXrs9Bp/"),
+    # о чём, русский текст, оригинал, дата публикации, фото, адрес публикации
+    ("Торт «Чёрный принц»", "Самый вкусный торт 🎂 я абажаю", "", "2026-10-09", "real-prince-cut", "DeRjGpTsxbF/"),
+    ("Коржики", "Любимая сладость моих детей, нравится от года до 90 лет.",
+     "Менин балдарымдын сүйүктүү шириндиги 1жаштан 90жашка чейин жага турган.", "2026-10-06", "", "DeLcO2asGaJ/"),
+    ("Угощение на областном празднике", "Безграничная благодарность кондитерской «Королевский пир», "
+     "которая стала спонсором праздника!",
+     "Ага демөөрчүлүк көрсөткөн \"Королевский Пир\" кондитердик ишканасына чексиз ыраазычылык!",
+     "2026-10-14", "real-packs", "DeeSsXrs9Bp/"),
+    ("Колечки с творогом", "Ммм, здорово 🔥🔥🔥", "Ммм сонун🔥🔥🔥", "2026-10-10", "real-kolechki", "DeULQ_WMQ3s/"),
+    ("Свежая выпечка", "Какие вкусняшки😍", "", "2026-10-19", "real-croissant", "DerQWbqMr8T/"),
 ]
 
 
@@ -126,8 +130,9 @@ class Command(BaseCommand):
         for about, rows in ((False, GALLERY), (True, ABOUT_PHOTOS)):
             for i, (img, caption) in enumerate(rows):
                 GalleryPhoto.objects.create(preset=f"real-{img}.webp", caption=caption, position=i, in_about=about)
-        for name, text, img, post in reversed(REVIEWS):
-            Review.objects.create(name=name, text=text, preset=f"real-{img}.webp" if img else "", source=POST + post)
+        for about, text, original, date, img, post in reversed(REVIEWS):
+            Review.objects.create(name="Гость из Instagram", about=about, text=text, original=original, date=date,
+                                  preset=f"{img}.webp" if img else "", source=POST + post)
         s = SiteSettings.load()
         s.about = ABOUT
         s.week_cake = Cake.objects.get(name="Чёрный принц")
