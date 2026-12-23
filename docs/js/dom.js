@@ -14,3 +14,7 @@ export async function transition(change, name) {
   await vt.finished.catch(() => {});
   if (root.dataset.vt === name) delete root.dataset.vt;
 }
+
+/** Память браузера. В приватном режиме её может не быть, сайт работает и без неё. */
+export const remember = (key, value) => { try { localStorage.setItem(`pir:${key}`, JSON.stringify(value)); } catch { /* нет доступа */ } };
+export const recall = (key, fallback) => { try { return JSON.parse(localStorage.getItem(`pir:${key}`)) ?? fallback; } catch { return fallback; } };

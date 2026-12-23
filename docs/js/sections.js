@@ -1,4 +1,4 @@
-import { esc } from "./core.js";
+import { esc, openNow } from "./core.js";
 import { $, $$ } from "./dom.js";
 import { icon } from "./icons.js";
 import { store, wa } from "./store.js";
@@ -20,12 +20,14 @@ export function renderReviews() {
 }
 
 export function renderContacts() {
-  const c = store.data.contacts, tel = c.phone.replace(/[^\d+]/g, "");
+  const c = store.data.contacts, now = openNow(c.hours);
+  const badge = now ? `<small class="open${now.open ? " yes" : ""}">${now.open ? `Сейчас открыто до ${esc(now.to)}` : `Сейчас закрыто, откроемся в ${esc(now.from)}`}</small>` : "";
+  const tel = c.phone.replace(/[^\d+]/g, "");
   $("#delivery").textContent = c.delivery;
   $("#cinfo").innerHTML = [
     ["pin", "Адрес", esc(c.address)],
     ["phone", "Телефон", c.phone && `<a href="tel:${esc(tel)}">${esc(c.phone)}</a>`],
-    ["clock", "Часы работы", esc(c.hours)],
+    ["clock", "Часы работы", c.hours && esc(c.hours) + badge],
   ].filter(r => r[2]).map(([ic, k, v]) => `<div>${icon(ic)}<dt>${k}</dt><dd>${v}</dd></div>`).join("");
   const src = `https://maps.google.com/maps?q=${encodeURIComponent(c.map)}&z=14&hl=ru&output=embed`, map = $("#map");
   if (map.dataset.src !== src) {

@@ -91,6 +91,36 @@ def builder_total(ids):
     return int(total)
 
 
+def cart_order(items):
+    """Корзина: названия и цены берём из базы. Возвращает (торты, детали, сумма) или None."""
+    if not isinstance(items, list) or not 1 <= len(items) <= 20:
+        return None
+    names, lines, total = [], [], 0
+    for item in items:
+        qty = item.get("qty") if isinstance(item, dict) else None
+        if type(qty) is not int or not 1 <= qty <= 20:
+            return None
+        if "options" in item:
+            price = builder_total(item["options"])
+            if price is None:
+                return None
+            opts = {o.group: o.name for o in BuilderOption.objects.filter(id__in=item["options"])}
+            name = f"Свой торт, {opts['size']}"
+            about = f"{opts['filling']}, крем {opts['cream']}, декор {opts['decor']}"
+            lettering = str(item.get("text") or "").replace("\x00", "").strip()[:24]
+            if lettering:
+                about += f", надпись «{lettering}»"
+        else:
+            cake = public_cakes().filter(id=item["id"]).first() if type(item.get("id")) is int else None
+            if not cake:
+                return None
+            name, about, price = cake.name, cake.weight, cake.price
+        names.append(f"{name} ×{qty}" if qty > 1 else name)
+        lines.append(f"{len(lines) + 1}. {name} ({about}), {qty} шт: {price * qty} сом")
+        total += price * qty
+    return ", ".join(names)[:120], "\n".join(lines)[:3000], total
+
+
 @csrf_exempt
 def create_order(request):
     if request.method == "OPTIONS":
@@ -133,13 +163,19 @@ def create_order(request):
         return fail("Слишком много заказов подряд, напишите нам в WhatsApp", 429)
 
     cake, total = text("cake", 120), None
-    if data.get("options"):
+    details = text("details", 600)
+    if "items" in data:
+        cart = cart_order(data["items"])
+        if not cart:
+            return fail("Один из тортов уже недоступен, обновите страницу")
+        cake, details, total = cart
+    elif data.get("options"):
         total = builder_total(data["options"])
     elif type(data.get("cake_id")) is int:
         found = public_cakes().filter(id=data["cake_id"]).first()
         if found:
             cake, total = found.name, found.price
     order = Order.objects.create(name=name, phone=phone, date=date, cake=cake, total=total,
-                                 details=text("details", 600), occasion=text("occasion", 60),
+                                 details=details, occasion=text("occasion", 60),
                                  budget=text("budget", 60))
     return cors(request, JsonResponse({"ok": True, "number": order.id}, status=201))

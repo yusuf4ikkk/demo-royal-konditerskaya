@@ -125,7 +125,7 @@ class Order(models.Model):
     phone = models.CharField("Телефон", max_length=30)
     date = models.DateField("Дата праздника")
     cake = models.CharField("Торт", max_length=120, blank=True)
-    details = models.TextField("Детали", max_length=600, blank=True)
+    details = models.TextField("Детали", max_length=3000, blank=True)
     occasion = models.CharField("Повод", max_length=60, blank=True)
     budget = models.CharField("Бюджет", max_length=60, blank=True)
     total = models.PositiveIntegerField("Сумма, сом", null=True, blank=True)

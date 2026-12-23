@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFile, readdir } from "node:fs/promises";
 import test from "node:test";
-import { cakePrice, esc, portions, ringPlace, ruDate, som, tomorrow, validateOrder, waLink, wrap } from "../docs/js/core.js";
+import { cakePrice, cartLines, cartTotal, esc, openNow, packCake, portions, resolveCart, ringPlace, ruDate, sizeForGuests, som, tomorrow, unpackCake, validateOrder, waLink, wrap } from "../docs/js/core.js";
 import { icon, iconNames } from "../docs/js/icons.js";
 
 const now = new Date(2026, 11, 31, 23, 30);
@@ -57,4 +57,33 @@ test("у всех модулей в index.html одна версия", async () 
   const files = (await readdir(new URL("../docs/js/", import.meta.url))).filter(f => f !== "main.js").sort();
   assert.deepEqual(Object.keys(imports).sort(), files.map(f => `./js/${f}`));
   assert.equal(new Set([...html.matchAll(/js\/\w+\.js\?(\d+)/g)].map(m => m[1])).size, 1);
+});
+
+const site = JSON.parse(await readFile(new URL("../docs/data.json", import.meta.url), "utf8"));
+const pickBy = keys => Object.fromEntries(["size", "filling", "cream", "decor"].map((g, i) => [g, site.options.find(o => o.group === g && (g === "size" ? o.kg === keys[i] : o.key === keys[i]))]));
+
+test("корзина считает свежие цены и пропускает исчезнувшие торты", () => {
+  const own = Object.values(pickBy([1, "honey", "cheese", "minimal"])).map(o => o.id), cake = site.cakes[0];
+  const rows = resolveCart([{ id: cake.id, qty: 2 }, { id: 9999, qty: 1 }, { options: own, text: "Ура", qty: 1 }, null], site);
+  assert.deepEqual(rows.map(r => r.at), [0, 2]);
+  assert.equal(cartTotal(rows), cake.price * 2 + 1150);
+  assert.match(cartLines(rows)[1], /^2\. Свой торт, 1 кг \(медовик, .*надпись «Ура»\), 1 шт/);
+});
+
+test("вес подбирается по гостям", () => {
+  const sizes = site.options.filter(o => o.group === "size"), kg = n => { const r = sizeForGuests(n, sizes); return [r.size.kg, r.count]; };
+  assert.deepEqual([4, 7, 8, 14, 20, 30, 36, 80].map(kg), [[1, 1], [1, 1], [2, 1], [2, 1], [3, 1], [5, 1], [5, 2], [5, 3]]);
+});
+
+test("ссылка на торт открывает тот же торт", () => {
+  const c = pickBy([2, "honey", "ganache", "crown"]), link = packCake(c);
+  assert.equal(link, "2~honey~ganache~crown");
+  assert.deepEqual(unpackCake(link, site.options), Object.fromEntries(Object.entries(c).map(([g, o]) => [g, o.id])));
+  for (const bad of ["", "2~honey", "9~honey~ganache~crown", "<script>"]) assert.equal(unpackCake(bad, site.options), null);
+});
+
+test("часы работы считаются по времени Манаса", () => {
+  assert.equal(openNow("Ежедневно, 9:00–20:00", new Date("2026-12-23T03:00:00Z")).open, true); // 9:00 в Манасе
+  assert.equal(openNow("Ежедневно, 9:00–20:00", new Date("2026-12-23T14:00:00Z")).open, false); // 20:00
+  assert.equal(openNow("Пн–Сб, 9:00–20:00"), null);
 });

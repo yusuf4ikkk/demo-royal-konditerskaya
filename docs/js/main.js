@@ -1,4 +1,5 @@
 import { initBuilder, renderBuilder, startFrom } from "./builder.js";
+import { initCart, renderCart, toast } from "./cart.js";
 import { initCatalog, renderCatalog, renderSpecial } from "./catalog.js";
 import { $ } from "./dom.js";
 import { initGallery, renderGallery } from "./gallery.js";
@@ -12,14 +13,15 @@ import { loadSite } from "./store.js";
 hydrateIcons(document);
 initNav();
 initCatalog(startFrom);
-initBuilder();
+initBuilder(toast);
 initOrders();
+initCart();
 initGallery();
 followScroll();
 goldDust($("#dust"));
 watch();
 
 loadSite(() => {
-  [renderSpecial, renderCatalog, renderBuilder, renderGallery, renderAbout, renderReviews, renderContacts, wireWhatsApp].forEach(f => f());
+  [renderSpecial, renderCatalog, renderBuilder, renderCart, renderGallery, renderAbout, renderReviews, renderContacts, wireWhatsApp].forEach(f => f());
   watch();
 });

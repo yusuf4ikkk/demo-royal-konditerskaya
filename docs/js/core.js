@@ -51,3 +51,49 @@ export function ringPlace(offset, n) {
     show: n === slots ? 1 : Math.max(0, Math.min(1, (edge - Math.abs(offset)) * 2)),
   };
 }
+
+/** Фото торта из конструктора для корзины. */
+const builtPhoto = (cream, decor) => `img/conf-${["cheese", "ganache", "velvet", "pistachio"].includes(cream.key) ? cream.key : "cheese"}-${["minimal", "berries", "roses", "crown"].includes(decor.key) ? decor.key : "minimal"}.webp`;
+
+/** Состав корзины → строки с названиями и ценами. Пропавшие из продажи торты пропускаем. */
+export function resolveCart(items, { cakes, options }) {
+  return items.flatMap((item, at) => {
+    const qty = Math.max(1, Math.min(20, Math.trunc(item?.qty) || 1));
+    if (item?.options) {
+      const c = Object.fromEntries(Object.keys(GROUPS).map(g => [g, options.find(o => o.group === g && item.options.includes(o.id))]));
+      if (!Object.values(c).every(Boolean)) return [];
+      const text = String(item.text || "").slice(0, 24);
+      return [{ at, qty, price: cakePrice(c), name: `Свой торт, ${c.size.name}`, photo: builtPhoto(c.cream, c.decor),
+        about: [c.filling, c.cream, c.decor].map(o => o.name.toLowerCase()).join(", ") + (text ? `, надпись «${text}»` : "") }];
+    }
+    const cake = cakes.find(c => c.id === item?.id);
+    return cake ? [{ at, qty, price: cake.price, name: cake.name, about: cake.weight, photo: cake.photo }] : [];
+  });
+}
+export const cartTotal = rows => rows.reduce((sum, r) => sum + r.price * r.qty, 0);
+export const cartLines = rows => rows.map((r, i) => `${i + 1}. ${r.name} (${r.about}), ${r.qty} шт: ${som(r.price * r.qty)} сом`);
+
+/** Самый маленький размер, которого хватит гостям: кусок примерно 140 г. */
+export function sizeForGuests(guests, sizes) {
+  const need = guests * .14, sorted = [...sizes].sort((a, b) => a.kg - b.kg), big = sorted.at(-1);
+  const fit = sorted.find(s => s.kg >= need - 1e-9);
+  return fit ? { size: fit, count: 1 } : { size: big, count: Math.ceil(need / big.kg - 1e-9) };
+}
+
+/** Торт из конструктора ↔ короткий код для ссылки: 2~honey~ganache~crown */
+const code = o => o.group === "size" ? String(o.kg) : o.key || String(o.id);
+export const packCake = c => Object.keys(GROUPS).map(g => code(c[g])).join("~");
+export function unpackCake(text, options) {
+  const parts = String(text || "").split("~");
+  const found = Object.keys(GROUPS).map((g, i) => options.find(o => o.group === g && code(o) === parts[i]));
+  return parts.length === found.length && found.every(Boolean) ? Object.fromEntries(found.map(o => [o.group, o.id])) : null;
+}
+
+/** «Ежедневно, 9:00–20:00» → открыто ли сейчас в Манасе. Другой график не угадываем: null. */
+export function openNow(hours, now = new Date()) {
+  const m = /^ежедневно\D*(\d{1,2}):(\d{2})\s*[–—-]\s*(\d{1,2}):(\d{2})$/i.exec(hours.trim());
+  if (!m) return null;
+  const [h, min] = new Intl.DateTimeFormat("ru-RU", { hour: "2-digit", minute: "2-digit", hourCycle: "h23", timeZone: "Asia/Bishkek" }).format(now).split(":").map(Number);
+  const t = h * 60 + min, from = m[1] * 60 + +m[2], to = m[3] * 60 + +m[4];
+  return { open: t >= from && t < to, from: `${m[1]}:${m[2]}`, to: `${m[3]}:${m[4]}` };
+}

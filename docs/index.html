@@ -17,42 +17,44 @@
 <link rel="preload" as="image" type="image/webp" href="img/hero-w.webp" media="(min-width:821px)" fetchpriority="high">
 <link rel="preload" as="font" type="font/woff2" href="fonts/garamond-cyrillic.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="fonts/forum-cyrillic.woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?8">
+<link rel="stylesheet" href="styles.css?9">
 <!-- Версия у всех модулей одна: старые файлы из кэша не смешаются с новыми -->
 <script type="importmap">
 {
  "imports": {
-  "./js/core.js": "./js/core.js?8",
-  "./js/dom.js": "./js/dom.js?8",
-  "./js/store.js": "./js/store.js?8",
-  "./js/icons.js": "./js/icons.js?8",
-  "./js/motion.js": "./js/motion.js?8",
-  "./js/nav.js": "./js/nav.js?8",
-  "./js/catalog.js": "./js/catalog.js?8",
-  "./js/builder.js": "./js/builder.js?8",
-  "./js/order.js": "./js/order.js?8",
-  "./js/gallery.js": "./js/gallery.js?8",
-  "./js/carousel.js": "./js/carousel.js?8",
-  "./js/sections.js": "./js/sections.js?8"
+  "./js/core.js": "./js/core.js?9",
+  "./js/dom.js": "./js/dom.js?9",
+  "./js/store.js": "./js/store.js?9",
+  "./js/icons.js": "./js/icons.js?9",
+  "./js/motion.js": "./js/motion.js?9",
+  "./js/nav.js": "./js/nav.js?9",
+  "./js/catalog.js": "./js/catalog.js?9",
+  "./js/builder.js": "./js/builder.js?9",
+  "./js/order.js": "./js/order.js?9",
+  "./js/gallery.js": "./js/gallery.js?9",
+  "./js/carousel.js": "./js/carousel.js?9",
+  "./js/cart.js": "./js/cart.js?9",
+  "./js/sections.js": "./js/sections.js?9"
  }
 }
 </script>
-<link rel="modulepreload" href="js/main.js?8">
-<link rel="modulepreload" href="js/core.js?8">
-<link rel="modulepreload" href="js/dom.js?8">
-<link rel="modulepreload" href="js/store.js?8">
-<link rel="modulepreload" href="js/icons.js?8">
-<link rel="modulepreload" href="js/motion.js?8">
-<link rel="modulepreload" href="js/nav.js?8">
-<link rel="modulepreload" href="js/catalog.js?8">
-<link rel="modulepreload" href="js/builder.js?8">
-<link rel="modulepreload" href="js/order.js?8">
-<link rel="modulepreload" href="js/gallery.js?8">
-<link rel="modulepreload" href="js/carousel.js?8">
-<link rel="modulepreload" href="js/sections.js?8">
+<link rel="modulepreload" href="js/main.js?9">
+<link rel="modulepreload" href="js/core.js?9">
+<link rel="modulepreload" href="js/dom.js?9">
+<link rel="modulepreload" href="js/store.js?9">
+<link rel="modulepreload" href="js/icons.js?9">
+<link rel="modulepreload" href="js/motion.js?9">
+<link rel="modulepreload" href="js/nav.js?9">
+<link rel="modulepreload" href="js/catalog.js?9">
+<link rel="modulepreload" href="js/builder.js?9">
+<link rel="modulepreload" href="js/order.js?9">
+<link rel="modulepreload" href="js/gallery.js?9">
+<link rel="modulepreload" href="js/carousel.js?9">
+<link rel="modulepreload" href="js/cart.js?9">
+<link rel="modulepreload" href="js/sections.js?9">
 <script>
 // Открытие дворца: один раз за визит и только если человек не просил убрать анимацию
-(h => { h.classList.add("js"); try { if (!sessionStorage.palace && !matchMedia("(prefers-reduced-motion:reduce)").matches && !location.hash) h.classList.add("intro"); sessionStorage.palace = 1; } catch {} })(document.documentElement);
+(h => { h.classList.add("js"); try { if (!sessionStorage.palace && !matchMedia("(prefers-reduced-motion:reduce)").matches && !location.hash && !location.search.includes("cake=")) h.classList.add("intro"); sessionStorage.palace = 1; } catch {} })(document.documentElement);
 </script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Bakery","name":"Королевский пир","alternateName":"Кондитерская Королевский пир","slogan":"Десерты, достойные короны","url":"https://yusuf4ikkk.github.io/demo-royal-konditerskaya/","image":"https://yusuf4ikkk.github.io/demo-royal-konditerskaya/img/og.jpg","servesCuisine":"Торты на заказ","currenciesAccepted":"KGS","areaServed":{"@type":"City","name":"Манас"},"address":{"@type":"PostalAddress","addressLocality":"Манас","addressRegion":"Джалал-Абадская область","addressCountry":"KG"}}
@@ -90,6 +92,7 @@
   <nav id="nav" aria-label="Главное меню">
     <a href="#catalog">Каталог</a><a href="#builder">Конструктор</a><a href="#gallery">Наши работы</a><a href="#about">О нас</a><a href="#reviews">Отзывы</a><a href="#contacts">Контакты</a>
   </nav>
+  <button class="bag" id="cartOpen" type="button" aria-label="Корзина пуста"><i data-icon="bag"></i><b id="cartCount"></b></button>
   <button class="burger" id="burger" aria-expanded="false" aria-controls="nav" aria-label="Меню"><i></i><i></i></button>
 </header>
 
@@ -116,6 +119,7 @@
   <div class="in">
     <div class="title"><span class="rule"><i></i></span><h2>Торты на заказ</h2><p>Выберите готовый рецепт или возьмите его за основу в&nbsp;конструкторе. К назначенному дню торт приедет свежим.</p></div>
     <div class="filters" id="filters" role="group" aria-label="Категории тортов"></div>
+    <div class="sort"><label for="sort">Показать сначала</label><select id="sort"><option value="">Популярные</option><option value="cheap">Подешевле</option><option value="dear">Подороже</option></select></div>
     <div class="cards" id="cards" aria-live="polite"></div>
     <button class="btn more" id="more" hidden>Показать все торты</button>
   </div>
@@ -134,6 +138,7 @@
         <div class="sum"><span id="sumText"></span><b class="num"><output id="total">0</output> сом</b></div>
       </div>
       <div class="choices">
+        <div class="guests" id="guestsBox"><i data-icon="guests"></i><p>Сколько гостей?<small id="guestsHint" role="status">Подберём вес торта</small></p><div class="qty"><button type="button" data-g="-2" aria-label="Меньше гостей">−</button><b class="num" id="guests">14</b><button type="button" data-g="2" aria-label="Больше гостей">+</button></div></div>
         <div id="groups"></div>
         <div class="f"><i data-icon="pen"></i><label for="b-text">Надпись на торте</label><input id="b-text" name="inscription" maxlength="24" placeholder="С днём рождения, Айжан" autocomplete="off"><small>До 24 символов, бесплатно</small></div>
         <div class="pair">
@@ -144,6 +149,7 @@
         <input class="trap" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
         <p class="status" role="status"></p>
         <button class="btn pale wide">Отправить заказ в WhatsApp</button>
+        <div class="also"><button type="button" class="btn ghost" id="toCart"><i data-icon="bag"></i>В корзину</button><button type="button" class="btn ghost" id="share"><i data-icon="share"></i>Поделиться</button></div>
       </div>
     </form>
   </div>
@@ -209,9 +215,27 @@
 
 <dialog id="box" aria-label="Фото"><div class="reel" id="reel"></div><button class="x" data-x autofocus aria-label="Закрыть"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button><button class="ar l" data-go="-1" aria-label="Предыдущее фото"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button><button class="ar r" data-go="1" aria-label="Следующее фото"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button></dialog>
 
+<dialog id="cart" class="cart" aria-labelledby="cartTitle"><div class="sheet">
+  <header><h2 id="cartTitle">Корзина</h2><button type="button" data-close aria-label="Закрыть корзину" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button></header>
+  <div id="cartEmpty"><i data-icon="bag" class="big"></i><p>Здесь пока пусто. Добавьте торт из каталога или соберите свой.</p><button type="button" class="btn ghost" data-close>Выбрать торт</button></div>
+  <div id="cartBody" hidden>
+    <ul id="cartList"></ul>
+    <p class="cart-sum"><span>Итого</span><b class="num"><span id="cartTotal">0</span> сом</b></p>
+    <form id="cform" novalidate>
+      <div class="f"><i data-icon="calendar"></i><label for="c-date">Дата праздника</label><input id="c-date" name="date" type="date" required></div>
+      <div class="f"><i data-icon="user"></i><label for="c-name">Ваше имя</label><input id="c-name" name="name" autocomplete="name" maxlength="60" required></div>
+      <div class="f"><i data-icon="phone"></i><label for="c-phone">Телефон</label><input id="c-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+996" maxlength="30" required></div>
+      <input class="trap" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <p class="status" role="status"></p>
+      <button class="btn pale wide">Заказать всё в WhatsApp</button>
+    </form>
+  </div>
+</div></dialog>
+<div class="toast" id="toast" role="status"></div>
+
 <noscript><style>.catalog,.builder,.gallery{display:none}</style></noscript>
 <script src="config.js"></script>
 <!-- Если скрипт не загрузится, страница останется видимой без анимаций -->
-<script type="module" src="js/main.js?8" onerror="document.documentElement.classList.remove('js')"></script>
+<script type="module" src="js/main.js?9" onerror="document.documentElement.classList.remove('js')"></script>
 </body>
 </html>

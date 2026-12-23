@@ -1,6 +1,6 @@
 import { cakePrice, esc, ruDate, som, tomorrow, validateOrder } from "./core.js";
 import { choice } from "./builder.js";
-import { $, $$ } from "./dom.js";
+import { $, $$, recall, remember } from "./dom.js";
 import { seal } from "./icons.js";
 import { API, wa } from "./store.js";
 
@@ -27,10 +27,12 @@ async function save(order) {
   return { ok: r.ok, ...(await r.json()) };
 }
 
-async function send(form, extra, lines) {
-  if (!isValid(form)) return;
-  const { name, phone, date, website } = form.elements, button = $("button", form), status = $(".status", form);
+/** Возвращает true, когда сервер сохранил заказ. */
+export async function send(form, extra, lines) {
+  if (!isValid(form)) return false;
+  const { name, phone, date, website } = form.elements, button = $("button:not([type=button])", form), status = $(".status", form);
   const order = { ...extra, name: name.value.trim(), phone: phone.value.trim(), date: date.value, website: website.value };
+  remember("client", { name: order.name, phone: order.phone });
   const link = wa(["Здравствуйте! Хочу заказать торт.", ...lines, `Дата праздника: ${ruDate(order.date)}`, `Имя: ${order.name}`, `Телефон: ${order.phone}`].join("\n"));
   const say = (text, stamped) => {
     status.innerHTML = `${stamped ? seal() : ""}<span>${esc(text)} <a href="${esc(link)}" target="_blank" rel="noopener">Открыть WhatsApp</a></span>`;
@@ -38,15 +40,20 @@ async function send(form, extra, lines) {
   // Запрос уходит до открытия WhatsApp, а окно открывается сразу по нажатию: иначе телефон его заблокирует
   const saving = API === null ? null : save(order);
   window.open(link, "_blank", "noopener");
-  if (!saving) return say("Сообщение с заказом готово. Нажмите «Отправить» в WhatsApp, чтобы мы его получили.", true);
+  if (!saving) {
+    say("Сообщение с заказом готово. Нажмите «Отправить» в WhatsApp, чтобы мы его получили.", true);
+    return false;
+  }
   button.disabled = true;
   say("Сохраняем заказ…");
   try {
     const r = await saving;
     if (r.ok) say(`Заказ${r.number ? ` №${r.number}` : ""} принят. Отправьте сообщение в WhatsApp, чтобы обсудить детали.`, true);
     else say(`${r.error}.`);
+    return r.ok;
   } catch {
     say("Заказ не сохранился на сайте. Отправьте его в WhatsApp, и мы ответим.");
+    return false;
   } finally {
     button.disabled = false;
   }
@@ -67,6 +74,10 @@ export function initOrders() {
     const { occasion, budget } = e.target.elements;
     send(e.target, { occasion: occasion.value, budget: budget.value }, [`Повод: ${occasion.value}`, `Бюджет: ${budget.value}`]);
   });
+  // Постоянному клиенту не нужно вводить имя и телефон заново: они хранятся только в его браузере
+  const client = recall("client", {});
+  $$("input[name=name]").forEach(i => { i.value ||= client.name || ""; });
+  $$("input[name=phone]").forEach(i => { i.value ||= client.phone || ""; });
   $$("form").forEach(f => f.addEventListener("input", e => { if (e.target.getAttribute("aria-invalid") === "true") mark(e.target); }));
   $$("input[type=date]").forEach(i => {
     const blank = () => i.classList.toggle("blank", !i.value);

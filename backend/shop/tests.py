@@ -79,6 +79,18 @@ class ShopTests(TestCase):
         self.assertEqual(r["Access-Control-Allow-Origin"], ORIGIN)
         self.assertEqual(Order.objects.get().total, 2 * (1000 + 200) + 900)
 
+    def test_cart_order(self):
+        ids = [BuilderOption.objects.get(group=g, **x).id for g, x in
+               [("size", {"kg": 1}), ("filling", {"key": "honey"}), ("cream", {"key": "cheese"}), ("decor", {"key": "minimal"})]]
+        cake = Cake.objects.get(name="Медовик")
+        r = self.order(items=[{"id": cake.id, "qty": 2, "price": 1}, {"options": ids, "text": "Ура", "qty": 1}])
+        self.assertEqual(r.status_code, 201)
+        o = Order.objects.get()
+        self.assertEqual((o.total, o.cake), (2 * 1800 + 1150, "Медовик ×2, Свой торт, 1 кг"))
+        self.assertIn("надпись «Ура»", o.details)
+        for bad in ([], [{}], "x", [{"id": cake.id, "qty": 0}], [{"id": 999, "qty": 1}], [{"options": [1], "qty": 1}], [None]):
+            self.assertEqual(self.order(items=bad).status_code, 400, bad)
+
     def test_order_validation(self):
         today = str(timezone.localdate())
         for bad in ({"name": ""}, {"phone": "12"}, {"date": today}, {"date": "x"}):

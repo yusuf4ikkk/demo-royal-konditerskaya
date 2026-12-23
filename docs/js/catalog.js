@@ -14,15 +14,19 @@ function card(c, i) {
   el.className = "item";
   el.style.setProperty("--n", i % 4);
   el.style.setProperty("--vt", `cake-${c.id}`);
-  el.innerHTML = `<div class="ph dev drift"><img src="${esc(c.photo)}" alt="${esc(`${c.name}: ${c.filling}`)}" width="900" height="1125" loading="lazy"><i class="glint"></i><i class="glint"></i></div>
+  el.innerHTML = `<div class="ph dev drift"><img src="${esc(c.photo)}" alt="${esc(`${c.name}: ${c.filling}`)}" width="900" height="1125" loading="lazy"><i class="glint"></i><i class="glint"></i><button type="button" class="put" data-cart="${c.id}" aria-label="В корзину: ${esc(c.name)}">${icon("bag", "on")}</button></div>
     <h3>${esc(c.name)}</h3><p class="fill">${esc(c.filling)}</p>
     <span class="hr"></span><div class="row"><b class="num">${som(c.price)} сом</b><span>${icon("weight")}${esc(c.weight)}${c.status === "stock" ? ", в наличии" : ""}</span></div>
     <div class="two"><a class="btn full" href="${esc(wa(orderText(c)))}" target="_blank" rel="noopener">Заказать в WhatsApp</a>${c.builder ? `<button class="btn thin" data-build="${esc(c.builder)}">В конструктор</button>` : ""}</div>`;
   return el;
 }
 
+const SORT = { cheap: (a, b) => a.price - b.price, dear: (a, b) => b.price - a.price };
+
 function show() {
   const list = store.data.cakes.filter(c => category === "all" || c.category === category);
+  const by = SORT[$("#sort").value];
+  if (by) list.sort(by);
   const cut = category === "all" && !expanded && list.length > FIRST;
   const none = Object.assign(document.createElement("p"), { className: "none", textContent: "В этой категории пока пусто. Соберите торт в конструкторе или напишите нам в WhatsApp." });
   // Карточки не пересоздаются: фото не мигают, а при смене фильтра плавно едут на новое место
@@ -56,6 +60,7 @@ export function initCatalog(onBuild) {
     row.scrollTo({ left: b.offsetLeft - (row.clientWidth - b.offsetWidth) / 2, behavior: "smooth" });
     transition(show, "filter");
   });
+  $("#sort").addEventListener("change", () => transition(show, "filter"));
   $("#more").addEventListener("click", () => {
     expanded = true;
     show();

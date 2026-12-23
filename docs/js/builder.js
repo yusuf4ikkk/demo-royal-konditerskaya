@@ -1,4 +1,4 @@
-import { GROUPS, cakePrice, esc, portions, som } from "./core.js";
+import { GROUPS, cakePrice, esc, packCake, portions, sizeForGuests, som, unpackCake } from "./core.js";
 import { $ } from "./dom.js";
 import { icon } from "./icons.js";
 import { counter, sprinkle, watch } from "./motion.js";
@@ -30,8 +30,44 @@ const note = {
   decor: o => o.price ? `+${som(o.price)} сом` : "включено",
 };
 
+/** Торт из ссылки, которой поделились: ?cake=2~honey~ganache~crown&text=… */
+let shared = new URLSearchParams(location.search);
+function openShared(options) {
+  if (!shared?.has("cake")) return;
+  const cake = unpackCake(shared.get("cake"), options);
+  if (cake) {
+    Object.assign(picked, cake);
+    $("#b-text").value = (shared.get("text") || "").slice(0, 24);
+    requestAnimationFrame(() => $("#builder").scrollIntoView());
+  }
+  shared = null;
+}
+
+async function share(done) {
+  const c = choice(), text = $("#b-text").value.trim(), url = new URL(location.pathname, location.origin);
+  url.searchParams.set("cake", packCake(c));
+  if (text) url.searchParams.set("text", text);
+  const title = `Торт ${c.size.name}: ${c.filling.name.toLowerCase()}, ${c.decor.name.toLowerCase()}`;
+  try {
+    if (navigator.share) return await navigator.share({ title, url: url.href });
+    await navigator.clipboard.writeText(url.href);
+    done("Ссылка на ваш торт скопирована");
+  } catch (e) {
+    if (e.name !== "AbortError") done("Не получилось скопировать ссылку");
+  }
+}
+
+function guests(delta) {
+  const el = $("#guests"), n = Math.max(2, Math.min(200, Number(el.textContent) + delta));
+  el.textContent = n;
+  const { size, count } = sizeForGuests(n, store.data.options.filter(o => o.group === "size"));
+  $("#guestsHint").textContent = count === 1 ? `Хватит торта ${size.name}` : `Понадобится тортов по ${size.name}: ${count}`;
+  if (picked.size !== size.id) { picked.size = size.id; $(`#opt-${size.id}`).checked = true; update("size"); }
+}
+
 export function renderBuilder() {
   const { options } = store.data;
+  openShared(options);
   $("#groups").innerHTML = Object.entries(GROUPS).map(([g, label]) => {
     const list = options.filter(o => o.group === g);
     if (!list.some(o => o.id === picked[g])) picked[g] = (g === "size" && list[1] || list[0])?.id;
@@ -85,9 +121,11 @@ export function startFrom(filling) {
   $("#builder").scrollIntoView();
 }
 
-export function initBuilder() {
+export function initBuilder(notify) {
+  $("#share").addEventListener("click", () => share(notify));
+  $("#guestsBox").addEventListener("click", e => { const b = e.target.closest("button"); if (b) guests(Number(b.dataset.g)); });
   setPrice = counter($("#total"));
-  $("#groups").addEventListener("change", e => { picked[e.target.name] = Number(e.target.value); update(e.target.name); });
+  $("#groups").addEventListener("change", e => { picked[e.target.name] = Number(e.target.value); if (e.target.name === "size") $("#guestsHint").textContent = ""; update(e.target.name); });
   $("#b-text").addEventListener("input", lettering);
   document.fonts?.ready.then(() => store.data && !$("#builder").hidden && lettering());
   watch($("#builder"));
