@@ -18,6 +18,8 @@ class PhotoMixin(models.Model):
 class Cake(PhotoMixin):
     class Category(models.TextChoices):
         CAKE = "cake", "Торты"
+        WEDDING = "wedding", "Свадебные"
+        PARTY = "party", "Праздничные"
         BENTO = "bento", "Бенто"
         DESSERT = "dessert", "Десерты"
         BAKERY = "bakery", "Выпечка"

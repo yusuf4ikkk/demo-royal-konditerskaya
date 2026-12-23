@@ -2,7 +2,8 @@
 
 export const GROUPS = { size: "Размер", filling: "Начинка", cream: "Крем", decor: "Декор" };
 export const CATEGORIES = {
-  all: ["Все", "crown"], cake: ["Торты", "cake"], bento: ["Бенто", "birthday"], dessert: ["Десерты", "cupcake"], bakery: ["Выпечка", "croissant"],
+  all: ["Все", "crown"], cake: ["Торты", "cake"], wedding: ["Свадебные", "wedding"], party: ["Праздничные", "birthday"],
+  bento: ["Бенто", "gift"], dessert: ["Десерты", "cupcake"], bakery: ["Выпечка", "croissant"],
 };
 
 /** Текст из базы всегда экранируем перед вставкой в разметку. */

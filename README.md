@@ -97,6 +97,7 @@ GitHub Actions запускает их при каждом пуше.
   загруженные через админку снимки хранятся на сервере.
 - Иконки: библиотека Hugeicons (MIT). Чтобы заменить иконку, поправьте имя в `tools/make_icons.mjs` и запустите его.
 - `docs/img/real-*.webp` — кадры из роликов [Instagram кондитерской](https://www.instagram.com/korolevskiy_kg/). Перед запуском нужно согласие владельца, лучше сразу взять исходные фото. Торт на первом экране и картинки конструктора — 3D-рендеры.
+- `docs/img/stock-*.webp` — фото с Unsplash, [лицензия](https://unsplash.com/license) разрешает коммерческое использование. Это не работы кондитерской, поэтому на карточках пометка «пример»: она пропадает, когда в админке загружают своё фото. Источники (`https://unsplash.com/photos/…`): berries _B7shfNUXEA, choco _K-yx6wIgt8, flowers QjoXfAdqg8Q, peonies Xb5c2x6wJPc, cherries 7DupffJckx8, caramel H2t7or5XgPs, forest 6jHpcBPw7i8, pearls CWburPtXtHM, roses 9pUZ5UdOMNw, glaze hWQvZaN7jnQ, waves AAAX_mN2-SE, bento rIiGJGOPLIw.
 - Адреса, часы, телефон и описания взяты из Instagram, 2ГИС и Taplink кондитерской. Цены и вес придуманы для примера.
 - Отзывы — настоящие комментарии со ссылкой на публикацию. Выдуманные отзывы не добавляем.
 

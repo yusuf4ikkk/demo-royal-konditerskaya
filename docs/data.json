@@ -1,6 +1,32 @@
 {
  "cakes": [
   {
+   "id": 41,
+   "name": "Свадебный «Ранункулюс»",
+   "price": 9800,
+   "weight": "6 кг",
+   "filling": "Три яруса, кремовые мазки и живые цветы",
+   "composition": "Кремовое покрытие, живые цветы и зелень. Начинку и вес подберём под число гостей.",
+   "category": "wedding",
+   "status": "order",
+   "photo": "img/stock-flowers.webp",
+   "sample": true,
+   "builder": "honey"
+  },
+  {
+   "id": 42,
+   "name": "Карамельные розы",
+   "price": 3900,
+   "weight": "3 кг",
+   "filling": "Шоколадные подтёки, крем-розы, голубика",
+   "composition": "Кремовое покрытие, шоколадная глазурь, меренга, голубика. Начинку и вес подберём под число гостей.",
+   "category": "party",
+   "status": "order",
+   "photo": "img/stock-caramel.webp",
+   "sample": true,
+   "builder": "chocolate"
+  },
+  {
    "id": 21,
    "name": "Зебра",
    "price": 1500,
@@ -10,7 +36,73 @@
    "category": "cake",
    "status": "stock",
    "photo": "img/real-zebra.webp",
+   "sample": false,
    "builder": "chocolate"
+  },
+  {
+   "id": 43,
+   "name": "Свадебный «Ягоды»",
+   "price": 9200,
+   "weight": "6 кг",
+   "filling": "Клубника, малина и голубика по спирали",
+   "composition": "Кремовое покрытие, свежие ягоды, сахарная пудра. Начинку и вес подберём под число гостей.",
+   "category": "wedding",
+   "status": "order",
+   "photo": "img/stock-berries.webp",
+   "sample": true,
+   "builder": "fruit"
+  },
+  {
+   "id": 44,
+   "name": "Розовый сад",
+   "price": 3400,
+   "weight": "3 кг",
+   "filling": "Крем-розы с переходом от белого к малиновому",
+   "composition": "Кремовые розы, пищевой краситель. Начинку и вес подберём под число гостей.",
+   "category": "party",
+   "status": "order",
+   "photo": "img/stock-roses.webp",
+   "sample": true,
+   "builder": "honey"
+  },
+  {
+   "id": 24,
+   "name": "Чёрный принц",
+   "price": 1700,
+   "weight": "1,5 кг",
+   "filling": "Шоколадные коржи, воздушный крем, стружка",
+   "composition": "Шоколадные коржи, пропитанные воздушным кремом, сверху и по бокам шоколадная стружка.",
+   "category": "cake",
+   "status": "stock",
+   "photo": "img/real-prince.webp",
+   "sample": false,
+   "builder": "chocolate"
+  },
+  {
+   "id": 45,
+   "name": "Вишнёвый лес",
+   "price": 2900,
+   "weight": "2,5 кг",
+   "filling": "Шоколадные коржи, вишня, сливочный крем",
+   "composition": "Шоколадные коржи, вишня, сливочный крем, шоколадная глазурь.",
+   "category": "party",
+   "status": "order",
+   "photo": "img/stock-forest.webp",
+   "sample": true,
+   "builder": "chocolate"
+  },
+  {
+   "id": 46,
+   "name": "Белые волны",
+   "price": 2700,
+   "weight": "2 кг",
+   "filling": "Волны из белого крема, без лишнего декора",
+   "composition": "Кремовое покрытие. Начинку и вес подберём под число гостей.",
+   "category": "party",
+   "status": "order",
+   "photo": "img/stock-waves.webp",
+   "sample": true,
+   "builder": "honey"
   },
   {
    "id": 22,
@@ -22,6 +114,7 @@
    "category": "cake",
    "status": "order",
    "photo": "img/real-fist.webp",
+   "sample": false,
    "builder": "pistachio"
   },
   {
@@ -34,19 +127,8 @@
    "category": "cake",
    "status": "stock",
    "photo": "img/real-kaymak.webp",
+   "sample": false,
    "builder": ""
-  },
-  {
-   "id": 24,
-   "name": "Чёрный принц",
-   "price": 1700,
-   "weight": "1,5 кг",
-   "filling": "Шоколадные коржи, воздушный крем, стружка",
-   "composition": "Шоколадные коржи, пропитанные воздушным кремом, сверху и по бокам шоколадная стружка.",
-   "category": "cake",
-   "status": "stock",
-   "photo": "img/real-prince.webp",
-   "builder": "chocolate"
   },
   {
    "id": 25,
@@ -58,6 +140,7 @@
    "category": "bento",
    "status": "order",
    "photo": "img/real-bento-my.webp",
+   "sample": false,
    "builder": ""
   },
   {
@@ -70,6 +153,7 @@
    "category": "bento",
    "status": "order",
    "photo": "img/real-bento-romashka.webp",
+   "sample": false,
    "builder": ""
   },
   {
@@ -82,6 +166,7 @@
    "category": "bento",
    "status": "order",
    "photo": "img/real-bento-rozy.webp",
+   "sample": false,
    "builder": ""
   },
   {
@@ -94,6 +179,7 @@
    "category": "bento",
    "status": "order",
    "photo": "img/real-bento-papa.webp",
+   "sample": false,
    "builder": ""
   },
   {
@@ -106,6 +192,7 @@
    "category": "dessert",
    "status": "stock",
    "photo": "img/real-mango.webp",
+   "sample": false,
    "builder": ""
   },
   {
@@ -118,6 +205,7 @@
    "category": "dessert",
    "status": "order",
    "photo": "img/real-box.webp",
+   "sample": false,
    "builder": ""
   },
   {
@@ -130,6 +218,7 @@
    "category": "bakery",
    "status": "stock",
    "photo": "img/real-kolechki.webp",
+   "sample": false,
    "builder": ""
   },
   {
@@ -142,6 +231,7 @@
    "category": "bakery",
    "status": "stock",
    "photo": "img/real-croissant.webp",
+   "sample": false,
    "builder": ""
   },
   {
@@ -154,6 +244,85 @@
    "category": "bakery",
    "status": "stock",
    "photo": "img/real-pletenka.webp",
+   "sample": false,
+   "builder": ""
+  },
+  {
+   "id": 47,
+   "name": "Свадебный «Пионы»",
+   "price": 10500,
+   "weight": "7 кг",
+   "filling": "Пионы, эвкалипт и ягоды на четырёх ярусах",
+   "composition": "Кремовое покрытие, живые цветы, свежие ягоды. Начинку и вес подберём под число гостей.",
+   "category": "wedding",
+   "status": "order",
+   "photo": "img/stock-peonies.webp",
+   "sample": true,
+   "builder": "fruit"
+  },
+  {
+   "id": 48,
+   "name": "Свадебный «Ретро»",
+   "price": 9500,
+   "weight": "6 кг",
+   "filling": "Кремовые гирлянды и коктейльная вишня",
+   "composition": "Кремовое покрытие, коктейльная вишня. Начинку и вес подберём под число гостей.",
+   "category": "wedding",
+   "status": "order",
+   "photo": "img/stock-cherries.webp",
+   "sample": true,
+   "builder": "honey"
+  },
+  {
+   "id": 49,
+   "name": "Жемчужный",
+   "price": 3600,
+   "weight": "2,5 кг",
+   "filling": "Сахарный жемчуг и гвоздики",
+   "composition": "Кремовое покрытие, сахарные бусины, живые цветы. Начинку и вес подберём под число гостей.",
+   "category": "party",
+   "status": "order",
+   "photo": "img/stock-pearls.webp",
+   "sample": true,
+   "builder": "honey"
+  },
+  {
+   "id": 50,
+   "name": "Зеркальный шоколад",
+   "price": 3000,
+   "weight": "2 кг",
+   "filling": "Глянцевая глазурь и шоколадные ленты",
+   "composition": "Шоколадная глазурь, шоколадный декор. Начинку и вес подберём под число гостей.",
+   "category": "party",
+   "status": "order",
+   "photo": "img/stock-glaze.webp",
+   "sample": true,
+   "builder": "chocolate"
+  },
+  {
+   "id": 51,
+   "name": "Шоколадный",
+   "price": 1800,
+   "weight": "1,5 кг",
+   "filling": "Четыре коржа, шоколадный крем, стружка",
+   "composition": "Шоколадные коржи, шоколадный крем, стружка.",
+   "category": "cake",
+   "status": "order",
+   "photo": "img/stock-choco.webp",
+   "sample": true,
+   "builder": "chocolate"
+  },
+  {
+   "id": 52,
+   "name": "Бенто «С днём рождения»",
+   "price": 700,
+   "weight": "450 г",
+   "filling": "Надпись, свечка и коробка",
+   "composition": "Кремовое покрытие, надпись кремом. Начинку подскажем, когда напишете.",
+   "category": "bento",
+   "status": "order",
+   "photo": "img/stock-bento.webp",
+   "sample": true,
    "builder": ""
   }
  ],

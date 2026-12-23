@@ -47,6 +47,7 @@ class ShopTests(TestCase):
         r = self.client.post(f"/admin/cakes/{c.id}/", {"name": "Зебра", "price": 2100, "weight": "2 кг",
                              "filling": "Мёд", "category": "cake", "status": "stock"})
         self.assertRedirects(r, "/admin/cakes/")
+        self.assertTrue(next(x for x in self.site()["cakes"] if x["id"] == 41)["sample"])
         self.assertEqual([x["price"] for x in self.site()["cakes"] if x["id"] == c.id], [2100])
         Cake.objects.filter(pk=c.pk).update(status="hidden")
         self.assertNotIn(c.id, [x["id"] for x in self.site()["cakes"]])
@@ -109,7 +110,7 @@ class ShopTests(TestCase):
         for u in ("", "cakes/", "cakes/new/", "gallery/", "more/", "more/contacts/", "more/prices/", "more/reviews/"):
             self.assertRedirects(self.client.get("/admin/" + u), f"/admin/login/?next=/admin/{u}")
         self.assertEqual(self.client.post("/admin/cakes/1/delete/").status_code, 302)
-        self.assertEqual(Cake.objects.count(), 13)
+        self.assertEqual(Cake.objects.count(), 25)
 
     def test_login_is_locked_after_many_tries(self):
         for _ in range(8):

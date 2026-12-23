@@ -19,43 +19,43 @@
 <link rel="preload" as="image" type="image/webp" href="img/hero.webp" fetchpriority="high">
 <link rel="preload" as="image" type="image/webp" href="img/logo-crown.webp">
 <link rel="preload" as="font" type="font/woff2" href="fonts/korolevskiy-cyrillic.woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?21">
+<link rel="stylesheet" href="styles.css?22">
 <!-- Версия у всех модулей одна: старые файлы из кэша не смешаются с новыми -->
 <script type="importmap">
 {
  "imports": {
-  "./js/core.js": "./js/core.js?21",
-  "./js/dom.js": "./js/dom.js?21",
-  "./js/store.js": "./js/store.js?21",
-  "./js/icons.js": "./js/icons.js?21",
-  "./js/motion.js": "./js/motion.js?21",
-  "./js/nav.js": "./js/nav.js?21",
-  "./js/catalog.js": "./js/catalog.js?21",
-  "./js/builder.js": "./js/builder.js?21",
-  "./js/order.js": "./js/order.js?21",
-  "./js/gallery.js": "./js/gallery.js?21",
-  "./js/carousel.js": "./js/carousel.js?21",
-  "./js/fields.js": "./js/fields.js?21",
-  "./js/cart.js": "./js/cart.js?21",
-  "./js/sections.js": "./js/sections.js?21"
+  "./js/core.js": "./js/core.js?22",
+  "./js/dom.js": "./js/dom.js?22",
+  "./js/store.js": "./js/store.js?22",
+  "./js/icons.js": "./js/icons.js?22",
+  "./js/motion.js": "./js/motion.js?22",
+  "./js/nav.js": "./js/nav.js?22",
+  "./js/catalog.js": "./js/catalog.js?22",
+  "./js/builder.js": "./js/builder.js?22",
+  "./js/order.js": "./js/order.js?22",
+  "./js/gallery.js": "./js/gallery.js?22",
+  "./js/carousel.js": "./js/carousel.js?22",
+  "./js/fields.js": "./js/fields.js?22",
+  "./js/cart.js": "./js/cart.js?22",
+  "./js/sections.js": "./js/sections.js?22"
  }
 }
 </script>
-<link rel="modulepreload" href="js/main.js?21">
-<link rel="modulepreload" href="js/core.js?21">
-<link rel="modulepreload" href="js/dom.js?21">
-<link rel="modulepreload" href="js/store.js?21">
-<link rel="modulepreload" href="js/icons.js?21">
-<link rel="modulepreload" href="js/motion.js?21">
-<link rel="modulepreload" href="js/nav.js?21">
-<link rel="modulepreload" href="js/catalog.js?21">
-<link rel="modulepreload" href="js/builder.js?21">
-<link rel="modulepreload" href="js/order.js?21">
-<link rel="modulepreload" href="js/gallery.js?21">
-<link rel="modulepreload" href="js/carousel.js?21">
-<link rel="modulepreload" href="js/fields.js?21">
-<link rel="modulepreload" href="js/cart.js?21">
-<link rel="modulepreload" href="js/sections.js?21">
+<link rel="modulepreload" href="js/main.js?22">
+<link rel="modulepreload" href="js/core.js?22">
+<link rel="modulepreload" href="js/dom.js?22">
+<link rel="modulepreload" href="js/store.js?22">
+<link rel="modulepreload" href="js/icons.js?22">
+<link rel="modulepreload" href="js/motion.js?22">
+<link rel="modulepreload" href="js/nav.js?22">
+<link rel="modulepreload" href="js/catalog.js?22">
+<link rel="modulepreload" href="js/builder.js?22">
+<link rel="modulepreload" href="js/order.js?22">
+<link rel="modulepreload" href="js/gallery.js?22">
+<link rel="modulepreload" href="js/carousel.js?22">
+<link rel="modulepreload" href="js/fields.js?22">
+<link rel="modulepreload" href="js/cart.js?22">
+<link rel="modulepreload" href="js/sections.js?22">
 <script>
 // Открытие дворца: один раз за визит и только если человек не просил убрать анимацию
 (h => { h.classList.add("js"); try { if (!sessionStorage.palace && !matchMedia("(prefers-reduced-motion:reduce)").matches && !location.hash && !location.search.includes("cake=")) h.classList.add("intro"); sessionStorage.palace = 1; } catch {} })(document.documentElement);
@@ -114,7 +114,7 @@
 
 <section class="catalog" id="catalog">
   <div class="in">
-    <div class="title"><h2>Каталог</h2><div><p>Фото и описания из Instagram кондитерской. Заказывайте хотя бы за день.</p><p class="demo-note" data-demo="prices" hidden>Цены и вес пока для примера.</p></div></div>
+    <div class="title"><h2>Каталог</h2><div><p>Готовые торты, бенто и выпечка, а ещё идеи для свадьбы и праздника. Заказывайте хотя бы за день.</p><p class="demo-note" data-demo="prices" hidden>Цены и вес пока для примера. Фото с пометкой «пример» показывают идею, не нашу работу.</p></div></div>
     <div class="filters" id="filters" role="group" aria-label="Категории тортов"></div>
     <div class="sort"><label for="sort">Показать сначала</label><select id="sort"><option value="">Популярные</option><option value="cheap">Подешевле</option><option value="dear">Подороже</option></select></div>
     <div class="cards" id="cards" aria-live="polite"></div>
@@ -216,7 +216,7 @@
 </section>
 </main>
 
-<footer><div class="in"><p class="logo"><img src="img/logo-crown.webp" width="232" height="148" loading="lazy" alt=""><img src="img/logo-word.webp" loading="lazy" width="420" height="95" alt="Королевский"></p><p>Королевский пир, Манас. Десерты, достойные короны.</p><p data-demo="footer" hidden>Демо-версия: фото, адреса и комментарии настоящие, цены, вес и картинки в конструкторе для примера.</p><a href="admin/">Вход для кондитера</a></div><a class="float" data-wa="Здравствуйте! Хочу заказать торт." target="_blank" rel="noopener" aria-label="Написать в WhatsApp"><i data-icon="chat"></i></a></footer>
+<footer><div class="in"><p class="logo"><img src="img/logo-crown.webp" width="232" height="148" loading="lazy" alt=""><img src="img/logo-word.webp" loading="lazy" width="420" height="95" alt="Королевский"></p><p>Королевский пир, Манас. Десерты, достойные короны.</p><p data-demo="footer" hidden>Демо-версия: адреса, комментарии и фото без пометки настоящие. Цены, вес, торт на первом экране, картинки конструктора и фото с пометкой «пример» показаны для примера.</p><a href="admin/">Вход для кондитера</a></div><a class="float" data-wa="Здравствуйте! Хочу заказать торт." target="_blank" rel="noopener" aria-label="Написать в WhatsApp"><i data-icon="chat"></i></a></footer>
 
 
 <dialog id="box" aria-label="Фото"><div class="reel" id="reel"></div><button class="x" data-x autofocus aria-label="Закрыть"><i data-icon="close"></i></button><button class="ar l" data-go="-1" aria-label="Предыдущее фото"><i data-icon="left"></i></button><button class="ar r" data-go="1" aria-label="Следующее фото"><i data-icon="right"></i></button></dialog>
@@ -245,6 +245,6 @@
 <noscript><style>.catalog,.builder,.gallery{display:none}</style></noscript>
 <script src="config.js"></script>
 <!-- Если скрипт не загрузится, страница останется видимой без анимаций -->
-<script type="module" src="js/main.js?21" onerror="document.documentElement.classList.remove('js')"></script>
+<script type="module" src="js/main.js?22" onerror="document.documentElement.classList.remove('js')"></script>
 </body>
 </html>

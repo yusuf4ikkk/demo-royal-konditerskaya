@@ -8,7 +8,7 @@ const root = new URL("../", import.meta.url);
 
 /** Имя на сайте → имя в библиотеке. Чтобы сменить иконку, поменяйте правую часть и запустите скрипт. */
 const SITE = {
-  crown: "crown-02", cake: "cake", birthday: "birthday-cake", croissant: "croissant", route: "directions-01", card: "credit-card", slice: "cheese-cake-01", cupcake: "cupcake-02",
+  crown: "crown-02", cake: "cake", wedding: "wedding", birthday: "birthday-cake", croissant: "croissant", route: "directions-01", card: "credit-card", slice: "cheese-cake-01", cupcake: "cupcake-02",
   honey: "honey-01", chocolate: "chocolate", napoleon: "layers-01", fruit: "orange", nut: "nut",
   berries: "cherry", rose: "rose",
   bag: "shopping-bag-02", share: "share-08", guests: "user-group", user: "user", phone: "call", calendar: "calendar-03",

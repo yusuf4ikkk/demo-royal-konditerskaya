@@ -48,7 +48,8 @@ def site_data(url=lambda u: u):
 
     cakes = [{
         "id": c.id, "name": c.name, "price": c.price, "weight": c.weight, "filling": c.filling,
-        "composition": c.composition, "category": c.category, "status": c.status, "photo": src(c), "builder": c.builder_filling,
+        "composition": c.composition, "category": c.category, "status": c.status, "photo": src(c),
+        "sample": not c.photo and c.preset.startswith("stock-"), "builder": c.builder_filling,
     } for c in public_cakes()]
     photos = [{"photo": src(g), "caption": g.caption, "about": g.in_about} for g in GalleryPhoto.objects.all()]
     points = [{"address": a, "hours": h, "map": m} for a, h, m in

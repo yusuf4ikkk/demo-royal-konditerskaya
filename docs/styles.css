@@ -294,3 +294,5 @@ footer{text-align:left}footer .in{justify-items:start}
 .docked .float{transform:translateY(90px);opacity:0;pointer-events:none}.docked .toast{bottom:calc(98px + env(safe-area-inset-bottom))}}
 .title div p{justify-self:auto}@media(min-width:860px){.title>div{justify-self:end}}
 .put{min-width:44px;min-height:44px}
+.sample{position:absolute;left:0;bottom:0;padding:5px 12px 5px 10px;background:var(--ivory);color:var(--soft);font-size:12px;line-height:1.4;border-radius:0 12px 0 0}
+.more[hidden]{display:none}

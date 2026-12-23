@@ -46,6 +46,35 @@ CAKES = [
      "Сдобное тесто, сладкая начинка внутри плетения. Точный состав уточните у нас.",
      "bakery", "stock", "pletenka", ""),
 ]
+OWN = " Начинку и вес подберём под число гостей."
+# Идеи оформления: фото с Unsplash (бесплатная лицензия), на сайте у них пометка «пример».
+SAMPLES = [
+    ("Свадебный «Ранункулюс»", 9800, "6 кг", "Три яруса, кремовые мазки и живые цветы",
+     "Кремовое покрытие, живые цветы и зелень." + OWN, "wedding", "order", "flowers", "honey"),
+    ("Карамельные розы", 3900, "3 кг", "Шоколадные подтёки, крем-розы, голубика",
+     "Кремовое покрытие, шоколадная глазурь, меренга, голубика." + OWN, "party", "order", "caramel", "chocolate"),
+    ("Свадебный «Ягоды»", 9200, "6 кг", "Клубника, малина и голубика по спирали",
+     "Кремовое покрытие, свежие ягоды, сахарная пудра." + OWN, "wedding", "order", "berries", "fruit"),
+    ("Розовый сад", 3400, "3 кг", "Крем-розы с переходом от белого к малиновому",
+     "Кремовые розы, пищевой краситель." + OWN, "party", "order", "roses", "honey"),
+    ("Вишнёвый лес", 2900, "2,5 кг", "Шоколадные коржи, вишня, сливочный крем",
+     "Шоколадные коржи, вишня, сливочный крем, шоколадная глазурь.", "party", "order", "forest", "chocolate"),
+    ("Белые волны", 2700, "2 кг", "Волны из белого крема, без лишнего декора",
+     "Кремовое покрытие." + OWN, "party", "order", "waves", "honey"),
+    ("Свадебный «Пионы»", 10500, "7 кг", "Пионы, эвкалипт и ягоды на четырёх ярусах",
+     "Кремовое покрытие, живые цветы, свежие ягоды." + OWN, "wedding", "order", "peonies", "fruit"),
+    ("Свадебный «Ретро»", 9500, "6 кг", "Кремовые гирлянды и коктейльная вишня",
+     "Кремовое покрытие, коктейльная вишня." + OWN, "wedding", "order", "cherries", "honey"),
+    ("Жемчужный", 3600, "2,5 кг", "Сахарный жемчуг и гвоздики",
+     "Кремовое покрытие, сахарные бусины, живые цветы." + OWN, "party", "order", "pearls", "honey"),
+    ("Зеркальный шоколад", 3000, "2 кг", "Глянцевая глазурь и шоколадные ленты",
+     "Шоколадная глазурь, шоколадный декор." + OWN, "party", "order", "glaze", "chocolate"),
+    ("Шоколадный", 1800, "1,5 кг", "Четыре коржа, шоколадный крем, стружка",
+     "Шоколадные коржи, шоколадный крем, стружка.", "cake", "order", "choco", "chocolate"),
+    ("Бенто «С днём рождения»", 700, "450 г", "Надпись, свечка и коробка",
+     "Кремовое покрытие, надпись кремом. Начинку подскажем, когда напишете.", "bento", "order", "bento", ""),
+]
+FIRST = ["flowers", "caramel", "zebra", "berries", "roses", "prince", "forest", "waves"]  # что видно сразу
 OPTIONS = {
     "size": [("1 кг", "", 0, 1), ("2 кг", "", 0, 2), ("3 кг", "", 0, 3), ("5 кг", "", 0, 5)],
     "filling": [("Медовик", "honey", 1000), ("Шоколадный", "chocolate", 1150), ("Наполеон", "napoleon", 950),
@@ -84,10 +113,12 @@ class Command(BaseCommand):
         if Cake.objects.exists() or BuilderOption.objects.exists():
             self.stdout.write("База уже заполнена, ничего не меняю.")
             return
-        for i, (name, price, weight, filling, composition, cat, status, img, bf) in enumerate(CAKES):
-            # Номера с 21: в корзинах посетителей могли остаться торты прежнего каталога
-            Cake.objects.create(pk=21 + i, name=name, price=price, weight=weight, filling=filling, composition=composition,
-                                category=cat, status=status, preset=f"real-{img}.webp", builder_filling=bf, position=i)
+        # Номера с 21: в корзинах посетителей могли остаться торты прежнего каталога
+        rows = [(21 + i, "real", row) for i, row in enumerate(CAKES)] + [(41 + i, "stock", row) for i, row in enumerate(SAMPLES)]
+        for pk, kind, (name, price, weight, filling, composition, cat, status, img, bf) in rows:
+            Cake.objects.create(pk=pk, name=name, price=price, weight=weight, filling=filling, composition=composition,
+                                category=cat, status=status, preset=f"{kind}-{img}.webp", builder_filling=bf,
+                                position=FIRST.index(img) if img in FIRST else pk)
         for group, rows in OPTIONS.items():
             for i, (name, key, price, *kg) in enumerate(rows):
                 BuilderOption.objects.create(group=group, name=name, key=key, price=price,
