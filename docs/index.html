@@ -19,43 +19,43 @@
 <link rel="preload" as="image" type="image/webp" href="img/hero.webp" fetchpriority="high">
 <link rel="preload" as="image" type="image/webp" href="img/logo-crown.webp">
 <link rel="preload" as="font" type="font/woff2" href="fonts/korolevskiy-cyrillic.woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?23">
+<link rel="stylesheet" href="styles.css?24">
 <!-- Версия у всех модулей одна: старые файлы из кэша не смешаются с новыми -->
 <script type="importmap">
 {
  "imports": {
-  "./js/core.js": "./js/core.js?23",
-  "./js/dom.js": "./js/dom.js?23",
-  "./js/store.js": "./js/store.js?23",
-  "./js/icons.js": "./js/icons.js?23",
-  "./js/motion.js": "./js/motion.js?23",
-  "./js/nav.js": "./js/nav.js?23",
-  "./js/catalog.js": "./js/catalog.js?23",
-  "./js/builder.js": "./js/builder.js?23",
-  "./js/order.js": "./js/order.js?23",
-  "./js/gallery.js": "./js/gallery.js?23",
-  "./js/carousel.js": "./js/carousel.js?23",
-  "./js/fields.js": "./js/fields.js?23",
-  "./js/cart.js": "./js/cart.js?23",
-  "./js/sections.js": "./js/sections.js?23"
+  "./js/core.js": "./js/core.js?24",
+  "./js/dom.js": "./js/dom.js?24",
+  "./js/store.js": "./js/store.js?24",
+  "./js/icons.js": "./js/icons.js?24",
+  "./js/motion.js": "./js/motion.js?24",
+  "./js/nav.js": "./js/nav.js?24",
+  "./js/catalog.js": "./js/catalog.js?24",
+  "./js/builder.js": "./js/builder.js?24",
+  "./js/order.js": "./js/order.js?24",
+  "./js/gallery.js": "./js/gallery.js?24",
+  "./js/carousel.js": "./js/carousel.js?24",
+  "./js/fields.js": "./js/fields.js?24",
+  "./js/cart.js": "./js/cart.js?24",
+  "./js/sections.js": "./js/sections.js?24"
  }
 }
 </script>
-<link rel="modulepreload" href="js/main.js?23">
-<link rel="modulepreload" href="js/core.js?23">
-<link rel="modulepreload" href="js/dom.js?23">
-<link rel="modulepreload" href="js/store.js?23">
-<link rel="modulepreload" href="js/icons.js?23">
-<link rel="modulepreload" href="js/motion.js?23">
-<link rel="modulepreload" href="js/nav.js?23">
-<link rel="modulepreload" href="js/catalog.js?23">
-<link rel="modulepreload" href="js/builder.js?23">
-<link rel="modulepreload" href="js/order.js?23">
-<link rel="modulepreload" href="js/gallery.js?23">
-<link rel="modulepreload" href="js/carousel.js?23">
-<link rel="modulepreload" href="js/fields.js?23">
-<link rel="modulepreload" href="js/cart.js?23">
-<link rel="modulepreload" href="js/sections.js?23">
+<link rel="modulepreload" href="js/main.js?24">
+<link rel="modulepreload" href="js/core.js?24">
+<link rel="modulepreload" href="js/dom.js?24">
+<link rel="modulepreload" href="js/store.js?24">
+<link rel="modulepreload" href="js/icons.js?24">
+<link rel="modulepreload" href="js/motion.js?24">
+<link rel="modulepreload" href="js/nav.js?24">
+<link rel="modulepreload" href="js/catalog.js?24">
+<link rel="modulepreload" href="js/builder.js?24">
+<link rel="modulepreload" href="js/order.js?24">
+<link rel="modulepreload" href="js/gallery.js?24">
+<link rel="modulepreload" href="js/carousel.js?24">
+<link rel="modulepreload" href="js/fields.js?24">
+<link rel="modulepreload" href="js/cart.js?24">
+<link rel="modulepreload" href="js/sections.js?24">
 <script>
 // Открытие дворца: один раз за визит и только если человек не просил убрать анимацию
 (h => { h.classList.add("js"); try { if (!sessionStorage.palace && !matchMedia("(prefers-reduced-motion:reduce)").matches && !location.hash && !location.search.includes("cake=")) h.classList.add("intro"); sessionStorage.palace = 1; } catch {} })(document.documentElement);
@@ -149,7 +149,6 @@
         <input class="trap" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
         <p class="status" role="status"></p>
         <button class="btn pale wide">Отправить заказ в WhatsApp</button>
-        <p class="demo-note" data-demo="order" hidden></p>
         <div class="also"><button type="button" class="btn ghost" id="toCart"><i data-icon="bag"></i>В корзину</button><button type="button" class="btn ghost" id="share"><i data-icon="share"></i>Поделиться</button></div>
       </div>
     </form>
@@ -210,7 +209,6 @@
       <input class="trap" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
       <p class="status" role="status"></p>
       <button class="btn full wide">Отправить в WhatsApp</button>
-      <p class="demo-note" data-demo="order" hidden></p>
     </form>
   </div>
 </section>
@@ -244,7 +242,6 @@
       <input class="trap" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
       <p class="status" role="status"></p>
       <button class="btn pale wide">Заказать всё в WhatsApp</button>
-      <p class="demo-note" data-demo="order" hidden></p>
     </form>
   </div>
 </div></dialog>
@@ -254,6 +251,6 @@
 <noscript><style>.catalog,.builder,.gallery{display:none}</style></noscript>
 <script src="config.js"></script>
 <!-- Если скрипт не загрузится, страница останется видимой без анимаций -->
-<script type="module" src="js/main.js?23" onerror="document.documentElement.classList.remove('js')"></script>
+<script type="module" src="js/main.js?24" onerror="document.documentElement.classList.remove('js')"></script>
 </body>
 </html>

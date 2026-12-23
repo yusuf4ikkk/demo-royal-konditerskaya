@@ -50,10 +50,7 @@ export function renderContacts() {
     map.dataset.src = src;
     map.innerHTML = `<iframe title="Карта: ${esc(c.points[0]?.address)}" loading="lazy" src="${esc(src)}"></iframe>`;
   }
-  $$("[data-demo]").forEach(el => {
-    el.hidden = !store.data.demo;
-    if (el.dataset.demo === "order") el.innerHTML = `Это демо-сайт, заказы пока пробные.${c.phone ? ` Заказать торт по-настоящему: ${call}` : ""}`;
-  });
+  $$("[data-demo]").forEach(el => { el.hidden = !store.data.demo; });
 }
 
 /** Все кнопки «Написать в WhatsApp» получают актуальный номер из админки. */
