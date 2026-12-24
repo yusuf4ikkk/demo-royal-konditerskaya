@@ -169,8 +169,8 @@ export function niceDate(input) {
 /** Самовывоз или доставка: адрес спрашиваем, только когда он нужен. */
 function wayField(box) {
   const id = box.dataset.way;
-  box.innerHTML = `<fieldset class="way"><legend>Как получите заказ</legend><label><input type="radio" name="way" value="pickup" checked>${icon("bag")}Заберу сам</label><label><input type="radio" name="way" value="delivery">${icon("truck")}Доставка</label></fieldset>
-    <div class="f" hidden>${icon("pin")}<label for="${id}-address">Адрес доставки</label><input id="${id}-address" name="address" autocomplete="street-address" enterkeyhint="done" maxlength="120" placeholder="Улица, дом, квартира"></div>`;
+  box.innerHTML = `<fieldset class="way"><legend>Как получите заказ</legend><label><input type="radio" name="way" value="pickup" checked>Заберу сам</label><label><input type="radio" name="way" value="delivery">Доставка</label></fieldset>
+    <div class="f" hidden><label for="${id}-address">Адрес доставки</label><input id="${id}-address" name="address" autocomplete="street-address" enterkeyhint="done" maxlength="120" placeholder="Улица, дом, квартира"></div>`;
   box.addEventListener("change", e => {
     if (e.target.name !== "way") return;
     const on = e.target.value === "delivery";
