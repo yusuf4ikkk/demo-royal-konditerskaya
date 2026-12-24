@@ -5,7 +5,6 @@ import { icon } from "./icons.js";
 import { store } from "./store.js";
 import { openViewer } from "./viewer.js";
 
-const STRIPS = 9; // из скольких полос собрана изогнутая картина
 let carousel;
 
 /** Карусель на главной. */
@@ -13,9 +12,7 @@ export function renderGallery() {
   if (!carousel) return;
   const { gallery } = store.data;
   $("#gallery").hidden = !gallery.length;
-  const strips = '<i class="strip"><b></b></i>'.repeat(STRIPS);
-  $("#ring").innerHTML = gallery.map((g, i) => `<button type="button" class="cake-card" aria-label="Открыть фото: ${esc(g.caption || i + 1)}">${strips}<span class="face"><img src="${esc(g.photo)}" alt="" loading="lazy" draggable="false">${icon("zoom")}</span></button><i class="cast"></i>`).join("");
-  $$(".cake-card").forEach((card, i) => card.style.setProperty("--photo", `url(${JSON.stringify(new URL(gallery[i].photo, document.baseURI).href)})`));
+  $("#ring").innerHTML = gallery.map((g, i) => `<button type="button" class="cake-card" aria-label="Открыть фото: ${esc(g.caption || i + 1)}"><span class="face"><img src="${esc(g.photo)}" alt="" loading="lazy" draggable="false">${icon("zoom")}</span></button>`).join("");
   carousel.refresh();
 }
 

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <!--csp-->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-A12AIq0bA1GDKzXk5tE8ZRbVRvoEP3Wj6gJATEyjqFY=' 'sha256-HkYsjLhEaqesZSKE5oqTDdNDavfSpf3FLKWgoqXRgbw='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-src https://maps.google.com https://www.google.com; form-action 'self'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-0hfnXF3p/eWaJNXUuhX8K+9IB5K6VNaRGuYDXPKxTww=' 'sha256-HkYsjLhEaqesZSKE5oqTDdNDavfSpf3FLKWgoqXRgbw='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-src https://maps.google.com https://www.google.com; form-action 'self'; base-uri 'none'">
 <!--/csp-->
 <!--seo-->
 <title>Фото тортов и выпечки | Галерея «Королевский пир», Манас</title>
@@ -27,45 +27,47 @@
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="preload" as="image" type="image/webp" href="img/logo-crown.webp">
 <link rel="preload" as="font" type="font/woff2" href="fonts/korolevskiy-cyrillic.woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?32">
+<link rel="stylesheet" href="styles.css?33">
 <!-- Версия у всех модулей одна: старые файлы из кэша не смешаются с новыми -->
 <script type="importmap">
 {
  "imports": {
-  "./js/core.js": "./js/core.js?32",
-  "./js/dom.js": "./js/dom.js?32",
-  "./js/store.js": "./js/store.js?32",
-  "./js/icons.js": "./js/icons.js?32",
-  "./js/motion.js": "./js/motion.js?32",
-  "./js/nav.js": "./js/nav.js?32",
-  "./js/catalog.js": "./js/catalog.js?32",
-  "./js/order.js": "./js/order.js?32",
-  "./js/gallery.js": "./js/gallery.js?32",
-  "./js/carousel.js": "./js/carousel.js?32",
-  "./js/fields.js": "./js/fields.js?32",
-  "./js/cart.js": "./js/cart.js?32",
-  "./js/sections.js": "./js/sections.js?32",
-  "./js/vision.js": "./js/vision.js?32",
-  "./js/viewer.js": "./js/viewer.js?32"
+  "./js/core.js": "./js/core.js?33",
+  "./js/dom.js": "./js/dom.js?33",
+  "./js/store.js": "./js/store.js?33",
+  "./js/icons.js": "./js/icons.js?33",
+  "./js/motion.js": "./js/motion.js?33",
+  "./js/nav.js": "./js/nav.js?33",
+  "./js/catalog.js": "./js/catalog.js?33",
+  "./js/order.js": "./js/order.js?33",
+  "./js/gallery.js": "./js/gallery.js?33",
+  "./js/carousel.js": "./js/carousel.js?33",
+  "./js/ring.js": "./js/ring.js?33",
+  "./js/fields.js": "./js/fields.js?33",
+  "./js/cart.js": "./js/cart.js?33",
+  "./js/sections.js": "./js/sections.js?33",
+  "./js/vision.js": "./js/vision.js?33",
+  "./js/viewer.js": "./js/viewer.js?33"
  }
 }
 </script>
-<link rel="modulepreload" href="js/main.js?32">
-<link rel="modulepreload" href="js/core.js?32">
-<link rel="modulepreload" href="js/dom.js?32">
-<link rel="modulepreload" href="js/store.js?32">
-<link rel="modulepreload" href="js/icons.js?32">
-<link rel="modulepreload" href="js/motion.js?32">
-<link rel="modulepreload" href="js/nav.js?32">
-<link rel="modulepreload" href="js/catalog.js?32">
-<link rel="modulepreload" href="js/order.js?32">
-<link rel="modulepreload" href="js/gallery.js?32">
-<link rel="modulepreload" href="js/carousel.js?32">
-<link rel="modulepreload" href="js/fields.js?32">
-<link rel="modulepreload" href="js/cart.js?32">
-<link rel="modulepreload" href="js/sections.js?32">
-<link rel="modulepreload" href="js/vision.js?32">
-<link rel="modulepreload" href="js/viewer.js?32">
+<link rel="modulepreload" href="js/main.js?33">
+<link rel="modulepreload" href="js/core.js?33">
+<link rel="modulepreload" href="js/dom.js?33">
+<link rel="modulepreload" href="js/store.js?33">
+<link rel="modulepreload" href="js/icons.js?33">
+<link rel="modulepreload" href="js/motion.js?33">
+<link rel="modulepreload" href="js/nav.js?33">
+<link rel="modulepreload" href="js/catalog.js?33">
+<link rel="modulepreload" href="js/order.js?33">
+<link rel="modulepreload" href="js/gallery.js?33">
+<link rel="modulepreload" href="js/carousel.js?33">
+<link rel="modulepreload" href="js/ring.js?33">
+<link rel="modulepreload" href="js/fields.js?33">
+<link rel="modulepreload" href="js/cart.js?33">
+<link rel="modulepreload" href="js/sections.js?33">
+<link rel="modulepreload" href="js/vision.js?33">
+<link rel="modulepreload" href="js/viewer.js?33">
 <script>
 // До первой отрисовки: версия для слабовидящих, чтобы страница не мигала
 (h => {
@@ -134,6 +136,6 @@
 
 <noscript><style>.sort,.gallery,.eye,#visionFoot{display:none}</style></noscript>
 <script src="config.js"></script>
-<script type="module" id="app" src="js/main.js?32"></script>
+<script type="module" id="app" src="js/main.js?33"></script>
 </body>
 </html>
