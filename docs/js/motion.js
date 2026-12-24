@@ -33,6 +33,7 @@ export function followScroll() {
     const vh = innerHeight;
     if (isCalm()) return;
     drift(vh);
+    if (!road) return;
     const r = road.getBoundingClientRect();
     if (r.top < vh && r.bottom > 0) {
       const p = 1 - r.top / vh;

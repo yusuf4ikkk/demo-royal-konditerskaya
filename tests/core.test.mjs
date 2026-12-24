@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFile, readdir } from "node:fs/promises";
 import test from "node:test";
-import { cartLines, cartTotal, esc, formatPhone, monthGrid, openNow, quickDates, resolveCart, ringPlace, ruDate, som, tomorrow, validateOrder, waLink, wrap } from "../docs/js/core.js";
+import { allPhotos, cartLines, cartTotal, esc, formatPhone, monthGrid, openNow, quickDates, resolveCart, ringPlace, ruDate, som, tomorrow, validateOrder, waLink, wrap } from "../docs/js/core.js";
 import { icon, iconNames } from "../docs/js/icons.js";
 
 const now = new Date(2026, 11, 31, 23, 30);
@@ -92,4 +92,12 @@ test("телефон, быстрые даты и адрес доставки", (
   const order = { name: "А", phone: "0700 123 456", date: "2027-01-01", way: "delivery", address: "" };
   assert.ok(validateOrder(order, now).address);
   assert.deepEqual(validateOrder({ ...order, address: "Ленина, 5" }, now), {});
+});
+
+test("в галерее только настоящие фото и без повторов", () => {
+  const photos = allPhotos(site).map(p => p.photo);
+  assert.ok(photos.length > 15);
+  assert.equal(new Set(photos).size, photos.length);
+  assert.ok(!photos.some(p => p.includes("stock-")));
+  assert.equal(photos[0], site.gallery[0].photo);
 });

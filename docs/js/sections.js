@@ -4,6 +4,7 @@ import { icon } from "./icons.js";
 import { store, wa } from "./store.js";
 
 export function renderAbout() {
+  if (!$("#story")) return;
   const a = store.data.about;
   $("#story").innerHTML = a.text.split(/\n\s*\n/).filter(Boolean).map(p => `<p>${esc(p)}</p>`).join("");
   const photos = [...(a.bakerPhoto ? [{ photo: a.bakerPhoto, caption: a.baker || "Кондитер" }] : []), ...a.photos];
@@ -23,6 +24,7 @@ const review = r => `<li class="rv">
   <footer>${r.cake ? `<img src="${esc(r.cake)}" alt="" width="56" height="70" loading="lazy">` : ""}<p>${r.about ? `<span>${esc(r.about)}</span>` : ""}${r.source ? `<a href="${esc(r.source)}" target="_blank" rel="noopener">Проверить: ${from(r.source)}</a>` : ""}</p></footer></li>`;
 
 export function renderReviews() {
+  if (!$("#rev")) return;
   const list = store.data.reviews;
   $("#rev").innerHTML = `<ul class="revs" tabindex="0" aria-label="Отзывы, листаются вбок">${list.map(review).join("")}<li class="rv yours"><h3>${list.length ? "Ваш отзыв" : "Будьте первым"}</h3><p>Брали у нас торт? Напишите пару слов и пришлите фото, поставим сюда.</p><a class="btn ghost" data-wa="Здравствуйте! Хочу оставить отзыв о торте." target="_blank" rel="noopener">${icon("chat")}Написать отзыв</a></li></ul>`;
   $("#revNote").hidden = !list.some(r => r.source);
@@ -37,18 +39,20 @@ function point(p) {
 
 export function renderContacts() {
   const c = store.data.contacts, tel = c.phone.replace(/[^\d+]/g, ""), call = `<a href="tel:${esc(tel)}">${esc(c.phone)}</a>`;
-  $("#delivery").textContent = c.delivery;
-  $("#cinfo").innerHTML = (c.phone ? `<div>${icon("phone")}<dt>Телефон</dt><dd>${call}</dd></div>` : "") + c.points.map(point).join("");
-  $("#getting").innerHTML = [
-    ["truck", "Доставка", c.deliveryInfo],
-    ["bag", "Самовывоз", c.points.length && `Бесплатно, ${c.points.length > 1 ? "из любого нашего магазина" : "из магазина"}: ${c.points.map(p => p.address).join(" или ")}.`],
-    ["card", "Оплата", c.payment],
-  ].filter(r => r[2]).map(([ic, h, t]) => `<li>${icon(ic)}<div><h3>${h}</h3><p>${esc(t)}</p></div></li>`).join("");
   $("#fshops").innerHTML = (c.phone ? `<li>${call}</li>` : "") + c.points.map(p => { const now = openNow(p.hours); return `<li><a href="${esc(route(p))}" target="_blank" rel="noopener">${esc(p.address)}</a><small>${esc(p.hours)}${now ? `, ${now.open ? "сейчас открыто" : "сейчас закрыто"}` : ""}</small></li>`; }).join("");
-  const src = `https://maps.google.com/maps?q=${encodeURIComponent(c.points[0]?.map || "Манас, Кыргызстан")}&z=15&hl=ru&output=embed`, map = $("#map");
-  if (map.dataset.src !== src) {
-    map.dataset.src = src;
-    map.innerHTML = `<iframe title="Карта: ${esc(c.points[0]?.address)}" loading="lazy" src="${esc(src)}"></iframe>`;
+  if ($("#cinfo")) {
+    $("#delivery").textContent = c.delivery;
+    $("#cinfo").innerHTML = (c.phone ? `<div>${icon("phone")}<dt>Телефон</dt><dd>${call}</dd></div>` : "") + c.points.map(point).join("");
+    $("#getting").innerHTML = [
+      ["truck", "Доставка", c.deliveryInfo],
+      ["bag", "Самовывоз", c.points.length && `Бесплатно, ${c.points.length > 1 ? "из любого нашего магазина" : "из магазина"}: ${c.points.map(p => p.address).join(" или ")}.`],
+      ["card", "Оплата", c.payment],
+    ].filter(r => r[2]).map(([ic, h, t]) => `<li>${icon(ic)}<div><h3>${h}</h3><p>${esc(t)}</p></div></li>`).join("");
+    const src = `https://maps.google.com/maps?q=${encodeURIComponent(c.points[0]?.map || "Манас, Кыргызстан")}&z=15&hl=ru&output=embed`, map = $("#map");
+    if (map.dataset.src !== src) {
+      map.dataset.src = src;
+      map.innerHTML = `<iframe title="Карта: ${esc(c.points[0]?.address)}" loading="lazy" src="${esc(src)}"></iframe>`;
+    }
   }
   $$("[data-demo]").forEach(el => { el.hidden = !store.data.demo; });
 }

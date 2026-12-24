@@ -19,6 +19,7 @@ from royal.settings import find_database
 
 from .api import hit, hits
 from .models import Cake, GalleryPhoto, Order, SiteSettings, StoredFile, wa_digits
+from .pages import PAGES
 from .seo import policy
 
 ORIGIN = "https://yusuf4ikkk.github.io"
@@ -218,7 +219,7 @@ class ShopTests(TestCase):
         Cake.objects.filter(name="Зебра").update(name="Зебра</script><b>")
         html = self.client.get("/").content.decode()
         self.assertIn('content="noindex"', html)
-        self.assertNotIn('"Product"', html)  # цены пока придуманные
+        self.assertNotIn('"Product"', self.client.get("/torty").content.decode())  # цены пока придуманные
         self.assertIn('href="http://testserver/"', html)
         self.assertIn("Джалал-Абад", html)
         self.assertNotIn("</script><b>", html)
@@ -227,16 +228,30 @@ class ShopTests(TestCase):
         html = self.client.get("/").content.decode()
         self.assertIn("index,follow", html)
         graph = json.loads(re.search(r'ld\+json">(.*?)</script>', html)[1])["@graph"]
-        self.assertEqual([x["@type"] for x in graph], ["WebSite", "Bakery", "Bakery", "ItemList"])
+        self.assertEqual([x["@type"] for x in graph], ["WebSite", "Bakery", "Bakery"])
+        html = self.client.get("/torty").content.decode()
+        self.assertIn('"Product"', html)
+        self.assertIn('rel="canonical" href="http://testserver/torty"', html)
         self.assertEqual(graph[1]["openingHoursSpecification"]["opens"], "08:00")
         self.assertIn("http://testserver/sitemap.xml", self.client.get("/robots.txt").content.decode())
         self.assertContains(self.client.get("/sitemap.xml"), "<loc>http://testserver/</loc>")
 
     def test_saved_page_is_up_to_date(self):
         """После правок встроенных скриптов нужен export_site, иначе браузер их не запустит."""
-        html = (settings.SITE_DIR / "index.html").read_text("utf-8")
         api = re.search(r'^window\.ROYAL_API = "(https://[^"/]+)"', (settings.SITE_DIR / "config.js").read_text("utf-8"), re.M)
-        self.assertIn(policy(html, api[1] if api else ""), html)
+        for name in ("index.html", *PAGES):
+            html = (settings.SITE_DIR / name).read_text("utf-8")
+            self.assertIn(policy(html, api[1] if api else ""), html, name)
+
+    def test_separate_pages(self):
+        cakes, home = self.client.get("/torty").content.decode(), self.client.get("/").content.decode()
+        self.assertEqual((cakes.count('class="item"'), home.count('class="item"')), (25, 8))
+        self.assertIn('href="torty" aria-current="page"', cakes)
+        self.assertNotRegex(cakes, r'href="#(?!catalog)\w+"')  # ссылки на разделы ведут на главную
+        photos = self.client.get("/galereya").content.decode()
+        self.assertNotIn("stock-", photos.split("<main>")[1].split("</main>")[0])  # чужих фото в галерее нет
+        self.assertGreater(photos.count("<li><button"), 15)
+        self.assertRedirects(self.client.get("/torty/"), "/torty", status_code=301)
 
     def test_security_headers(self):
         self.login()

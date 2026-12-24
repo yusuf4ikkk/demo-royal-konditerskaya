@@ -12,7 +12,10 @@ from urllib.parse import quote, urljoin
 
 from django.utils.html import escape
 
+from .pages import PAGES, build
+
 PAGES_URL = "https://yusuf4ikkk.github.io/demo-royal-konditerskaya/"  # этот адрес записан в файлах docs/
+START = 8  # сколько тортов на главной, столько же показывает docs/js/catalog.js
 TITLE = "Торты на заказ в Манасе (Джалал-Абад) | Королевский пир"
 INSTAGRAM = "https://www.instagram.com/korolevskiy_kg/"
 DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
@@ -39,7 +42,7 @@ def opening(hours):
                                           "opens": f"{h1:0>2}:{m1}", "closes": f"{h2:0>2}:{m2}"}}
 
 
-def schema(data, base):
+def schema(data, base, page=""):
     c, prices = data["contacts"], [x["price"] for x in data["cakes"]]
     shop_id = f"{base}#bakery"
 
@@ -60,42 +63,55 @@ def schema(data, base):
               "publisher": {"@id": shop_id}}]
     graph += [shop(i, p) for i, p in enumerate(c["points"])]
     # Придуманные цены и чужие фото поисковику не показываем: только настоящий каталог
-    goods = [] if data["demo"] else [x for x in data["cakes"] if not x["sample"]]
+    goods = [] if data["demo"] or page != "torty" else [x for x in data["cakes"] if not x["sample"]]
     if goods:
         graph.append({"@type": "ItemList", "name": "Каталог тортов", "itemListElement": [{
             "@type": "ListItem", "position": i, "item": {
                 "@type": "Product", "name": x["name"], "description": x["filling"] or x["name"],
-                "image": urljoin(base, x["photo"]), "url": f"{base}#catalog",
-                "offers": {"@type": "Offer", "price": x["price"], "priceCurrency": "KGS", "url": f"{base}#catalog",
+                "image": urljoin(base, x["photo"]), "url": f"{base}torty",
+                "offers": {"@type": "Offer", "price": x["price"], "priceCurrency": "KGS", "url": f"{base}torty",
                            "availability": "https://schema.org/" + ("InStock" if x["status"] == "stock" else "PreOrder"),
                            "seller": {"@id": shop_id}}}} for i, x in enumerate(goods, 1)]})
+    if page:
+        graph.append({"@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Главная", "item": base},
+            {"@type": "ListItem", "position": 2, "name": TEXTS[page][0].split(" | ")[0], "item": f"{base}{page}"}]})
     text = json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False)
     return text.replace("<", "\\u003c")  # название торта не сможет закрыть тег script
 
 
-def head(data, base):
-    about = escape(description(data))
+TEXTS = {  # адрес страницы: заголовок и описание
+    "torty": ("Каталог тортов с ценами в Манасе (Джалал-Абад) | Королевский пир",
+              "Все торты «Королевского пира» с ценами, весом и составом: свадебные, праздничные, бенто, десерты и выпечка."),
+    "galereya": ("Фото тортов и выпечки | Галерея «Королевский пир», Манас",
+                 "Настоящие фото тортов, бенто, десертов и магазина кондитерской «Королевский пир» в Манасе (Джалал-Абад)."),
+}
+
+
+def head(data, base, page=""):
+    title, about = TEXTS.get(page, (TITLE, description(data)))
+    about = escape(about)
     # Пока включена пометка «демо-версия», сайт закрыт от поиска и не соперничает со страницами кондитерской
     robots = "noindex" if data["demo"] else "index,follow,max-image-preview:large"
     return f"""
-<title>{TITLE}</title>
+<title>{title}</title>
 <meta name="description" content="{about}">
 <meta name="robots" content="{robots}">
-<link rel="canonical" href="{base}">
+<link rel="canonical" href="{base}{page}">
 <meta property="og:type" content="website"><meta property="og:locale" content="ru_RU">
 <meta property="og:site_name" content="Королевский пир">
-<meta property="og:url" content="{base}">
-<meta property="og:title" content="Королевский пир: торты на заказ в Манасе">
+<meta property="og:url" content="{base}{page}">
+<meta property="og:title" content="{escape(title.split(" | ")[0]) if page else "Королевский пир: торты на заказ в Манасе"}">
 <meta property="og:description" content="{about}">
 <meta property="og:image" content="{base}img/og.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Королевский торт с золотой короной">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{schema(data, base)}</script>
+<script type="application/ld+json">{schema(data, base, page)}</script>
 """
 
 
-def cards(data):
+def cards(data, limit=None):
     number = data["contacts"]["whatsapp"]
 
     def card(c):
@@ -109,7 +125,22 @@ def cards(data):
                 f'<span>{escape(c["weight"])}</span></div>'
                 f'<a class="btn full" href="https://wa.me/{number}?text={order}" target="_blank" rel="noopener">'
                 f'Заказать</a></article>')
-    return "\n".join(card(c) for c in data["cakes"])
+    return "\n".join(card(c) for c in data["cakes"][:limit])
+
+
+def all_photos(data):
+    """Те же фото и тот же порядок, что в allPhotos() из docs/js/core.js."""
+    found = {}
+    cakes = [{"photo": c["photo"], "caption": c["name"]} for c in data["cakes"] if not c["sample"]]
+    for p in data["gallery"] + data["about"]["photos"] + cakes:
+        found.setdefault(p["photo"], p)
+    return list(found.values())
+
+
+def photos(data):
+    return "".join(
+        f'<li><button type="button"><img src="{escape(p["photo"])}" alt="{escape(p["caption"])}" '
+        f'width="720" height="900" loading="lazy"></button><p>{escape(p["caption"])}</p></li>' for p in all_photos(data))
 
 
 def contacts(data):
@@ -137,20 +168,33 @@ def put(html, name, content):
     return html[:start] + content + html[end:]
 
 
-def render(html, data, base=PAGES_URL, api=""):
-    html = put(html, "seo", head(data, base))
-    html = put(html, "cards", "\n" + cards(data) + "\n")
-    html = put(html, "contacts", contacts(data))
-    html = put(html, "story", "".join(f"<p>{escape(p)}</p>" for p in re.split(r"\n\s*\n", data["about"]["text"]) if p.strip()))
-    return put(html, "csp", f'\n<meta http-equiv="Content-Security-Policy" content="{policy(html, api)}">\n')
+def render(index, data, base=PAGES_URL, api="", name="index.html"):
+    """index: текст docs/index.html, name: какую страницу из него собрать."""
+    page = PAGES[name][0] if name in PAGES else ""
+    html = build(index, name) if page else index
+    parts = {
+        "seo": head(data, base, page),
+        "cards": "\n" + cards(data, None if page else START) + "\n",
+        "photos": photos(data),
+        "contacts": contacts(data),
+        "story": "".join(f"<p>{escape(p)}</p>" for p in re.split(r"\n\s*\n", data["about"]["text"]) if p.strip()),
+        "csp": f'\n<meta http-equiv="Content-Security-Policy" content="{policy(html, api)}">\n',
+    }
+    for key, content in parts.items():
+        if f"<!--{key}-->" in html:
+            html = put(html, key, content)
+    return html
 
 
 def sitemap(data, base=PAGES_URL):
-    photos = [x["photo"] for x in data["cakes"] if not x["sample"]] + [g["photo"] for g in data["gallery"]]
-    images = "".join(f"<image:image><image:loc>{escape(urljoin(base, p))}</image:loc></image:image>"
-                     for p in dict.fromkeys(photos))
+    def images(paths):
+        return "".join(f"<image:image><image:loc>{escape(urljoin(base, p))}</image:loc></image:image>" for p in paths)
+
+    urls = [("", ""), ("torty", images(c["photo"] for c in data["cakes"] if not c["sample"])),
+            ("galereya", images(p["photo"] for p in all_photos(data)))]
     return ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
-            f'xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"><url><loc>{base}</loc>{images}</url></urlset>\n')
+            'xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">'
+            + "".join(f"<url><loc>{base}{path}</loc>{pics}</url>" for path, pics in urls) + "</urlset>\n")
 
 
 def robots(base=PAGES_URL):

@@ -10,6 +10,7 @@ from django.views.static import serve
 
 from . import seo
 from .api import site_data
+from .pages import PAGES
 
 WAIT = """<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
 <title>Осталось подключить базу</title><body style="font:17px/1.6 system-ui;max-width:34em;margin:12vh auto;padding:0 20px">
@@ -69,12 +70,12 @@ def for_search(request, path):
         return HttpResponse(seo.robots(base), content_type="text/plain; charset=utf-8")
     if path == "sitemap.xml":
         return HttpResponse(seo.sitemap(site_data(), base), content_type="application/xml")
-    html = (settings.SITE_DIR / path).read_text("utf-8")
-    return HttpResponse(seo.render(html, site_data(), base))
+    html = (settings.SITE_DIR / "index.html").read_text("utf-8")
+    return HttpResponse(seo.render(html, site_data(), base, name=path))
 
 
 def page(request, path):
-    if path in ("index.html", "robots.txt", "sitemap.xml") and not settings.SETUP_NEEDED:
+    if path in ("index.html", *PAGES, "robots.txt", "sitemap.xml") and not settings.SETUP_NEEDED:
         try:
             r = for_search(request, path)
             r["Cache-Control"] = "no-cache"

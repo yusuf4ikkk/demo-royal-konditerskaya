@@ -36,7 +36,9 @@ export function initNav() {
     const a = links.find(l => l.hash === `#${e.target.id}`);
     if (e.isIntersecting) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
   }), { rootMargin: "-45% 0px -54%" });
-  links.forEach(a => spy.observe($(a.hash)));
+  // На отдельных страницах этих разделов нет: там пункт меню уже отмечен в разметке
+  const parts = links.map(a => a.getAttribute("href").startsWith("#") && $(a.hash)).filter(Boolean);
+  parts.forEach(el => spy.observe(el));
 
   // Плавающая кнопка WhatsApp уступает место формам
   const busy = new Set();
@@ -44,5 +46,5 @@ export function initNav() {
     es.forEach(e => busy[e.isIntersecting ? "add" : "delete"](e.target));
     $(".float").classList.toggle("off", busy.size > 0);
   }, { threshold: .15 });
-  ["#oform", ".hero-act"].forEach(s => fab.observe($(s)));
+  ["#oform", ".hero-act"].map(s => $(s)).filter(Boolean).forEach(el => fab.observe(el));
 }

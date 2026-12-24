@@ -92,7 +92,7 @@ export function initCart() {
     // Список перерисован: возвращаем фокус на ту же кнопку, чтобы не терять место с клавиатуры
     ($(`[data-at="${at}"][data-d="${d}"]`, box) || $("[data-close]", box)).focus();
   });
-  $("#cards").addEventListener("click", e => {
+  $("#cards")?.addEventListener("click", e => {
     const b = e.target.closest("[data-cart]");
     if (b) add({ id: Number(b.dataset.cart), qty: 1 }, $("img", b.parentNode));
   });

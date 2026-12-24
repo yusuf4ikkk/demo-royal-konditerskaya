@@ -6,6 +6,7 @@ from django.core.management.base import BaseCommand
 
 from shop import seo
 from shop.api import site_data
+from shop.pages import PAGES
 
 
 class Command(BaseCommand):
@@ -14,9 +15,10 @@ class Command(BaseCommand):
     def handle(self, **kw):
         docs, data = settings.SITE_DIR, site_data()
         api = re.search(r'^window\.ROYAL_API = "(https://[^"/]+)"', (docs / "config.js").read_text("utf-8"), re.M)
+        index = (docs / "index.html").read_text("utf-8")
         files = {
             "data.json": json.dumps(data, ensure_ascii=False, indent=1) + "\n",
-            "index.html": seo.render((docs / "index.html").read_text("utf-8"), data, api=api[1] if api else ""),
+            **{name: seo.render(index, data, api=api[1] if api else "", name=name) for name in ("index.html", *PAGES)},
             "sitemap.xml": seo.sitemap(data),
             "robots.txt": seo.robots(),
         }

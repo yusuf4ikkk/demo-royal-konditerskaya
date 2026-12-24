@@ -25,7 +25,7 @@ function apply(state) {
   [...Object.keys(OPTIONS), "vision"].forEach(k => { if (state[k]) root.dataset[k] = state[k]; else delete root.dataset[k]; });
   // Карусель сама не крутится
   const play = $("[data-play]");
-  if (state.vision && play.getAttribute("aria-pressed") !== "true") play.click();
+  if (state.vision && play && play.getAttribute("aria-pressed") !== "true") play.click();
   dispatchEvent(new Event("resize")); // карусель заново измеряет картины
 }
 

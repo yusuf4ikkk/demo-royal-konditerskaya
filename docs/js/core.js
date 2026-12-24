@@ -59,6 +59,12 @@ export function ringPlace(offset, n) {
   };
 }
 
+/** Вся галерея: работы, фото кондитерской и торты с настоящими фото. Одинаковые снимки не повторяем. */
+export function allPhotos({ gallery, about, cakes }) {
+  const list = [...gallery, ...about.photos, ...cakes.filter(c => !c.sample).map(c => ({ photo: c.photo, caption: c.name }))];
+  return list.filter((p, i) => list.findIndex(x => x.photo === p.photo) === i);
+}
+
 /** Состав корзины → строки с названиями и ценами. Пропавшие из продажи торты пропускаем. */
 export function resolveCart(items, { cakes }) {
   return items.flatMap((item, at) => {

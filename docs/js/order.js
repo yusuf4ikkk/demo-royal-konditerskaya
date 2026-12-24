@@ -61,7 +61,7 @@ export async function send(form, extra, lines) {
 }
 
 export function initOrders() {
-  $("#oform").addEventListener("submit", e => {
+  $("#oform")?.addEventListener("submit", e => {
     e.preventDefault();
     const { occasion, budget, wish } = e.target.elements, details = wish.value.trim();
     send(e.target, { occasion: occasion.value, budget: budget.value, details }, [`Повод: ${occasion.value}`, `Бюджет: ${budget.value}`, ...(details ? [`Пожелания: ${details}`] : [])]);
