@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <!--csp-->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-onuhA/2J469jI0SOfHTxwmfoKU4LjjpzuL7jftdAzRs=' 'sha256-/t6aLluBprqYbnr2ux5yY6pLgMOdXUZuiqqKrX3NO70=' 'sha256-2HHTKvbm+WNYj40kApnjeYwEDXC6m3vswj6vPpQ2+D0='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-src https://maps.google.com https://www.google.com; form-action 'self'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-RLSMH9F00UiCQiOLNPItkraAJcx5Y6FXOR/ZAy4xsTU=' 'sha256-HkYsjLhEaqesZSKE5oqTDdNDavfSpf3FLKWgoqXRgbw='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-src https://maps.google.com https://www.google.com; form-action 'self'; base-uri 'none'">
 <!--/csp-->
 <!--seo-->
 <title>Торты на заказ в Манасе (Джалал-Абад) | Королевский пир</title>
@@ -28,76 +28,53 @@
 <link rel="preload" as="image" type="image/webp" href="img/hero.webp" fetchpriority="high">
 <link rel="preload" as="image" type="image/webp" href="img/logo-crown.webp">
 <link rel="preload" as="font" type="font/woff2" href="fonts/korolevskiy-cyrillic.woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?28">
+<link rel="stylesheet" href="styles.css?30">
 <!-- Версия у всех модулей одна: старые файлы из кэша не смешаются с новыми -->
 <script type="importmap">
 {
  "imports": {
-  "./js/core.js": "./js/core.js?28",
-  "./js/dom.js": "./js/dom.js?28",
-  "./js/store.js": "./js/store.js?28",
-  "./js/icons.js": "./js/icons.js?28",
-  "./js/motion.js": "./js/motion.js?28",
-  "./js/nav.js": "./js/nav.js?28",
-  "./js/catalog.js": "./js/catalog.js?28",
-  "./js/order.js": "./js/order.js?28",
-  "./js/gallery.js": "./js/gallery.js?28",
-  "./js/carousel.js": "./js/carousel.js?28",
-  "./js/fields.js": "./js/fields.js?28",
-  "./js/cart.js": "./js/cart.js?28",
-  "./js/sections.js": "./js/sections.js?28",
-  "./js/vision.js": "./js/vision.js?28"
+  "./js/core.js": "./js/core.js?30",
+  "./js/dom.js": "./js/dom.js?30",
+  "./js/store.js": "./js/store.js?30",
+  "./js/icons.js": "./js/icons.js?30",
+  "./js/motion.js": "./js/motion.js?30",
+  "./js/nav.js": "./js/nav.js?30",
+  "./js/catalog.js": "./js/catalog.js?30",
+  "./js/order.js": "./js/order.js?30",
+  "./js/gallery.js": "./js/gallery.js?30",
+  "./js/carousel.js": "./js/carousel.js?30",
+  "./js/fields.js": "./js/fields.js?30",
+  "./js/cart.js": "./js/cart.js?30",
+  "./js/sections.js": "./js/sections.js?30",
+  "./js/vision.js": "./js/vision.js?30"
  }
 }
 </script>
-<link rel="modulepreload" href="js/main.js?28">
-<link rel="modulepreload" href="js/core.js?28">
-<link rel="modulepreload" href="js/dom.js?28">
-<link rel="modulepreload" href="js/store.js?28">
-<link rel="modulepreload" href="js/icons.js?28">
-<link rel="modulepreload" href="js/motion.js?28">
-<link rel="modulepreload" href="js/nav.js?28">
-<link rel="modulepreload" href="js/catalog.js?28">
-<link rel="modulepreload" href="js/order.js?28">
-<link rel="modulepreload" href="js/gallery.js?28">
-<link rel="modulepreload" href="js/carousel.js?28">
-<link rel="modulepreload" href="js/fields.js?28">
-<link rel="modulepreload" href="js/cart.js?28">
-<link rel="modulepreload" href="js/sections.js?28">
-<link rel="modulepreload" href="js/vision.js?28">
+<link rel="modulepreload" href="js/main.js?30">
+<link rel="modulepreload" href="js/core.js?30">
+<link rel="modulepreload" href="js/dom.js?30">
+<link rel="modulepreload" href="js/store.js?30">
+<link rel="modulepreload" href="js/icons.js?30">
+<link rel="modulepreload" href="js/motion.js?30">
+<link rel="modulepreload" href="js/nav.js?30">
+<link rel="modulepreload" href="js/catalog.js?30">
+<link rel="modulepreload" href="js/order.js?30">
+<link rel="modulepreload" href="js/gallery.js?30">
+<link rel="modulepreload" href="js/carousel.js?30">
+<link rel="modulepreload" href="js/fields.js?30">
+<link rel="modulepreload" href="js/cart.js?30">
+<link rel="modulepreload" href="js/sections.js?30">
+<link rel="modulepreload" href="js/vision.js?30">
 <script>
-// До первой отрисовки: версия для слабовидящих и открытие дворца. Оно играет один раз за визит и только если анимацию не отключили
+// До первой отрисовки: версия для слабовидящих, чтобы страница не мигала
 (h => {
   h.classList.add("js");
   addEventListener("error", e => { if (e.target.id === "app") h.classList.remove("js"); }, true); // скрипт не загрузился: страница остаётся видимой
-  try {
-    Object.assign(h.dataset, JSON.parse(localStorage.getItem("pir:vision")));
-    if (!h.dataset.vision && !sessionStorage.palace && !matchMedia("(prefers-reduced-motion:reduce)").matches && !location.hash && !location.search.includes("cake=")) h.classList.add("intro");
-    sessionStorage.palace = 1;
-  } catch {}
+  try { Object.assign(h.dataset, JSON.parse(localStorage.getItem("pir:vision"))); } catch {}
 })(document.documentElement);
 </script>
 </head>
 <body>
-<div id="gate" aria-hidden="true"></div>
-<script>
-{
-  const emblem = `<svg viewBox="0 0 400 340"><defs><radialGradient id="wax" cx=".38" cy=".32" r=".8"><stop offset="0" stop-color="#7a2530"/><stop offset=".55" stop-color="#4a1218"/><stop offset="1" stop-color="#2e090d"/></radialGradient></defs>
-  <path class="d d0" pathLength="1" d="M200 138H120"/><path class="d d0" pathLength="1" d="M200 138H280"/>
-  <image class="real" href="img/logo-crown.webp" x="134" y="46" width="132" height="84"/>
-  <g class="nm"><text x="201" y="196">КОРОЛЕВСКИЙ ПИР</text></g>
-  <g class="seal"><path fill="url(#wax)" d="M200 226c11-1 17 5 26 10 9 4 15 11 16 22 2 10 0 18-4 27-5 9-12 16-23 21-9 5-19 4-29 1-11-3-19-9-24-19-6-9-6-19-3-29 3-11 8-20 18-25 8-5 13-8 23-8z"/><circle cx="200" cy="268" r="29" fill="none" stroke="#8d3a43" stroke-width=".8"/><circle cx="200" cy="268" r="25.500" fill="none" stroke="#2a080c" stroke-width=".8"/><text x="200" y="280">К</text></g></svg>`;
-  const root = document.documentElement, gate = document.getElementById("gate");
-  if (root.classList.contains("intro")) {
-    gate.innerHTML = `<div class="door l">${emblem}</div><div class="door r">${emblem}</div>`;
-    const end = () => { root.classList.remove("intro", "parting"); gate.remove(); };
-    const part = () => root.classList.add("parting");
-    const t1 = setTimeout(part, 2500), t2 = setTimeout(end, 5200);
-    // касание не обрывает сцену, а сразу открывает двери
-    gate.addEventListener("click", () => { clearTimeout(t1); clearTimeout(t2); part(); gate.querySelectorAll(".door").forEach(d => d.style.animationDelay = "0s"); setTimeout(end, 2600); }, { once: true });
-  }
-}
-</script>
 <a class="skip" href="#catalog">К каталогу</a>
 
 <header class="site" id="top">
@@ -259,6 +236,6 @@
 
 <noscript><style>.sort,.gallery,.eye,#visionFoot{display:none}</style></noscript>
 <script src="config.js"></script>
-<script type="module" id="app" src="js/main.js?28"></script>
+<script type="module" id="app" src="js/main.js?30"></script>
 </body>
 </html>
