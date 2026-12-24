@@ -94,7 +94,7 @@ export function initCart() {
   });
   $("#cards").addEventListener("click", e => {
     const b = e.target.closest("[data-cart]");
-    if (b) add({ id: Number(b.dataset.cart), qty: 1 }, $("img", b.closest(".item")));
+    if (b) add({ id: Number(b.dataset.cart), qty: 1 }, $("img", b.parentNode));
   });
   $("#cform").addEventListener("submit", async e => {
     e.preventDefault();

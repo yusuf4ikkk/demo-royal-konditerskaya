@@ -3,6 +3,7 @@ import { initCatalog, renderCatalog, renderSpecial } from "./catalog.js";
 import { initFields } from "./fields.js";
 import { initGallery, renderGallery } from "./gallery.js";
 import { hydrateIcons } from "./icons.js";
+import { followScroll, watch } from "./motion.js";
 import { initNav } from "./nav.js";
 import { initOrders } from "./order.js";
 import { renderAbout, renderContacts, renderReviews, wireWhatsApp } from "./sections.js";
@@ -16,8 +17,11 @@ initCatalog();
 initOrders();
 initCart();
 initGallery();
+followScroll();
 initVision();
+watch();
 
 loadSite(() => {
   [renderSpecial, renderCatalog, renderCart, renderGallery, renderAbout, renderReviews, renderContacts, wireWhatsApp].forEach(f => f());
+  watch();
 });

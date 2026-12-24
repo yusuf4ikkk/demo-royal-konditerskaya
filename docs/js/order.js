@@ -1,5 +1,6 @@
 import { esc, ruDate, validateOrder } from "./core.js";
 import { $, $$, recall, remember } from "./dom.js";
+import { seal } from "./icons.js";
 import { API, wa } from "./store.js";
 
 function mark(field, text) {
@@ -34,21 +35,21 @@ export async function send(form, extra, lines) {
     delivery: way.value === "delivery" ? `Доставка: ${address.value.trim()}` : "Самовывоз" };
   remember("client", { name: order.name, phone: order.phone, address: address.value.trim() });
   const link = wa(["Здравствуйте! Хочу заказать торт.", ...lines, `Дата праздника: ${ruDate(order.date)}`, order.delivery, `Имя: ${order.name}`, `Телефон: ${order.phone}`].join("\n"));
-  const say = text => {
-    status.innerHTML = `<span>${esc(text)} <a href="${esc(link)}" target="_blank" rel="noopener">Открыть WhatsApp</a></span>`;
+  const say = (text, stamped) => {
+    status.innerHTML = `${stamped ? seal() : ""}<span>${esc(text)} <a href="${esc(link)}" target="_blank" rel="noopener">Открыть WhatsApp</a></span>`;
   };
   // Запрос уходит до открытия WhatsApp, а окно открывается сразу по нажатию: иначе телефон его заблокирует
   const saving = API === null ? null : save(order);
   window.open(link, "_blank", "noopener");
   if (!saving) {
-    say("Сообщение с заказом готово. Нажмите «Отправить» в WhatsApp, чтобы мы его получили.");
+    say("Сообщение с заказом готово. Нажмите «Отправить» в WhatsApp, чтобы мы его получили.", true);
     return false;
   }
   button.disabled = true;
   say("Сохраняем заказ…");
   try {
     const r = await saving;
-    if (r.ok) say(`Заказ${r.number ? ` №${r.number}` : ""} принят. Отправьте сообщение в WhatsApp, чтобы обсудить детали.`);
+    if (r.ok) say(`Заказ${r.number ? ` №${r.number}` : ""} принят. Отправьте сообщение в WhatsApp, чтобы обсудить детали.`, true);
     else say(`${r.error}.`);
     return r.ok;
   } catch {

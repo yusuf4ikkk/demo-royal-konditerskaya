@@ -89,7 +89,7 @@ def head(data, base):
 <meta property="og:description" content="{about}">
 <meta property="og:image" content="{base}img/og.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Торт «Зебра» кондитерской «Королевский пир»">
+<meta property="og:image:alt" content="Королевский торт с золотой короной">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{schema(data, base)}</script>
 """
@@ -102,13 +102,13 @@ def cards(data):
         order = quote(f"Здравствуйте! Хочу заказать: {c['name']} ({c['weight']}, {money(c['price'])} сом).")
         alt = f"{c['name']}: {c['filling']}" if c["filling"] else c["name"]
         sample = '<small class="sample">пример</small>' if c["sample"] else ""
-        return (f'<article class="item"><div class="ph"><img src="{escape(c["photo"])}" alt="{escape(alt)}" '
+        return (f'<article class="item"><div class="ph dev drift"><img src="{escape(c["photo"])}" alt="{escape(alt)}" '
                 f'width="900" height="1125" loading="lazy">{sample}</div>'
                 f'<h3>{escape(c["name"])}</h3><p class="fill">{escape(c["filling"])}</p>'
-                f'<p class="row"><b class="num">{money(c["price"])} сом</b>'
-                f'<span>{escape(c["weight"])}</span></p>'
-                f'<div class="buy"><a class="btn" href="https://wa.me/{number}?text={order}" target="_blank" rel="noopener">'
-                f'Заказать</a></div></article>')
+                f'<span class="hr"></span><div class="row"><b class="num">{money(c["price"])} сом</b>'
+                f'<span>{escape(c["weight"])}</span></div>'
+                f'<a class="btn full" href="https://wa.me/{number}?text={order}" target="_blank" rel="noopener">'
+                f'Заказать</a></article>')
     return "\n".join(card(c) for c in data["cakes"])
 
 

@@ -1,7 +1,8 @@
 // Чистые функции без DOM: их проверяют тесты в tests/core.test.mjs
 
 export const CATEGORIES = {
-  all: "Все", cake: "Торты", wedding: "Свадебные", party: "Праздничные", bento: "Бенто", dessert: "Десерты", bakery: "Выпечка",
+  all: ["Все", "crown"], cake: ["Торты", "cake"], wedding: ["Свадебные", "wedding"], party: ["Праздничные", "birthday"],
+  bento: ["Бенто", "gift"], dessert: ["Десерты", "cupcake"], bakery: ["Выпечка", "croissant"],
 };
 
 /** Текст из базы всегда экранируем перед вставкой в разметку. */
