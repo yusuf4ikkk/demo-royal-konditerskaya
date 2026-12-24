@@ -332,3 +332,19 @@ a.more{width:max-content}
 .all-photos{display:flex;width:max-content;margin:0 auto var(--pad)}.gallery .carousel{padding-bottom:34px}
 [data-vision] .page-head h1{max-width:none}[data-size] .photos{grid-template-columns:1fr}@media(min-width:700px){[data-size] .photos{grid-template-columns:1fr 1fr}}@media(min-width:1200px){[data-size] .photos{grid-template-columns:repeat(3,1fr)}}
 [data-scheme] body :is(.look,.page-head a){background:none!important}[data-scheme] :is(.page-end,.photos-page){border-top:1px solid}[data-photo=off] :is(.look,.all-photos){display:none}[data-photo=off] .photos button{aspect-ratio:auto;height:auto;border-radius:0;background:none}[data-photo=off] .photos img{display:none!important}
+
+/* галерея: сетка из фото разных размеров, места считает photoGrid(); для слабовидящих остаётся простая сетка */
+:root:not([data-vision]){
+& .photos-page,& [data-page=galereya] .page-head{background:var(--choc);color:var(--ivory)}
+& .photos-page .in{padding-top:0;container-type:inline-size}
+& .photos{--gap:8px;--tall:1;grid-template-columns:repeat(12,minmax(0,1fr));grid-auto-rows:calc((100cqi - 11*var(--gap))/12*var(--tall));grid-auto-flow:dense;gap:var(--gap)}
+& .photos li{position:relative;grid-area:var(--m);container-type:size}
+& .photos button{position:relative;height:100%;aspect-ratio:auto;border-radius:12px}
+& .photos button::after{content:"";position:absolute;inset:auto 0 0;height:min(60%,190px);background:linear-gradient(transparent,rgb(20 10 6/.84))}
+& .photos p{position:absolute;inset:auto 12px 11px;padding:0;font:400 clamp(18px,8.500cqi,44px)/1.12 var(--big);letter-spacing:.03em;text-transform:uppercase;color:var(--ivory);pointer-events:none;text-wrap:balance}
+}
+@media(min-width:900px){:root:not([data-vision]){
+& .photos{--gap:14px;--tall:.86}
+& .photos li{grid-area:var(--d)}
+& .photos p{inset:auto 20px 18px}
+}}

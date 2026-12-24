@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFile, readdir } from "node:fs/promises";
 import test from "node:test";
-import { allPhotos, cartLines, cartTotal, esc, formatPhone, monthGrid, openNow, quickDates, resolveCart, ringPlace, ruDate, som, tomorrow, validateOrder, waLink, wrap } from "../docs/js/core.js";
+import { photoGrid, allPhotos, cartLines, cartTotal, esc, formatPhone, monthGrid, openNow, quickDates, resolveCart, ringPlace, ruDate, som, tomorrow, validateOrder, waLink, wrap } from "../docs/js/core.js";
 import { icon, iconNames } from "../docs/js/icons.js";
 
 const now = new Date(2026, 11, 31, 23, 30);
@@ -100,4 +100,20 @@ test("в галерее только настоящие фото и без по�
   assert.equal(new Set(photos).size, photos.length);
   assert.ok(!photos.some(p => p.includes("stock-")));
   assert.equal(photos[0], site.gallery[0].photo);
+});
+
+test("галерея: сетка из разных размеров без дыр при любом числе фото", () => {
+  for (let n = 1; n < 80; n++) {
+    const places = photoGrid(n);
+    assert.equal(places.length, n);
+    for (const from of [0, 3]) {
+      const ends = Array(12).fill(0);
+      for (const p of places) {
+        const [x, w, h] = p.slice(from, from + 3), under = ends.slice(x - 1, x - 1 + w);
+        assert.ok(under.length === w && new Set(under).size === 1, `${n}: фото не встаёт ровно`);
+        ends.fill(under[0] + h, x - 1, x - 1 + w);
+      }
+      assert.equal(new Set(ends).size, 1, `${n}: неровный низ`);
+    }
+  }
 });

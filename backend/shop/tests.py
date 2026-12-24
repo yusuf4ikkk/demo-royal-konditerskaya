@@ -17,6 +17,7 @@ from PIL import Image
 
 from royal.settings import find_database
 
+from . import seo
 from .api import hit, hits
 from .models import Cake, GalleryPhoto, Order, SiteSettings, StoredFile, wa_digits
 from .pages import PAGES
@@ -236,6 +237,11 @@ class ShopTests(TestCase):
         self.assertIn("http://testserver/sitemap.xml", self.client.get("/robots.txt").content.decode())
         self.assertContains(self.client.get("/sitemap.xml"), "<loc>http://testserver/</loc>")
 
+    def test_photo_grid_matches_the_script(self):
+        script = (settings.BASE_DIR.parent / "docs/js/core.js").read_text(encoding="utf-8")
+        table = json.loads(script.split("export const SIZES = ", 1)[1].split(";", 1)[0])
+        self.assertEqual({int(n): [tuple(p) for p in places] for n, places in table.items()}, seo.SIZES)
+
     def test_saved_page_is_up_to_date(self):
         """После правок встроенных скриптов нужен export_site, иначе браузер их не запустит."""
         api = re.search(r'^window\.ROYAL_API = "(https://[^"/]+)"', (settings.SITE_DIR / "config.js").read_text("utf-8"), re.M)
@@ -250,7 +256,7 @@ class ShopTests(TestCase):
         self.assertNotRegex(cakes, r'href="#(?!catalog)\w+"')  # ссылки на разделы ведут на главную
         photos = self.client.get("/galereya").content.decode()
         self.assertNotIn("stock-", photos.split("<main>")[1].split("</main>")[0])  # чужих фото в галерее нет
-        self.assertGreater(photos.count("<li><button"), 15)
+        self.assertGreater(photos.count("<li style="), 15)
         self.assertRedirects(self.client.get("/torty/"), "/torty", status_code=301)
 
     def test_security_headers(self):

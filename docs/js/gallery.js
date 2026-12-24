@@ -1,5 +1,5 @@
 import { createCarousel } from "./carousel.js";
-import { allPhotos, esc } from "./core.js";
+import { allPhotos, esc, photoGrid, placeStyle } from "./core.js";
 import { $, $$ } from "./dom.js";
 import { icon } from "./icons.js";
 import { store } from "./store.js";
@@ -29,7 +29,8 @@ function caption(i) {
 export function renderPhotos() {
   const box = $("#photos");
   if (!box) return;
-  box.innerHTML = allPhotos(store.data).map((p, i) => `<li><button type="button" data-at="${i}" aria-label="Открыть фото: ${esc(p.caption || i + 1)}"><img src="${esc(p.photo)}" alt="" width="720" height="900"${i < 4 ? "" : " loading=\"lazy\""}></button><p>${esc(p.caption)}</p></li>`).join("");
+  const list = allPhotos(store.data), grid = photoGrid(list.length);
+  box.innerHTML = list.map((p, i) => `<li style="${placeStyle(grid[i])}"><button type="button" data-at="${i}" aria-label="Открыть фото: ${esc(p.caption || i + 1)}"><img src="${esc(p.photo)}" alt="" width="720" height="900"${i < 4 ? "" : " loading=\"lazy\""}></button><p>${esc(p.caption)}</p></li>`).join("");
 }
 
 export function initGallery() {

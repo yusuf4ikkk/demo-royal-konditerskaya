@@ -137,10 +137,39 @@ def all_photos(data):
     return list(found.values())
 
 
+# сетка галереи: копия SIZES из docs/js/core.js
+SIZES = {
+    1: [(1, 12, 6, 1, 12, 12)],
+    2: [(1, 7, 6, 1, 7, 10), (8, 5, 6, 8, 5, 10)],
+    3: [(1, 5, 6, 1, 12, 11), (6, 4, 6, 1, 7, 8), (10, 3, 6, 8, 5, 8)],
+    4: [(1, 5, 6, 1, 12, 11), (6, 7, 3, 1, 6, 11), (6, 4, 3, 7, 6, 5), (10, 3, 3, 7, 6, 6)],
+    5: [(1, 5, 7, 1, 12, 11), (6, 4, 3, 1, 7, 8), (10, 3, 4, 8, 5, 6), (6, 4, 4, 8, 5, 8),
+        (10, 3, 3, 1, 7, 6)],
+    6: [(10, 3, 4, 1, 7, 7), (6, 4, 3, 8, 5, 7), (10, 3, 5, 1, 6, 11), (6, 4, 6, 7, 6, 5),
+        (1, 5, 6, 7, 6, 6), (1, 5, 3, 1, 12, 11)],
+    7: [(1, 5, 7, 1, 12, 12), (6, 4, 4, 1, 7, 8), (10, 3, 6, 8, 5, 6), (6, 4, 6, 8, 5, 8),
+        (10, 3, 4, 1, 7, 6), (1, 3, 3, 1, 5, 7), (4, 2, 3, 6, 7, 7)],
+}
+
+
+def photo_grid(n):
+    """Места для n фото: то же, что photoGrid() в docs/js/core.js."""
+    groups, places = -(-n // 7), []
+    for g in range(groups):
+        for x, w, h, mx, mw, mh in SIZES[n // groups + (g < n % groups)]:
+            if g % 2:
+                x, mx = 14 - x - w, 14 - mx - mw
+            places.append((x, w, h, mx, mw, mh))
+    return places
+
+
 def photos(data):
+    found = all_photos(data)
     return "".join(
-        f'<li><button type="button"><img src="{escape(p["photo"])}" alt="{escape(p["caption"])}" '
-        f'width="720" height="900" loading="lazy"></button><p>{escape(p["caption"])}</p></li>' for p in all_photos(data))
+        f'<li style="--d:span {h}/{x}/auto/span {w};--m:span {mh}/{mx}/auto/span {mw}">'
+        f'<button type="button"><img src="{escape(p["photo"])}" alt="{escape(p["caption"])}" '
+        f'width="720" height="900" loading="lazy"></button><p>{escape(p["caption"])}</p></li>'
+        for p, (x, w, h, mx, mw, mh) in zip(found, photo_grid(len(found)), strict=True))
 
 
 def contacts(data):
