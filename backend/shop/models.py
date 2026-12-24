@@ -104,7 +104,8 @@ class SiteSettings(models.Model):
     promo_title = models.CharField("Название акции", max_length=80, blank=True)
     promo_text = models.CharField("Условия акции", max_length=200, blank=True)
     demo_note = models.BooleanField("Показывать пометку «демо-версия»", default=True,
-                                    help_text="Выключите, когда внесёте свои цены, фото и контакты")
+                                    help_text="Пока включена, сайт закрыт от Google и Яндекса. "
+                                              "Выключите, когда внесёте свои цены, фото и контакты")
 
     @classmethod
     def load(cls):

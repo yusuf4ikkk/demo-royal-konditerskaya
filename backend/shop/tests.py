@@ -1,10 +1,12 @@
 import datetime as dt
 import io
 import json
+import re
 import tempfile
 import time
 from unittest import mock
 
+from django.conf import settings
 from django.contrib.auth.models import User
 from django.core.cache import cache
 from django.core.files.uploadedfile import SimpleUploadedFile
@@ -17,6 +19,7 @@ from royal.settings import find_database
 
 from .api import hit, hits
 from .models import Cake, GalleryPhoto, Order, SiteSettings, StoredFile, wa_digits
+from .seo import policy
 
 ORIGIN = "https://yusuf4ikkk.github.io"
 
@@ -209,6 +212,42 @@ class ShopTests(TestCase):
 
     def test_phone_digits(self):
         self.assertEqual([wa_digits(x) for x in ("0700123456", "700 123 456", "+996 700 123-456")], ["996700123456"] * 3)
+
+    def test_search_engines_see_catalog(self):
+        s = SiteSettings.load()
+        Cake.objects.filter(name="Зебра").update(name="Зебра</script><b>")
+        html = self.client.get("/").content.decode()
+        self.assertIn('content="noindex"', html)
+        self.assertNotIn('"Product"', html)  # цены пока придуманные
+        self.assertIn('href="http://testserver/"', html)
+        self.assertIn("Джалал-Абад", html)
+        self.assertNotIn("</script><b>", html)
+        s.demo_note = False
+        s.save()
+        html = self.client.get("/").content.decode()
+        self.assertIn("index,follow", html)
+        graph = json.loads(re.search(r'ld\+json">(.*?)</script>', html)[1])["@graph"]
+        self.assertEqual([x["@type"] for x in graph], ["WebSite", "Bakery", "Bakery", "ItemList"])
+        self.assertEqual(graph[1]["openingHoursSpecification"]["opens"], "08:00")
+        self.assertIn("http://testserver/sitemap.xml", self.client.get("/robots.txt").content.decode())
+        self.assertContains(self.client.get("/sitemap.xml"), "<loc>http://testserver/</loc>")
+
+    def test_saved_page_is_up_to_date(self):
+        """После правок встроенных скриптов нужен export_site, иначе браузер их не запустит."""
+        html = (settings.SITE_DIR / "index.html").read_text("utf-8")
+        api = re.search(r'^window\.ROYAL_API = "(https://[^"/]+)"', (settings.SITE_DIR / "config.js").read_text("utf-8"), re.M)
+        self.assertIn(policy(html, api[1] if api else ""), html)
+
+    def test_security_headers(self):
+        self.login()
+        r = self.client.get("/admin/")
+        self.assertIn("script-src 'self';", r["Content-Security-Policy"])
+        self.assertIn("no-store", r["Cache-Control"])
+        self.assertIn("noindex", r["X-Robots-Tag"])
+        r = self.client.get("/")
+        self.assertIn("frame-ancestors 'none'", r["Content-Security-Policy"])
+        self.assertEqual((r["X-Frame-Options"], r["X-Content-Type-Options"]), ("DENY", "nosniff"))
+        self.assertIn("camera=()", r["Permissions-Policy"])
 
     def test_site_files(self):
         for u in ("/", "/js/main.js", "/styles.css", "/config.js", "/icon.png"):

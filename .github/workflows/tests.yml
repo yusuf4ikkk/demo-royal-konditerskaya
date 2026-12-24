@@ -13,6 +13,7 @@ jobs:
         with: { python-version: "3.12", cache: pip, cache-dependency-path: backend/requirements.txt }
       - run: pip install -r requirements.txt ruff
       - run: ruff check .
+      - run: pip install pip-audit && pip-audit -r requirements.txt   # известные уязвимости в библиотеках
       - run: python manage.py makemigrations --check
       - run: python manage.py test
   frontend:

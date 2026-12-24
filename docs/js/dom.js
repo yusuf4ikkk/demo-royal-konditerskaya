@@ -2,7 +2,8 @@ export const $ = (s, root = document) => root.querySelector(s);
 export const $$ = (s, root = document) => [...root.querySelectorAll(s)];
 
 const calm = matchMedia("(prefers-reduced-motion: reduce)");
-export const isCalm = () => calm.matches;
+/** Без движения: так настроен телефон или включена версия для слабовидящих. */
+export const isCalm = () => calm.matches || "vision" in document.documentElement.dataset;
 
 /** Меняет DOM с плавным переходом, а где браузер так не умеет, просто меняет. */
 export async function transition(change, name) {

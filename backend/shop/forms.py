@@ -8,10 +8,13 @@ from PIL import Image, ImageOps
 
 from .models import Cake, GalleryPhoto, Order, Review, SiteSettings
 
+PHOTO_FORMATS = ("JPEG", "PNG", "WEBP", "GIF")  # остальные разборщики Pillow не нужны, а риск от них есть
+PHOTO_LIMIT = 15 * 1024 * 1024
+
 
 def shrink(upload, side=1400):
     """Любое фото с телефона: повернуть правильно, уменьшить, сохранить лёгким WebP."""
-    im = ImageOps.exif_transpose(Image.open(upload))
+    im = ImageOps.exif_transpose(Image.open(upload, formats=PHOTO_FORMATS))
     im = im.convert("RGB")
     im.thumbnail((side, side), Image.LANCZOS)
     buf = BytesIO()
@@ -33,6 +36,9 @@ class PhotoForm(forms.ModelForm):
         data = super().clean()
         for k, v in list(data.items()):
             if isinstance(v, UploadedFile):
+                if v.size > PHOTO_LIMIT:
+                    self.add_error(k, "Фото больше 15 МБ. Выберите другое.")
+                    continue
                 try:
                     v.seek(0)
                     data[k] = shrink(v)

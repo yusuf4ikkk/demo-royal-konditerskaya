@@ -11,7 +11,7 @@ const SITE = {
   crown: "crown-02", cake: "cake", instagram: "instagram", star: "star", wedding: "wedding", birthday: "birthday-cake", croissant: "croissant", route: "directions-01", card: "credit-card", cupcake: "cupcake-02",
   bag: "shopping-bag-02", user: "user", phone: "call", calendar: "calendar-03",
   gift: "gift", wallet: "wallet-01", pen: "quill-write-01", pin: "location-01", chat: "whatsapp",
-  truck: "delivery-truck-01", zoom: "arrow-expand-01",
+  eye: "view", truck: "delivery-truck-01", zoom: "arrow-expand-01",
   left: "arrow-left-01", right: "arrow-right-01", down: "arrow-down-01", close: "cancel-01", play: "play", pause: "pause",
 };
 const PANEL = {

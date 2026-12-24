@@ -57,6 +57,11 @@ if VERCEL:
 CSRF_TRUSTED_ORIGINS = [f"https://{h}" for h in ALLOWED_HOSTS if h[0] not in ".[*"]
 SITE_ORIGINS = env_list("ROYAL_SITE_ORIGINS", "https://yusuf4ikkk.github.io")
 
+# Главный адрес сайта для поисковиков. Vercel сообщает его сам, у своего домена задайте ROYAL_SITE_URL
+SITE_URL = os.environ.get("ROYAL_SITE_URL") or os.environ.get("VERCEL_PROJECT_PRODUCTION_URL") or ""
+if SITE_URL:
+    SITE_URL = f"https://{SITE_URL.removeprefix('https://').strip('/')}/"
+
 INSTALLED_APPS = [
     "django.contrib.auth",
     "django.contrib.contenttypes",
@@ -67,6 +72,7 @@ INSTALLED_APPS = [
 ]
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
+    "shop.site.SecurityHeaders",
     "whitenoise.middleware.WhiteNoiseMiddleware",
     "shop.site.SetupMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
@@ -102,7 +108,8 @@ if DATABASE_URL:
         "DISABLE_SERVER_SIDE_CURSORS": True,  # соединения идут через пул (PgBouncer)
     }
 AUTH_PASSWORD_VALIDATORS = [
-    {"NAME": "django.contrib.auth.password_validation.MinimumLengthValidator"},
+    {"NAME": "django.contrib.auth.password_validation.MinimumLengthValidator", "OPTIONS": {"min_length": 10}},
+    {"NAME": "django.contrib.auth.password_validation.UserAttributeSimilarityValidator"},
     {"NAME": "django.contrib.auth.password_validation.CommonPasswordValidator"},
     {"NAME": "django.contrib.auth.password_validation.NumericPasswordValidator"},
 ]
@@ -133,9 +140,10 @@ STORAGES = {
 
 LOGIN_URL = "panel:login"
 LOGIN_REDIRECT_URL = "panel:orders"
-SESSION_COOKIE_AGE = 60 * 60 * 24 * 60
+SESSION_COOKIE_AGE = 60 * 60 * 24 * 14  # две недели без захода в админку, и нужен пароль
+SESSION_SAVE_EVERY_REQUEST = True
 SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
 if not DEBUG:
     SESSION_COOKIE_SECURE = CSRF_COOKIE_SECURE = True
     SECURE_SSL_REDIRECT = os.environ.get("ROYAL_NO_SSL_REDIRECT") != "1"
-    SECURE_HSTS_SECONDS = 60 * 60 * 24 * 30
+    SECURE_HSTS_SECONDS = 60 * 60 * 24 * 365

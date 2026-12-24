@@ -8,7 +8,7 @@ from django.shortcuts import get_object_or_404, redirect, render
 from django.views.decorators.http import require_POST
 
 from . import forms
-from .api import client_ip, hit, hits
+from .api import client_ip, hit
 from .models import Cake, GalleryPhoto, Order, Review, SiteSettings
 
 LOGIN_TRIES, LOGIN_WINDOW = 8, 15 * 60
@@ -29,13 +29,10 @@ class Login(auth.LoginView):
         return f"login:{client_ip(self.request)}"
 
     def post(self, request, *a, **kw):
-        if hits(self.key)[0] >= LOGIN_TRIES:
+        # Считаем до проверки пароля: пачка одновременных запросов тоже упрётся в предел
+        if hit(self.key, LOGIN_WINDOW) > LOGIN_TRIES:
             return render(request, self.template_name, {"form": self.get_form_class()(), "locked": True}, status=429)
         return super().post(request, *a, **kw)
-
-    def form_invalid(self, form):
-        hit(self.key, LOGIN_WINDOW)
-        return super().form_invalid(form)
 
     def form_valid(self, form):
         cache.delete(self.key)

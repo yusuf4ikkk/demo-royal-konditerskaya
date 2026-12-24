@@ -8,6 +8,7 @@ import { initNav } from "./nav.js";
 import { initOrders } from "./order.js";
 import { renderAbout, renderContacts, renderReviews, wireWhatsApp } from "./sections.js";
 import { loadSite } from "./store.js";
+import { initVision } from "./vision.js";
 
 hydrateIcons(document);
 initNav();
@@ -17,6 +18,7 @@ initOrders();
 initCart();
 initGallery();
 followScroll();
+initVision();
 watch();
 
 loadSite(() => {

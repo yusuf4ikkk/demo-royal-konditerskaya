@@ -12,7 +12,7 @@ function hideOnScroll(closeMenu) {
     last = y;
     travel = Math.sign(dy) === Math.sign(travel) ? travel + dy : dy;
     if (y < 90 || travel < -10) showHeader();
-    else if (travel > 14) { root.classList.add("head-off"); closeMenu(); }
+    else if (travel > 14 && $("#vision").hidden) { root.classList.add("head-off"); closeMenu(); }
   }, { passive: true });
   $(".site").addEventListener("focusin", showHeader);
 }
