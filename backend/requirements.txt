@@ -1,5 +1,5 @@
 Django>=5.2,<6.1
-Pillow>=11
+Pillow>=13  # в 12-й и ниже критические ошибки разбора JPEG
 whitenoise>=6.7
 gunicorn>=23
 psycopg[binary]>=3.2
